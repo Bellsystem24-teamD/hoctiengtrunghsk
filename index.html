@@ -184,7 +184,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anh cutii của anh</span>
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anhh cutii của anh</span>
                         <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/30">汉语水平考试 · HSK 3–6</span>
                     </div>
                     <div class="text-xs text-slate-300 flex items-center gap-2 mt-0.5">
@@ -221,28 +221,195 @@
         </div>
 
         <!-- Desktop 5 Academic Navigation Tabs -->
-        <nav class="hidden md:flex max-w-7xl mx-auto px-4 border-t border-slate-700/70 bg-slate-950/40 gap-1.5">
-            <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 relative">
-                <i class="fa-solid fa-book-open-reader text-xs"></i> 1. Luyện Tập Chuyên Sâu
+        <nav class="hidden md:flex max-w-7xl mx-auto px-4 border-t border-slate-700/70 bg-slate-950/40 gap-1 overflow-x-auto">
+            <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 relative shrink-0">
+                <i class="fa-solid fa-layer-group text-xs"></i> 1. Học Từ Mới
+                <span id="nav-star-badge" class="hidden bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 relative shrink-0">
+                <i class="fa-solid fa-book-open-reader text-xs"></i> 2. Luyện Tập
                 <span id="nav-wrong-badge" class="hidden bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2">
-                <i class="fa-solid fa-file-signature text-xs"></i> 2. Thi HSK & Chứng Chỉ
+            <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-file-signature text-xs"></i> 3. Thi HSK & Chứng Chỉ
             </button>
-            <button onclick="switchTab('drills')" data-tab="drills" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-xs"></i> 3. Luyện Phản Xạ & Tư Duy
+            <button onclick="switchTab('drills')" data-tab="drills" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-bolt text-xs"></i> 4. Luyện Phản Xạ
             </button>
-            <button onclick="switchTab('milestones')" data-tab="milestones" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2">
-                <i class="fa-solid fa-medal text-xs"></i> 4. Thành Tựu & Giao Diện
+            <button onclick="switchTab('milestones')" data-tab="milestones" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-medal text-xs"></i> 5. Thành Tựu
             </button>
-            <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2">
-                <i class="fa-solid fa-chart-line text-xs"></i> 5. Phân Tích Năng Lực
+            <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-chart-line text-xs"></i> 6. Phân Tích
             </button>
         </nav>
     </header>
 
     <!-- ==================== MAIN WORKSPACE ==================== -->
     <main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- ==================== PHÂN KHU: HỌC TỪ MỚI (CHƯA HỌC / ĐÃ HỌC / ĐÁNH DẤU SAO) ==================== -->
+        <section id="tab-vocab" class="tab-content hidden space-y-5">
+            <!-- Bảng Điều Khiển & Tiến Độ Từ Vựng HSK -->
+            <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-amber-500">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Sổ Học Từ Mới HSK 3 – HSK 6</h2>
+                            <span id="vocab-level-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700">HSK 3 · 60 từ</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="vocab-level-selector"></div>
+                    </div>
+
+                    <!-- Chuyển Chế Độ Xem & Tìm Kiếm -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 sm:flex-initial min-w-[210px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input id="vocab-search-input" type="text" oninput="onVocabSearch(this.value)" placeholder="Tìm chữ Hán, Pinyin, nghĩa..."
+                                class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                        </div>
+                        <div class="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden bg-slate-50 dark:bg-slate-800">
+                            <button id="vocab-view-grid" onclick="setVocabDisplayMode('grid')" class="px-3 py-2 text-xs font-bold transition bg-blue-700 text-white">
+                                <i class="fa-solid fa-grip mr-1"></i> Danh sách
+                            </button>
+                            <button id="vocab-view-flash" onclick="setVocabDisplayMode('flashcard')" class="px-3 py-2 text-xs font-bold transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700">
+                                <i class="fa-solid fa-clone mr-1"></i> Flashcard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh Tiến Độ Ghi Nhớ Từ Vựng -->
+                <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                        <span class="text-slate-700 dark:text-slate-200">
+                            Tiến độ thuộc từ HSK <span id="vocab-progress-lvl">3</span>:
+                            <strong id="vocab-progress-text" class="text-teal-700 dark:text-teal-300">0 / 60 từ (0%)</strong>
+                        </span>
+                        <span class="text-amber-700 dark:text-amber-300">
+                            <i class="fa-solid fa-star mr-1"></i> Đang gắn sao (Chưa nhớ): <strong id="vocab-starred-summary">0</strong> từ
+                        </span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="vocab-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 2 Phần Chính (Chưa Học / Đã Học Rồi) + Mục Đánh Dấu Sao (Chưa Nhớ) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                    <button id="vocab-subtab-unlearned" onclick="setVocabSubTab('unlearned')" class="btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider">1. Chưa học (未学)</div>
+                            <div class="text-[11px] opacity-85 mt-0.5">Từ mới cần học và luyện đọc</div>
+                        </div>
+                        <span id="vocab-count-unlearned" class="text-lg font-extrabold px-2.5 py-0.5 rounded-lg bg-white/80 dark:bg-slate-900/70">60</span>
+                    </button>
+
+                    <button id="vocab-subtab-learned" onclick="setVocabSubTab('learned')" class="btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider">2. Đã học rồi (已学)</div>
+                            <div class="text-[11px] opacity-85 mt-0.5">Các từ bạn đã hoàn thành</div>
+                        </div>
+                        <span id="vocab-count-learned" class="text-lg font-extrabold px-2.5 py-0.5 rounded-lg bg-white/80 dark:bg-slate-900/70">0</span>
+                    </button>
+
+                    <button id="vocab-subtab-starred" onclick="setVocabSubTab('starred')" class="btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1">
+                                <i class="fa-solid fa-star text-amber-500"></i> Đánh dấu sao (Chưa nhớ)
+                            </div>
+                            <div class="text-[11px] opacity-85 mt-0.5">Danh sách ưu tiên ôn lại kỹ</div>
+                        </div>
+                        <span id="vocab-count-starred" class="text-lg font-extrabold px-2.5 py-0.5 rounded-lg bg-white/80 dark:bg-slate-900/70">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chế Độ Danh Sách Thẻ Từ Vựng -->
+            <div id="vocab-grid-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Chế Độ Flashcard Lật Thẻ Ôn Nhớ -->
+            <div id="vocab-flashcard-view" class="hidden max-w-2xl mx-auto space-y-4">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300 px-1">
+                    <span id="flash-filter-label">Đang ôn: Chưa học</span>
+                    <span id="flash-counter">Thẻ 1 / 60</span>
+                </div>
+
+                <!-- Thẻ Lật Tương Tác -->
+                <div id="flashcard-stage" onclick="flipFlashcard()" class="academic-card cursor-pointer rounded-2xl p-6 sm:p-8 min-h-[290px] flex flex-col justify-between border-2 border-blue-200 dark:border-slate-600 hover:border-blue-500 transition select-none">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="flash-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chưa học</span>
+                        <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                            <button onclick="speakCurrentFlashcard()" class="btn-academic w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-blue-300 dark:border-slate-600 text-blue-700 dark:text-blue-300 flex items-center justify-center" title="Nghe phát âm từ vựng">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                            <button id="flash-star-btn" onclick="toggleCurrentFlashcardStar()" class="btn-academic w-9 h-9 rounded-lg border flex items-center justify-center transition" title="Đánh dấu sao (Chưa nhớ)">
+                                <i class="fa-regular fa-star text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mặt Trước -->
+                    <div id="flash-front" class="text-center py-6 space-y-3">
+                        <div id="flash-zh" class="zh text-5xl sm:text-6xl font-bold text-slate-950 dark:text-white tracking-wide">安静</div>
+                        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-hand-pointer mr-1"></i> Nhấn vào thẻ để lật xem Pinyin, nghĩa Việt và câu ví dụ
+                        </div>
+                    </div>
+
+                    <!-- Mặt Sau -->
+                    <div id="flash-back" class="hidden py-3 space-y-3 text-center">
+                        <div>
+                            <div id="flash-back-zh" class="zh text-3xl font-bold text-slate-950 dark:text-white">安静</div>
+                            <div class="flex items-center justify-center gap-2 mt-1">
+                                <span id="flash-py" class="text-base font-bold text-teal-700 dark:text-teal-300">ānjìng</span>
+                                <span id="flash-pos" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tính từ</span>
+                            </div>
+                        </div>
+                        <div id="flash-vi" class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300">yên tĩnh</div>
+                        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-left space-y-1" onclick="event.stopPropagation()">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ví dụ ứng dụng</span>
+                                <button onclick="speakCurrentFlashcardExample()" class="text-[11px] font-bold text-blue-700 dark:text-blue-300 hover:underline">
+                                    <i class="fa-solid fa-volume-high mr-1"></i> Nghe câu
+                                </button>
+                            </div>
+                            <div id="flash-ex-zh" class="zh text-sm font-medium text-slate-900 dark:text-slate-100"></div>
+                            <div id="flash-ex-vi" class="text-xs text-slate-600 dark:text-slate-300 italic"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-[11px] text-slate-400 font-medium pt-1">
+                        Chạm vào thẻ để lật qua lại giữa Mặt trước & Mặt sau
+                    </div>
+                </div>
+
+                <!-- Thanh Điều Khiển Flashcard -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button onclick="navigateFlashcard(-1)" class="btn-academic py-2.5 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Thẻ trước
+                    </button>
+                    <button id="flash-star-action-btn" onclick="toggleCurrentFlashcardStar()" class="btn-academic py-2.5 px-3 rounded-xl border font-bold text-xs sm:text-sm">
+                        <i class="fa-regular fa-star mr-1"></i> Chưa nhớ
+                    </button>
+                    <button id="flash-learned-action-btn" onclick="toggleCurrentFlashcardLearned()" class="btn-academic py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-check mr-1"></i> Đánh dấu Đã học
+                    </button>
+                    <button onclick="navigateFlashcard(1)" class="btn-academic py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm">
+                        Thẻ tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trạng Thái Trống -->
+            <div id="vocab-empty-box" class="hidden academic-card rounded-2xl p-10 text-center space-y-3">
+                <div id="vocab-empty-icon" class="w-14 h-14 mx-auto rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 flex items-center justify-center text-2xl border border-slate-200 dark:border-slate-700">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3 id="vocab-empty-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Danh sách hiện đang trống</h3>
+                <p id="vocab-empty-desc" class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto"></p>
+            </div>
+        </section>
 
         <!-- ==================== PHÂN KHU 1: LUYỆN TẬP CHUYÊN SÂU ==================== -->
         <section id="tab-practice" class="tab-content space-y-5">
@@ -396,9 +563,14 @@
                             <div id="hanzi-focus-word" class="zh font-bold text-lg text-slate-900 dark:text-white truncate">环境</div>
                             <div id="hanzi-focus-py" class="text-[11px] font-semibold text-teal-700 dark:text-teal-300 truncate">huánjìng · môi trường</div>
                         </div>
-                        <button id="btn-watermark" onclick="toggleWatermark()" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition">
-                            Chữ mẫu: Bật
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="btn-practice-star" onclick="togglePracticeFocusStar()" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-amber-500 transition" title="Đánh dấu sao từ chưa nhớ vào Sổ Từ Mới">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button id="btn-watermark" onclick="toggleWatermark()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition">
+                                Chữ mẫu: Bật
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Tian Zi Ge Canvas -->
@@ -980,25 +1152,30 @@
 
     <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-700 px-1 py-1.5 flex justify-around items-center shadow-lg">
-        <button onclick="switchTab('practice')" data-tab="practice" class="mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-bold text-[11px] relative">
-            <i class="fa-solid fa-book-open-reader text-base mb-0.5"></i>
-            <span>Luyện Tập</span>
-            <span id="mob-wrong-badge" class="hidden absolute top-0 right-1 bg-rose-600 text-white text-[9px] font-bold px-1 rounded-full">0</span>
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] relative">
+            <i class="fa-solid fa-layer-group text-sm mb-0.5"></i>
+            <span>Từ Mới</span>
+            <span id="mob-star-badge" class="hidden absolute top-0 right-0.5 bg-amber-500 text-slate-950 text-[9px] font-extrabold px-1 rounded-full">0</span>
         </button>
-        <button onclick="switchTab('exam')" data-tab="exam" class="mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-medium text-[11px]">
-            <i class="fa-solid fa-file-signature text-base mb-0.5"></i>
+        <button onclick="switchTab('practice')" data-tab="practice" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] relative">
+            <i class="fa-solid fa-book-open-reader text-sm mb-0.5"></i>
+            <span>Luyện Tập</span>
+            <span id="mob-wrong-badge" class="hidden absolute top-0 right-0.5 bg-rose-600 text-white text-[9px] font-bold px-1 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('exam')" data-tab="exam" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+            <i class="fa-solid fa-file-signature text-sm mb-0.5"></i>
             <span>Thi HSK</span>
         </button>
-        <button onclick="switchTab('drills')" data-tab="drills" class="mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-medium text-[11px]">
-            <i class="fa-solid fa-bolt text-base mb-0.5"></i>
+        <button onclick="switchTab('drills')" data-tab="drills" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+            <i class="fa-solid fa-bolt text-sm mb-0.5"></i>
             <span>Phản Xạ</span>
         </button>
-        <button onclick="switchTab('milestones')" data-tab="milestones" class="mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-medium text-[11px]">
-            <i class="fa-solid fa-medal text-base mb-0.5"></i>
+        <button onclick="switchTab('milestones')" data-tab="milestones" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+            <i class="fa-solid fa-medal text-sm mb-0.5"></i>
             <span>Thành Tựu</span>
         </button>
-        <button onclick="switchTab('analytics')" data-tab="analytics" class="mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-medium text-[11px]">
-            <i class="fa-solid fa-chart-line text-base mb-0.5"></i>
+        <button onclick="switchTab('analytics')" data-tab="analytics" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+            <i class="fa-solid fa-chart-line text-sm mb-0.5"></i>
             <span>Phân Tích</span>
         </button>
     </nav>
@@ -1256,6 +1433,8 @@
             candidateName: '',
             certificates: [],
             seenQuestions: { 3: [], 4: [], 5: [], 6: [] },
+            learnedVocab: { 3: [], 4: [], 5: [], 6: [] },
+            starredVocab: { 3: [], 4: [], 5: [], 6: [] },
             skillStats: JSON.parse(JSON.stringify(DEFAULT_SKILLS)),
             levelStats: JSON.parse(JSON.stringify(DEFAULT_LEVEL_STATS))
         };
@@ -1273,6 +1452,14 @@
                     seenQuestions: {
                         3: [], 4: [], 5: [], 6: [],
                         ...(parsed.seenQuestions || {})
+                    },
+                    learnedVocab: {
+                        3: [], 4: [], 5: [], 6: [],
+                        ...(parsed.learnedVocab || {})
+                    },
+                    starredVocab: {
+                        3: [], 4: [], 5: [], 6: [],
+                        ...(parsed.starredVocab || {})
                     },
                     skillStats: { ...JSON.parse(JSON.stringify(DEFAULT_SKILLS)), ...(parsed.skillStats || {}) },
                     levelStats: { ...JSON.parse(JSON.stringify(DEFAULT_LEVEL_STATS)), ...(parsed.levelStats || {}) }
@@ -2579,15 +2766,15 @@
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const active = btn.dataset.tab === tabId;
                 btn.className = active
-                    ? 'nav-btn px-4 py-2.5 text-sm font-bold border-b-2 border-amber-400 text-white bg-white/10 rounded-t-lg transition flex items-center gap-2 relative'
-                    : 'nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white hover:bg-white/5 rounded-t-lg transition flex items-center gap-2 relative';
+                    ? 'nav-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-amber-400 text-white bg-white/10 rounded-t-lg transition flex items-center gap-1.5 relative shrink-0'
+                    : 'nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white hover:bg-white/5 rounded-t-lg transition flex items-center gap-1.5 relative shrink-0';
             });
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
                 const active = btn.dataset.tab === tabId;
                 btn.className = active
-                    ? 'mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-bold text-[11px] text-amber-300 bg-white/10 relative'
-                    : 'mobile-nav-btn flex flex-col items-center py-1 px-2 rounded-lg font-medium text-[11px] text-slate-300 relative';
+                    ? 'mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] text-amber-300 bg-white/10 relative'
+                    : 'mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px] text-slate-300 relative';
             });
 
             if (tabId !== 'drills') {
@@ -2597,6 +2784,9 @@
                 closeDrills();
             }
 
+            if (tabId === 'vocab') {
+                renderVocabSection();
+            }
             if (tabId === 'practice') {
                 if (!currentPracticeQ) generateNewPracticeQuestion();
                 setTimeout(resizeHanziCanvas, 30);
@@ -2614,8 +2804,11 @@
         function changeHSKLevel(lvl) {
             SoundFX.click();
             appState.level = lvl;
+            vocabFlashIndex = 0;
+            vocabFlashFlipped = false;
             saveState();
             renderLevelAndDiffSelectors();
+            renderVocabSection();
             updateUI();
             if (practiceMode === 'normal') generateNewPracticeQuestion();
         }
@@ -2742,6 +2935,22 @@
                 mobBadge.classList.add('hidden');
             }
 
+            const totalStarredAll = [3, 4, 5, 6].reduce((sum, lvl) => sum + getStarredList(lvl).length, 0);
+            const navStarBadge = document.getElementById('nav-star-badge');
+            const mobStarBadge = document.getElementById('mob-star-badge');
+            if (navStarBadge && mobStarBadge) {
+                if (totalStarredAll > 0) {
+                    navStarBadge.textContent = totalStarredAll;
+                    navStarBadge.classList.remove('hidden');
+                    mobStarBadge.textContent = totalStarredAll;
+                    mobStarBadge.classList.remove('hidden');
+                } else {
+                    navStarBadge.classList.add('hidden');
+                    mobStarBadge.classList.add('hidden');
+                }
+            }
+
+            updatePracticeStarButton();
             applyPinyinVisibility();
             checkAndUnlockMilestones();
         }
@@ -2861,6 +3070,418 @@
                 wmEl.style.fontSize = currentFocusHanzi.length >= 2 ? '84px' : '120px';
                 wmEl.classList.toggle('hidden', !appState.showWatermark);
             }
+            updatePracticeStarButton();
+        }
+
+        /* =====================================================================
+           6B. HỆ THỐNG HỌC TỪ MỚI (CHƯA HỌC / ĐÃ HỌC RỒI / ĐÁNH DẤU SAO)
+           ===================================================================== */
+        let vocabSubTab = 'unlearned'; // 'unlearned' | 'learned' | 'starred'
+        let vocabDisplayMode = 'grid'; // 'grid' | 'flashcard'
+        let vocabSearchQuery = '';
+        let vocabFlashIndex = 0;
+        let vocabFlashFlipped = false;
+
+        function getLearnedList(level) {
+            if (!appState.learnedVocab) appState.learnedVocab = { 3: [], 4: [], 5: [], 6: [] };
+            if (!Array.isArray(appState.learnedVocab[level])) appState.learnedVocab[level] = [];
+            return appState.learnedVocab[level];
+        }
+
+        function getStarredList(level) {
+            if (!appState.starredVocab) appState.starredVocab = { 3: [], 4: [], 5: [], 6: [] };
+            if (!Array.isArray(appState.starredVocab[level])) appState.starredVocab[level] = [];
+            return appState.starredVocab[level];
+        }
+
+        function isWordLearned(level, zh) {
+            return getLearnedList(level).includes(zh);
+        }
+
+        function isWordStarred(level, zh) {
+            return getStarredList(level).includes(zh);
+        }
+
+        function normalizeSearchText(str) {
+            return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+
+        function getFilteredVocabList(level = appState.level) {
+            const corpus = HSK_VOCAB_CORPUS[level] || HSK_VOCAB_CORPUS[3];
+            const learned = getLearnedList(level);
+            const starred = getStarredList(level);
+
+            let list = corpus.filter(item => {
+                const zh = item[0];
+                if (vocabSubTab === 'unlearned') return !learned.includes(zh);
+                if (vocabSubTab === 'learned') return learned.includes(zh);
+                if (vocabSubTab === 'starred') return starred.includes(zh);
+                return true;
+            });
+
+            if (vocabSearchQuery) {
+                const q = normalizeSearchText(vocabSearchQuery);
+                list = list.filter(item =>
+                    item[0].includes(vocabSearchQuery.trim()) ||
+                    normalizeSearchText(item[1]).includes(q) ||
+                    normalizeSearchText(item[2]).includes(q)
+                );
+            }
+            return list;
+        }
+
+        function setVocabSubTab(subTab) {
+            SoundFX.click();
+            vocabSubTab = subTab;
+            vocabFlashIndex = 0;
+            vocabFlashFlipped = false;
+            renderVocabSection();
+        }
+
+        function setVocabDisplayMode(mode) {
+            SoundFX.click();
+            vocabDisplayMode = mode;
+            vocabFlashFlipped = false;
+            renderVocabSection();
+        }
+
+        function onVocabSearch(val) {
+            vocabSearchQuery = val || '';
+            vocabFlashIndex = 0;
+            vocabFlashFlipped = false;
+            renderVocabSection();
+        }
+
+        function toggleWordLearned(zh, level = appState.level) {
+            const list = getLearnedList(level);
+            const idx = list.indexOf(zh);
+            if (idx === -1) {
+                list.push(zh);
+                appState.xp += 5;
+                SoundFX.correct();
+                showToast(`Đã chuyển “${zh}” sang mục Đã học rồi (+5 XP).`);
+            } else {
+                list.splice(idx, 1);
+                SoundFX.click();
+                showToast(`Đã chuyển “${zh}” về lại mục Chưa học.`);
+            }
+            vocabFlashFlipped = false;
+            saveState();
+            renderVocabSection();
+            updateUI();
+        }
+
+        function toggleWordStarred(zh, level = appState.level) {
+            const list = getStarredList(level);
+            const idx = list.indexOf(zh);
+            if (idx === -1) {
+                list.push(zh);
+                SoundFX.click();
+                showToast(`⭐ Đã đánh dấu sao “${zh}” vào mục Chưa nhớ.`);
+            } else {
+                list.splice(idx, 1);
+                SoundFX.click();
+                showToast(`Đã bỏ đánh dấu sao từ “${zh}”.`);
+            }
+            saveState();
+            renderVocabSection();
+            updateUI();
+        }
+
+        function updatePracticeStarButton() {
+            const btn = document.getElementById('btn-practice-star');
+            if (!btn) return;
+            const corpus = HSK_VOCAB_CORPUS[appState.level] || [];
+            const inCorpus = currentFocusRevealed && corpus.some(item => item[0] === currentFocusHanzi);
+            if (!currentFocusRevealed || !currentFocusHanzi) {
+                btn.classList.add('opacity-40');
+                btn.innerHTML = '<i class="fa-regular fa-star"></i>';
+                return;
+            }
+            btn.classList.remove('opacity-40');
+            const starred = isWordStarred(appState.level, currentFocusHanzi);
+            if (starred) {
+                btn.className = 'px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 border border-amber-400 text-[11px] font-bold text-amber-700 dark:text-amber-300 transition';
+                btn.innerHTML = '<i class="fa-solid fa-star"></i>';
+                btn.title = inCorpus ? 'Đã gắn sao (Chưa nhớ) · Nhấn để bỏ sao' : 'Đã gắn sao từ khóa này';
+            } else {
+                btn.className = 'px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-amber-500 transition';
+                btn.innerHTML = '<i class="fa-regular fa-star"></i>';
+                btn.title = 'Đánh dấu sao (Chưa nhớ) vào Sổ Từ Mới';
+            }
+        }
+
+        function togglePracticeFocusStar() {
+            if (!currentFocusRevealed || !currentFocusHanzi) {
+                showToast('Hãy hoàn thành câu hỏi trước để lưu từ khóa.');
+                return;
+            }
+            toggleWordStarred(currentFocusHanzi, appState.level);
+        }
+
+        function renderVocabSection() {
+            const level = appState.level;
+            const corpus = HSK_VOCAB_CORPUS[level] || HSK_VOCAB_CORPUS[3];
+            const learned = getLearnedList(level);
+            const starred = getStarredList(level);
+
+            const learnedCount = corpus.filter(item => learned.includes(item[0])).length;
+            const unlearnedCount = corpus.length - learnedCount;
+            const starredCount = corpus.filter(item => starred.includes(item[0])).length;
+            const pct = corpus.length > 0 ? Math.round((learnedCount / corpus.length) * 100) : 0;
+
+            const lvlSelector = document.getElementById('vocab-level-selector');
+            if (lvlSelector) {
+                lvlSelector.innerHTML = HSK_LEVELS.map(l => {
+                    const active = level === l.id;
+                    return `
+                        <button onclick="changeHSKLevel(${l.id})"
+                            class="btn-academic px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition ${active ? 'bg-blue-700 text-white border-blue-700 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-600 hover:border-blue-500'}">
+                            ${l.code} <span class="zh font-medium opacity-90">(${l.zh})</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const pillEl = document.getElementById('vocab-level-pill');
+            if (pillEl) pillEl.textContent = `HSK ${level} · ${corpus.length} từ chuẩn`;
+            const progLvl = document.getElementById('vocab-progress-lvl');
+            if (progLvl) progLvl.textContent = level;
+            const progTxt = document.getElementById('vocab-progress-text');
+            if (progTxt) progTxt.textContent = `${learnedCount} / ${corpus.length} từ (${pct}%)`;
+            const progBar = document.getElementById('vocab-progress-bar');
+            if (progBar) progBar.style.width = `${pct}%`;
+            const starSum = document.getElementById('vocab-starred-summary');
+            if (starSum) starSum.textContent = starredCount;
+
+            const cUnl = document.getElementById('vocab-count-unlearned');
+            const cLrn = document.getElementById('vocab-count-learned');
+            const cStr = document.getElementById('vocab-count-starred');
+            if (cUnl) cUnl.textContent = unlearnedCount;
+            if (cLrn) cLrn.textContent = learnedCount;
+            if (cStr) cStr.textContent = starredCount;
+
+            // Cập nhật giao diện 3 nút phân loại (Chưa học / Đã học rồi / Đánh dấu sao)
+            const subStyles = {
+                unlearned: {
+                    active: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-blue-50 dark:bg-blue-950/50 border-blue-600 text-blue-950 dark:text-blue-100 shadow-sm',
+                    inactive: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                },
+                learned: {
+                    active: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-teal-50 dark:bg-teal-950/50 border-teal-600 text-teal-950 dark:text-teal-100 shadow-sm',
+                    inactive: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-400'
+                },
+                starred: {
+                    active: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-amber-50 dark:bg-amber-950/50 border-amber-500 text-amber-950 dark:text-amber-100 shadow-sm',
+                    inactive: 'btn-academic p-3 rounded-xl border-2 text-left transition flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-400'
+                }
+            };
+            ['unlearned', 'learned', 'starred'].forEach(key => {
+                const el = document.getElementById(`vocab-subtab-${key}`);
+                if (el) el.className = vocabSubTab === key ? subStyles[key].active : subStyles[key].inactive;
+            });
+
+            // Cập nhật nút chuyển Danh sách / Flashcard
+            const btnGrid = document.getElementById('vocab-view-grid');
+            const btnFlash = document.getElementById('vocab-view-flash');
+            if (btnGrid && btnFlash) {
+                btnGrid.className = vocabDisplayMode === 'grid'
+                    ? 'px-3 py-2 text-xs font-bold transition bg-blue-700 text-white'
+                    : 'px-3 py-2 text-xs font-bold transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700';
+                btnFlash.className = vocabDisplayMode === 'flashcard'
+                    ? 'px-3 py-2 text-xs font-bold transition bg-blue-700 text-white'
+                    : 'px-3 py-2 text-xs font-bold transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700';
+            }
+
+            const filtered = getFilteredVocabList(level);
+            const gridView = document.getElementById('vocab-grid-view');
+            const flashView = document.getElementById('vocab-flashcard-view');
+            const emptyBox = document.getElementById('vocab-empty-box');
+            if (!gridView || !flashView || !emptyBox) return;
+
+            if (filtered.length === 0) {
+                gridView.classList.add('hidden');
+                flashView.classList.add('hidden');
+                emptyBox.classList.remove('hidden');
+
+                const titleEl = document.getElementById('vocab-empty-title');
+                const descEl = document.getElementById('vocab-empty-desc');
+                const iconEl = document.getElementById('vocab-empty-icon');
+                if (vocabSearchQuery) {
+                    iconEl.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
+                    titleEl.textContent = 'Không tìm thấy từ vựng phù hợp';
+                    descEl.textContent = `Không có từ nào khớp với từ khóa "${vocabSearchQuery}" trong mục hiện tại.`;
+                } else if (vocabSubTab === 'unlearned') {
+                    iconEl.innerHTML = '<i class="fa-solid fa-trophy text-amber-500"></i>';
+                    titleEl.textContent = `Xuất sắc! Bạn đã học xong toàn bộ từ mới HSK ${level}!`;
+                    descEl.textContent = 'Bạn có thể chuyển sang mục Đã học rồi để ôn tập hoặc nâng lên cấp độ HSK tiếp theo.';
+                } else if (vocabSubTab === 'learned') {
+                    iconEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                    titleEl.textContent = 'Chưa có từ nào trong mục Đã học rồi';
+                    descEl.textContent = 'Hãy học từ ở phần "1. Chưa học" và nhấn nút "Đã học ✓" để lưu vào danh sách này.';
+                } else {
+                    iconEl.innerHTML = '<i class="fa-regular fa-star text-amber-500"></i>';
+                    titleEl.textContent = 'Chưa có từ nào được đánh dấu sao';
+                    descEl.textContent = 'Khi gặp từ nào chưa nhớ, hãy nhấn nút ngôi sao (⭐ Chưa nhớ) để gom vào đây ôn tập riêng.';
+                }
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+
+            if (vocabDisplayMode === 'grid') {
+                gridView.classList.remove('hidden');
+                flashView.classList.add('hidden');
+
+                gridView.innerHTML = filtered.map(item => {
+                    const [zh, py, vi, pos, exZh, exVi] = item;
+                    const safeZh = zh.replace(/'/g, "\\'");
+                    const safeEx = exZh.replace(/'/g, "\\'");
+                    const isLrn = isWordLearned(level, zh);
+                    const isStr = isWordStarred(level, zh);
+
+                    return `
+                        <div class="academic-card rounded-2xl p-4 flex flex-col justify-between space-y-3 border-t-4 ${isStr ? 'border-t-amber-500' : (isLrn ? 'border-t-teal-600' : 'border-t-blue-600')}">
+                            <div class="space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="zh text-2xl font-bold text-slate-950 dark:text-white">${zh}</span>
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${pos}</span>
+                                        </div>
+                                        <div class="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-300 mt-0.5">${py}</div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button onclick="speakChinese('${safeZh}')" class="btn-academic w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-blue-200 dark:border-slate-600 text-blue-700 dark:text-blue-300 flex items-center justify-center" title="Phát âm từ vựng">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                        <button onclick="toggleWordStarred('${safeZh}')" class="btn-academic w-8 h-8 rounded-lg border flex items-center justify-center transition ${isStr ? 'bg-amber-100 dark:bg-amber-950/70 border-amber-400 text-amber-600 dark:text-amber-300' : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-400 hover:text-amber-500'}" title="${isStr ? 'Bỏ đánh dấu sao' : 'Đánh dấu sao (Chưa nhớ)'}">
+                                            <i class="${isStr ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="text-sm font-extrabold text-slate-900 dark:text-slate-100">${vi}</div>
+
+                                <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 space-y-1">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <p class="zh text-xs font-medium text-slate-800 dark:text-slate-200 leading-relaxed">${exZh}</p>
+                                        <button onclick="speakChinese('${safeEx}')" class="text-blue-700 dark:text-blue-300 hover:text-blue-900 shrink-0 mt-0.5" title="Nghe câu ví dụ">
+                                            <i class="fa-solid fa-volume-high text-[11px]"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-600 dark:text-slate-400 italic leading-snug">${exVi}</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700">
+                                <button onclick="toggleWordStarred('${safeZh}')" class="btn-academic py-1.5 px-2.5 rounded-lg text-xs font-bold border transition flex items-center justify-center gap-1 ${isStr ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-800 dark:text-amber-200' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-amber-400'}">
+                                    <i class="${isStr ? 'fa-solid text-amber-500' : 'fa-regular'} fa-star"></i>
+                                    <span>${isStr ? 'Đã gắn sao' : 'Chưa nhớ'}</span>
+                                </button>
+                                <button onclick="toggleWordLearned('${safeZh}')" class="btn-academic py-1.5 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 ${isLrn ? 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-500' : 'bg-teal-600 hover:bg-teal-700 text-white'}">
+                                    <i class="fa-solid ${isLrn ? 'fa-rotate-left' : 'fa-check'}"></i>
+                                    <span>${isLrn ? 'Về Chưa học' : 'Đã học ✓'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                gridView.classList.add('hidden');
+                flashView.classList.remove('hidden');
+                renderVocabFlashcard(filtered);
+            }
+        }
+
+        function renderVocabFlashcard(filtered) {
+            if (vocabFlashIndex >= filtered.length) vocabFlashIndex = Math.max(0, filtered.length - 1);
+            if (vocabFlashIndex < 0) vocabFlashIndex = 0;
+
+            const item = filtered[vocabFlashIndex];
+            const [zh, py, vi, pos, exZh, exVi] = item;
+            const level = appState.level;
+            const isLrn = isWordLearned(level, zh);
+            const isStr = isWordStarred(level, zh);
+
+            const tabNames = {
+                unlearned: 'Đang ôn: Chưa học (未学)',
+                learned: 'Đang ôn: Đã học rồi (已学)',
+                starred: 'Đang ôn: ⭐ Đánh dấu sao (Chưa nhớ)'
+            };
+            document.getElementById('flash-filter-label').textContent = tabNames[vocabSubTab] || '';
+            document.getElementById('flash-counter').textContent = `Thẻ ${vocabFlashIndex + 1} / ${filtered.length}`;
+
+            const statusPill = document.getElementById('flash-status-pill');
+            statusPill.textContent = isLrn ? 'Đã học rồi ✓' : 'Chưa học';
+            statusPill.className = isLrn
+                ? 'text-[11px] font-bold px-2.5 py-1 rounded-md bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200 border border-teal-300 dark:border-teal-700'
+                : 'text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200 border border-blue-300 dark:border-blue-700';
+
+            document.getElementById('flash-zh').textContent = zh;
+            document.getElementById('flash-back-zh').textContent = zh;
+            document.getElementById('flash-py').textContent = py;
+            document.getElementById('flash-pos').textContent = pos;
+            document.getElementById('flash-vi').textContent = vi;
+            document.getElementById('flash-ex-zh').textContent = exZh;
+            document.getElementById('flash-ex-vi').textContent = exVi;
+
+            document.getElementById('flash-front').classList.toggle('hidden', vocabFlashFlipped);
+            document.getElementById('flash-back').classList.toggle('hidden', !vocabFlashFlipped);
+
+            const starTopBtn = document.getElementById('flash-star-btn');
+            starTopBtn.className = isStr
+                ? 'btn-academic w-9 h-9 rounded-lg border border-amber-400 bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-300 flex items-center justify-center transition'
+                : 'btn-academic w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-amber-500 flex items-center justify-center transition';
+            starTopBtn.innerHTML = `<i class="${isStr ? 'fa-solid' : 'fa-regular'} fa-star text-sm"></i>`;
+
+            const starActionBtn = document.getElementById('flash-star-action-btn');
+            starActionBtn.className = isStr
+                ? 'btn-academic py-2.5 px-3 rounded-xl border border-amber-400 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-bold text-xs sm:text-sm'
+                : 'btn-academic py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-amber-400';
+            starActionBtn.innerHTML = `<i class="${isStr ? 'fa-solid text-amber-500' : 'fa-regular'} fa-star mr-1"></i> ${isStr ? 'Đã gắn sao' : 'Chưa nhớ'}`;
+
+            const learnedActionBtn = document.getElementById('flash-learned-action-btn');
+            learnedActionBtn.className = isLrn
+                ? 'btn-academic py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold text-xs sm:text-sm'
+                : 'btn-academic py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm';
+            learnedActionBtn.innerHTML = `<i class="fa-solid ${isLrn ? 'fa-rotate-left' : 'fa-check'} mr-1"></i> ${isLrn ? 'Về Chưa học' : 'Đã học ✓'}`;
+        }
+
+        function flipFlashcard() {
+            SoundFX.click();
+            vocabFlashFlipped = !vocabFlashFlipped;
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered.length > 0) renderVocabFlashcard(filtered);
+        }
+
+        function navigateFlashcard(delta) {
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered.length === 0) return;
+            SoundFX.click();
+            vocabFlashIndex = (vocabFlashIndex + delta + filtered.length) % filtered.length;
+            vocabFlashFlipped = false;
+            renderVocabFlashcard(filtered);
+        }
+
+        function speakCurrentFlashcard() {
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered[vocabFlashIndex]) speakChinese(filtered[vocabFlashIndex][0]);
+        }
+
+        function speakCurrentFlashcardExample() {
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered[vocabFlashIndex]) speakChinese(filtered[vocabFlashIndex][4]);
+        }
+
+        function toggleCurrentFlashcardStar() {
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered[vocabFlashIndex]) toggleWordStarred(filtered[vocabFlashIndex][0], appState.level);
+        }
+
+        function toggleCurrentFlashcardLearned() {
+            const filtered = getFilteredVocabList(appState.level);
+            if (filtered[vocabFlashIndex]) toggleWordLearned(filtered[vocabFlashIndex][0], appState.level);
         }
 
         function speakFocusWord() {
@@ -4326,8 +4947,9 @@
             renderLevelAndDiffSelectors();
             setExamMode('cert');
             renderCertificatesGallery();
+            renderVocabSection();
             updateUI();
-            switchTab('practice');
+            switchTab('vocab');
         });
         window.addEventListener('resize', resizeHanziCanvas);
     </script>
