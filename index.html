@@ -184,7 +184,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anhh cutii</span>
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anh cutii</span>
                         <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/30">汉语水平考试 · HSK 3–6</span>
                     </div>
                     <div class="text-xs text-slate-300 flex items-center gap-2 mt-0.5">
@@ -250,15 +250,20 @@
 
         <!-- ==================== PHÂN KHU: HỌC TỪ MỚI (CHƯA HỌC / ĐÃ HỌC / ĐÁNH DẤU SAO) ==================== -->
         <section id="tab-vocab" class="tab-content hidden space-y-5">
-            <!-- Thanh Chuyển Đổi Giữa Kho Chuẩn HSK & Sổ Tự Note (Kiểu Quizlet) -->
-            <div class="academic-card rounded-2xl p-2 flex flex-col sm:flex-row gap-2">
-                <button id="vocab-source-system" onclick="setVocabSource('system')" class="btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm">
+            <!-- Thanh Chuyển Đổi Giữa Kho Chuẩn HSK, Từ Đồng Nghĩa & Sổ Tự Note (Kiểu Quizlet) -->
+            <div class="academic-card rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button id="vocab-source-system" onclick="setVocabSource('system')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm">
                     <i class="fa-solid fa-book-bookmark"></i>
-                    <span>Kho Từ Chuẩn HSK 3–6 (240 từ)</span>
+                    <span>Kho Từ Chuẩn HSK 3–6</span>
                 </button>
-                <button id="vocab-source-custom" onclick="setVocabSource('custom')" class="btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <button id="vocab-source-synonym" onclick="setVocabSource('synonym')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="fa-solid fa-code-compare text-teal-600 dark:text-teal-400"></i>
+                    <span>Từ Đồng Nghĩa HSK 6</span>
+                    <span id="synonym-vocab-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-600 text-white">18 nhóm</span>
+                </button>
+                <button id="vocab-source-custom" onclick="setVocabSource('custom')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
                     <i class="fa-solid fa-folder-plus text-amber-500"></i>
-                    <span>Sổ Tự Note Từ Mới (Kiểu Quizlet)</span>
+                    <span>Sổ Tự Note (Quizlet)</span>
                     <span id="custom-vocab-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950">0</span>
                 </button>
             </div>
@@ -292,6 +297,17 @@
                             </button>
                         </div>
                     </div>
+                </div>
+
+                <!-- Mục Nhỏ Chia Từ Vựng HSK 6 Theo Từng Bài (Chỉ Hiện Khi Chọn HSK 6) -->
+                <div id="hsk6-lesson-bar" class="hidden pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-folder-tree"></i> Chia Từ Vựng HSK 6 Theo Bài Học:
+                        </span>
+                        <span id="hsk6-lesson-topic-hint" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tất cả 6 bài học HSK 6 (60 từ học thuật)</span>
+                    </div>
+                    <div id="hsk6-lesson-pills" class="flex flex-wrap gap-2"></div>
                 </div>
 
                 <!-- Thanh Tiến Độ Ghi Nhớ Từ Vựng -->
@@ -424,6 +440,62 @@
                 <h3 id="vocab-empty-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Danh sách hiện đang trống</h3>
                 <p id="vocab-empty-desc" class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto"></p>
             </div>
+            </div>
+
+            <!-- ==================== MỤC TỪ ĐỒNG NGHĨA HSK 6 (CHIA BÀI + HIỆN HÀNG DỌC + FLASHCARD KHI ẤN) ==================== -->
+            <div id="vocab-synonym-wrapper" class="hidden space-y-5">
+                <!-- Thanh Điều Khiển Chia Bài Từ Đồng Nghĩa -->
+                <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-teal-600">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-code-compare text-teal-600 dark:text-teal-400"></i>
+                                    <span>Nhóm Từ Đồng Nghĩa HSK 6 (近义词辨析)</span>
+                                </h2>
+                                <span id="synonym-progress-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950/70 text-teal-900 dark:text-teal-200 border border-teal-300 dark:border-teal-700">Đã tích: 0/72 từ</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                Tất cả nhóm từ đồng nghĩa hiển thị đồng đều theo <strong>hàng dọc</strong> cùng lúc. <strong>Chạm vào bất kỳ từ nào</strong> để mở thẻ Flashcard minh họa & phân biệt sắc thái từ đồng nghĩa đó.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input id="synonym-search-input" type="text" oninput="onSynonymSearch(this.value)" placeholder="Tìm từ đồng nghĩa..."
+                                    class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                            </div>
+                            <button onclick="openAddSynonymGroupModal()" class="btn-academic px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm shrink-0">
+                                <i class="fa-solid fa-plus"></i> Thêm Nhóm Mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mục Nhỏ Chia Từ Đồng Nghĩa Theo Từng Bài (Bài 1 - Bài 6) -->
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                                <i class="fa-solid fa-layer-group mr-1"></i> Chọn Mục Nhỏ Theo Bài Học:
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button id="syn-filter-all" onclick="setSynonymFilter('all')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Tất cả</button>
+                                <button id="syn-filter-unchecked" onclick="setSynonymFilter('unchecked')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Chưa tích</button>
+                                <button id="syn-filter-starred" onclick="setSynonymFilter('starred')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Chưa nhớ</button>
+                            </div>
+                        </div>
+                        <div id="synonym-lesson-pills" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Danh Sách Tất Cả Nhóm Từ Đồng Nghĩa Hiển Thị Đồng Đều Hàng Dọc Cùng Lúc -->
+                <div id="synonym-groups-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Trạng Thái Trống Từ Đồng Nghĩa -->
+                <div id="synonym-empty-box" class="hidden academic-card rounded-2xl p-8 text-center space-y-2">
+                    <div class="text-3xl text-slate-400"><i class="fa-solid fa-code-compare"></i></div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Không tìm thấy nhóm từ đồng nghĩa phù hợp</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Hãy đổi bộ lọc hoặc bấm nút <strong>Thêm Nhóm Mới</strong> để tự note nhóm từ đồng nghĩa của bạn.</p>
+                </div>
             </div>
 
             <!-- ==================== SỔ TỰ NOTE TỪ MỚI (PHONG CÁCH QUIZLET) ==================== -->
@@ -1452,6 +1524,195 @@
                 </div>
             </div>
 
+            <!-- Official HSK Certificate Paper Preview -->
+            <div class="cert-paper rounded-2xl p-4 sm:p-7">
+                <div class="cert-inner-frame rounded-xl p-5 sm:p-7 space-y-5 text-center relative">
+                    <div class="space-y-1">
+                        <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-blue-900">HSK ACADEMIC PRO · SIMULATED EXAMINATION BOARD</div>
+                        <div class="zh text-2xl sm:text-4xl font-bold text-slate-900">汉语水平考试成绩报告</div>
+                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-700">Chứng Chỉ Đạt Chuẩn Năng Lực Hán Ngữ (Mô Phỏng)</div>
+                    </div>
+
+                    <div class="border-y border-amber-600/30 py-4 space-y-1">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chứng nhận thí sinh (考生姓名)</div>
+                        <div id="cert-view-name" class="text-2xl sm:text-3xl font-extrabold text-blue-950 tracking-wide">HỌC VIÊN HSK</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-700">
+                            Hoàn thành đạt chuẩn kỳ thi giả định trình độ <strong id="cert-view-level" class="text-blue-900">HSK 3 · 三级</strong>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
+                            <div class="text-[11px] font-bold text-slate-500 zh">听力 · Nghe</div>
+                            <div id="cert-view-listen" class="text-xl font-extrabold text-slate-900">0</div>
+                            <div class="text-[10px] text-slate-400">/ 100</div>
+                        </div>
+                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
+                            <div class="text-[11px] font-bold text-slate-500 zh">阅读 · Đọc</div>
+                            <div id="cert-view-read" class="text-xl font-extrabold text-slate-900">0</div>
+                            <div class="text-[10px] text-slate-400">/ 100</div>
+                        </div>
+                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
+                            <div class="text-[11px] font-bold text-slate-500 zh">书写 · Viết/Từ</div>
+                            <div id="cert-view-write" class="text-xl font-extrabold text-slate-900">0</div>
+                            <div class="text-[10px] text-slate-400">/ 100</div>
+                        </div>
+                        <div class="bg-blue-950 text-white rounded-lg p-2.5">
+                            <div class="text-[11px] font-bold text-amber-300 zh">总分 · Tổng</div>
+                            <div id="cert-view-total" class="text-xl font-extrabold">0</div>
+                            <div class="text-[10px] text-blue-200">/ 300</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-3 text-left text-xs">
+                        <div class="space-y-1 font-semibold text-slate-700">
+                            <div>Xếp loại (等级): <strong id="cert-view-grade" class="text-blue-950">Đạt chuẩn</strong></div>
+                            <div>Số báo danh: <strong id="cert-view-ticket" class="font-mono text-slate-900">HSK-0000</strong></div>
+                            <div>Ngày cấp: <strong id="cert-view-date" class="text-slate-900">--/--/----</strong></div>
+                        </div>
+                        <div class="cert-stamp flex flex-col items-center justify-center text-center shrink-0">
+                            <span class="zh text-[10px] font-bold">汉考模拟</span>
+                            <span class="zh text-xl font-extrabold leading-none my-0.5">合格</span>
+                            <span class="text-[9px] font-extrabold tracking-widest">CERTIFIED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL FLASHCARD TỪ ĐỒNG NGHĨA (HIỆN KHI ẤN VÀO MỖI TỪ) ==================== -->
+    <div id="synonym-flashcard-modal" onclick="if(event.target===this) closeSynonymFlashcardModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="w-full max-w-xl my-auto academic-card rounded-3xl overflow-hidden shadow-2xl border-2 border-teal-500/70">
+            <!-- Phần Ảnh Minh Họa Flashcard (Visual Card Banner) -->
+            <div id="syn-fc-banner" class="relative bg-gradient-to-br from-[#0F172A] via-[#134E4A] to-[#0F766E] text-white p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="syn-fc-group-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-teal-100">
+                        Bài 1 · Nhóm từ đồng nghĩa
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="speakActiveSynonymWord()" class="btn-academic w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center" title="Phát âm tiếng Trung">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                        <button id="syn-fc-star-btn" onclick="toggleActiveSynonymStar()" class="btn-academic w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center" title="Đánh dấu sao (Chưa nhớ)">
+                            <i class="fa-regular fa-star text-sm"></i>
+                        </button>
+                        <button onclick="closeSynonymFlashcardModal()" class="btn-academic w-9 h-9 rounded-xl bg-white/15 hover:bg-rose-500/80 border border-white/25 text-white flex items-center justify-center" title="Đóng thẻ">
+                            <i class="fa-solid fa-xmark text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung Hình Thẻ Flashcard Minh Họa Chữ Hán + Biểu Tượng Trực Quan -->
+                <div class="flex items-center gap-4 sm:gap-5 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
+                    <div id="syn-fc-visual-box" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 text-slate-900 flex flex-col items-center justify-center shadow-lg shrink-0 border-2 border-amber-300">
+                        <span id="syn-fc-emoji" class="text-3xl sm:text-4xl leading-none">📦</span>
+                        <span id="syn-fc-pos-pill" class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 mt-1.5">Động từ</span>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div id="syn-fc-zh" class="zh text-4xl sm:text-5xl font-bold text-white tracking-wide leading-tight">包括</div>
+                        <div id="syn-fc-py" class="text-sm sm:text-base font-bold text-amber-300">bāokuò</div>
+                        <div id="syn-fc-vi" class="text-sm sm:text-base font-extrabold text-teal-100">bao gồm, gồm có</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội Dung Trọng Tâm Phân Biệt Từ Đồng Nghĩa -->
+            <div class="p-5 sm:p-6 space-y-4">
+                <!-- Điểm Khác Biệt Cốt Lõi -->
+                <div class="bg-amber-50 dark:bg-amber-950/35 border-l-4 border-amber-500 rounded-r-xl p-3.5 space-y-1">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-key"></i> Điểm Phân Biệt Cốt Lõi (Trọng Tâm)
+                    </div>
+                    <p id="syn-fc-nuance" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+                </div>
+
+                <!-- Cụm Từ Hay Đi Kèm (搭配) -->
+                <div id="syn-fc-colloc-wrap" class="space-y-1.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-link text-teal-600 mr-1"></i> Cụm từ hay kết hợp (常用搭配):
+                    </div>
+                    <div id="syn-fc-collocs" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Câu Ví Dụ Minh Họa -->
+                <div id="syn-fc-ex-wrap" class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ví dụ ứng dụng chuẩn HSK 6</span>
+                        <button onclick="speakActiveSynonymExample()" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-volume-high"></i> Nghe câu
+                        </button>
+                    </div>
+                    <p id="syn-fc-ex-zh" class="zh text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed"></p>
+                    <p id="syn-fc-ex-vi" class="text-xs text-slate-600 dark:text-slate-300 italic"></p>
+                </div>
+
+                <!-- Chuyển Nhanh Giữa Các Từ Đồng Nghĩa Cùng Nhóm Để So Sánh -->
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Chạm nhanh các từ đồng nghĩa cùng nhóm để đối chiếu:
+                    </div>
+                    <div id="syn-fc-siblings" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Nút Tích Đã Nhớ & Điều Hướng -->
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button id="syn-fc-check-btn" onclick="toggleActiveSynonymChecked()" class="btn-academic flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-regular fa-square"></i> <span>Đánh dấu đã thuộc</span>
+                    </button>
+                    <button onclick="closeSynonymFlashcardModal()" class="btn-academic py-2.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold text-xs sm:text-sm">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TỰ THÊM NHÓM TỪ ĐỒNG NGHĨA MỚI ==================== -->
+    <div id="add-synonym-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="academic-card w-full max-w-lg my-auto rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-code-compare text-teal-600"></i> Thêm Nhóm Từ Đồng Nghĩa Mới
+                </h3>
+                <button onclick="closeAddSynonymGroupModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveCustomSynonymGroup(event)" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-1">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Thuộc Bài Học</label>
+                        <select id="syn-new-lesson" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-900 dark:text-white">
+                            <option value="1">Bài 1</option>
+                            <option value="2">Bài 2</option>
+                            <option value="3">Bài 3</option>
+                            <option value="4">Bài 4</option>
+                            <option value="5">Bài 5</option>
+                            <option value="6">Bài 6</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Nhóm Đồng Nghĩa *</label>
+                        <input id="syn-new-title" type="text" required maxlength="60" placeholder="VD: Nhóm Bao gồm · Chứa đựng"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Danh sách các từ đồng nghĩa (Mỗi dòng 1 từ) *</label>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 font-mono bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                        Chữ Hán | Pinyin | Nghĩa Việt | Điểm phân biệt | Ví dụ<br>
+                        包括 | bāokuò | bao gồm | Liệt kê bộ phận cấu thành | 费用包括住宿。
+                    </div>
+                    <textarea id="syn-new-lines" rows="6" required placeholder="包括 | bāokuò | bao gồm | Dùng khi liệt kê các thành phần&#10;包裹 | bāoguǒ | bọc lại, bưu kiện | Nhấn mạnh gói bọc bên ngoài"
+                        class="zh w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeAddSynonymGroupModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold">Hủy</button>
+                    <button type="submit" class="btn-academic px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold">Lưu Nhóm Đồng Nghĩa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL TẠO / SỬA HỌC PHẦN (QUIZLET SET) ==================== -->
     <div id="custom-set-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="academic-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4">
@@ -1703,6 +1964,11 @@
             seenQuestions: { 3: [], 4: [], 5: [], 6: [] },
             learnedVocab: { 3: [], 4: [], 5: [], 6: [] },
             starredVocab: { 3: [], 4: [], 5: [], 6: [] },
+            hsk6Lesson: 'all',
+            synonymLesson: 'all',
+            synonymChecked: {},
+            synonymStarred: {},
+            customSynonymGroups: [],
             customSets: JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SETS)),
             activeCustomSetId: 'set_sbt_hsk6_1',
             skillStats: JSON.parse(JSON.stringify(DEFAULT_SKILLS)),
@@ -1731,6 +1997,9 @@
                         3: [], 4: [], 5: [], 6: [],
                         ...(parsed.starredVocab || {})
                     },
+                    synonymChecked: parsed.synonymChecked && typeof parsed.synonymChecked === 'object' ? parsed.synonymChecked : {},
+                    synonymStarred: parsed.synonymStarred && typeof parsed.synonymStarred === 'object' ? parsed.synonymStarred : {},
+                    customSynonymGroups: Array.isArray(parsed.customSynonymGroups) ? parsed.customSynonymGroups : [],
                     customSets: Array.isArray(parsed.customSets) ? parsed.customSets : JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SETS)),
                     skillStats: { ...JSON.parse(JSON.stringify(DEFAULT_SKILLS)), ...(parsed.skillStats || {}) },
                     levelStats: { ...JSON.parse(JSON.stringify(DEFAULT_LEVEL_STATS)), ...(parsed.levelStats || {}) }
@@ -2737,6 +3006,189 @@
         };
 
         /* =====================================================================
+           4C. PHÂN CHIA BÀI HỌC HSK 6 (6 BÀI x 10 TỪ) & KHO NHÓM TỪ ĐỒNG NGHĨA HSK 6
+           ===================================================================== */
+        const HSK6_LESSON_META = [
+            { id: 1, title: 'Bài 1', topic: 'Học thuật, Tư duy & Diễn giải', start: 0, end: 10 },
+            { id: 2, title: 'Bài 2', topic: 'Văn hóa, Cộng đồng & Phân tích', start: 10, end: 20 },
+            { id: 3, title: 'Bài 3', topic: 'Chính sách, Kinh tế & Xã hội', start: 20, end: 30 },
+            { id: 4, title: 'Bài 4', topic: 'Công nghệ, Đổi mới & Bản sắc', start: 30, end: 40 },
+            { id: 5, title: 'Bài 5', topic: 'Chiến lược, Chuyển đổi số & Quản trị', start: 40, end: 50 },
+            { id: 6, title: 'Bài 6', topic: 'Chính luận & Văn viết Cao cấp', start: 50, end: 60 }
+        ];
+
+        const HSK6_SYNONYM_GROUPS = [
+            // BÀI 1
+            {
+                id: 'syn_b1_1', lesson: 1, title: 'Nhóm 1: Bao gồm · Bao bọc · Chứa đựng', emoji: '📦',
+                words: [
+                    { zh: '包括', py: 'bāokuò', vi: 'bao gồm, gồm có', pos: 'Động từ', emoji: '📋', nuance: 'Dùng khi liệt kê rõ ràng các bộ phận hoặc ví dụ cấu thành nên một tổng thể (nhấn mạnh phạm vi liệt kê cụ thể).', collocs: ['包括在内', '主要包括', '包括以下几个方面'], exZh: '本次会议的议题包括人工智能伦理与数据安全。', exVi: 'Chủ đề hội nghị lần này bao gồm đạo đức AI và an toàn dữ liệu.' },
+                    { zh: '包裹', py: 'bāoguǒ', vi: 'bọc lại, gói bọc; bưu kiện', pos: 'Động/Danh từ', emoji: '📦', nuance: 'Nhấn mạnh hành động dùng vật liệu (giấy, vải, lớp vỏ) gói bọc kín xung quanh một vật thể vật lý; làm danh từ nghĩa là bưu kiện.', collocs: ['寄包裹', '包裹严实', '被大雪包裹'], exZh: '他把易碎的瓷器用气泡膜仔细包裹起来。', exVi: 'Anh ấy dùng màng xốp hơi bọc kỹ món đồ sứ dễ vỡ lại.' },
+                    { zh: '包含', py: 'bāohán', vi: 'chứa đựng, hàm chứa bên trong', pos: 'Động từ', emoji: '💎', nuance: 'Nhấn mạnh những yếu tố trừu tượng (ý nghĩa, tình cảm, thành phần) được chứa đựng ngầm bên trong, không nhất thiết liệt kê từng món.', collocs: ['包含深意', '包含着感情', '包含多个要素'], exZh: '这句看似简单的话包含了导师对我们的殷切期望。', exVi: 'Câu nói tưởng chừng đơn giản này chứa đựng kỳ vọng sâu sắc của thầy.' },
+                    { zh: '涵盖', py: 'hángài', vi: 'bao hàm, bao quát toàn diện', pos: 'Động từ', emoji: '🌐', nuance: 'Từ văn viết trang trọng HSK 6, chỉ phạm vi phủ rộng lớn, bao trùm nhiều lĩnh vực hoặc thời kỳ.', collocs: ['涵盖范围', '涵盖多个领域', '全面涵盖'], exZh: '这部辞书涵盖了两千余年来汉语词汇的演变语料。', exVi: 'Bộ từ điển này bao quát kho ngữ liệu biến đổi từ vựng hơn 2.000 năm.' }
+                ]
+            },
+            {
+                id: 'syn_b1_2', lesson: 1, title: 'Nhóm 2: Làm sáng tỏ · Giải thích', emoji: '💡',
+                words: [
+                    { zh: '阐明', py: 'chǎnmíng', vi: 'làm sáng tỏ, trình bày rõ', pos: 'Động từ', emoji: '🔦', nuance: 'Rất trang trọng (văn viết/học thuật), dùng cho quan điểm, lập trường, nguyên lý sâu sắc cần phân tích cho rõ ràng.', collocs: ['阐明观点', '阐明立场', '阐明原理'], exZh: '作者在绪论中简明扼要地阐明了本文的理论框架。', exVi: 'Tác giả đã làm sáng tỏ ngắn gọn khung lý thuyết trong phần dẫn nhập.' },
+                    { zh: '诠释', py: 'quánshì', vi: 'diễn giải, lý giải sâu sắc', pos: 'Động từ', emoji: '🎭', nuance: 'Nhấn mạnh giải thích tầng nghĩa sâu xa của tác phẩm văn học, nghệ thuật, triết học hoặc tái hiện bằng cách hiểu riêng.', collocs: ['重新诠释', '深刻诠释', '完美诠释'], exZh: '每位艺术家都会结合时代对经典剧作作出全新诠释。', exVi: 'Mỗi nghệ sĩ đều mang lại cách diễn giải mới cho kịch kinh điển.' },
+                    { zh: '解释', py: 'jiěshì', vi: 'giải thích (nguyên nhân/ý nghĩa)', pos: 'Động/Danh từ', emoji: '💬', nuance: 'Thông dụng nhất trong cả khẩu ngữ và văn viết; giải thích nguyên nhân sự việc, hiểu lầm hoặc định nghĩa từ ngữ.', collocs: ['解释原因', '解释清楚', '合理解释'], exZh: '请你向评委详细解释一下这组异常数据的来源。', exVi: 'Xin bạn giải thích chi tiết nguồn gốc nhóm số liệu bất thường này.' },
+                    { zh: '说明', py: 'shuōmíng', vi: 'nêu rõ, thuyết minh, chứng tỏ', pos: 'Động/Danh từ', emoji: '📄', nuance: 'Trình bày thông tin khách quan cho người khác hiểu hoặc dùng làm căn cứ chứng minh một kết luận.', collocs: ['说明情况', '足以说明', '使用说明'], exZh: '大量实证结果充分说明该研究假设是成立的。', exVi: 'Nhiều kết quả thực chứng cho thấy rõ giả thuyết nghiên cứu này đúng.' }
+                ]
+            },
+            {
+                id: 'syn_b1_3', lesson: 1, title: 'Nhóm 3: Ngăn chặn · Kìm hãm', emoji: '🛡️',
+                words: [
+                    { zh: '遏制', py: 'èzhì', vi: 'kiềm chế, ngăn chặn đà lan rộng', pos: 'Động từ', emoji: '🛑', nuance: 'Thường đi với các xu hướng tiêu cực quy mô vĩ mô (lạm phát, sa mạc hóa, dịch bệnh) nhằm chặn đứng đà phát triển xấu.', collocs: ['遏制趋势', '遏制蔓延', '有效遏制'], exZh: '如果不及时采取手段，土地荒漠化趋势将难以遏制。', exVi: 'Nếu không kịp xử lý, xu hướng sa mạc hóa sẽ khó lòng ngăn chặn.' },
+                    { zh: '抵制', py: 'dǐzhì', vi: 'tẩy chay, chống cự, bài trừ', pos: 'Động từ', emoji: '✋', nuance: 'Thể hiện thái độ chủ động phản đối, từ chối không tiếp nhận hàng hóa, hành vi hay tư tưởng xấu từ bên ngoài.', collocs: ['坚决抵制', '抵制诱惑', '抵制不良风气'], exZh: '学术界应当坚决抵制任何形式的论文造假行为。', exVi: 'Giới học thuật cần kiên quyết bài trừ mọi hành vi làm giả luận văn.' },
+                    { zh: '制止', py: 'zhìzhǐ', vi: 'ngăn cản, đình chỉ ngay lập tức', pos: 'Động từ', emoji: '🚨', nuance: 'Dùng lực lượng, quy định hoặc hành động trực tiếp buộc một hành vi sai trái đang diễn ra phải dừng lại ngay.', collocs: ['及时制止', '制止违法行为', '加以制止'], exZh: '管理员及时制止了在古建筑墙面刻画的行为。', exVi: 'Nhân viên quản lý đã kịp thời ngăn chặn hành vi khắc vẽ lên tường cổ.' },
+                    { zh: '控制', py: 'kòngzhì', vi: 'kiểm soát, khống chế', pos: 'Động từ', emoji: '🎛️', nuance: 'Trung tính, nhấn mạnh làm chủ đối tượng trong phạm vi cho phép (kiểm soát chi phí, cảm xúc, tốc độ).', collocs: ['控制成本', '控制情绪', '严格控制'], exZh: '实验室必须严格控制恒温箱内的温度波动范围。', exVi: 'Phòng thí nghiệm phải kiểm soát nghiêm biên độ nhiệt trong tủ ấm.' }
+                ]
+            },
+            // BÀI 2
+            {
+                id: 'syn_b2_1', lesson: 2, title: 'Nhóm 4: Nghiêm túc · Chặt chẽ', emoji: '📐',
+                words: [
+                    { zh: '严谨', py: 'yánjǐn', vi: 'nghiêm cẩn, chặt chẽ, chuẩn xác', pos: 'Tính từ', emoji: '🔬', nuance: 'Chuyên dùng cho học thuật, cấu trúc bài viết, logic lập luận — không có kẽ hở hay sai sót cẩu thả.', collocs: ['治学严谨', '逻辑严谨', '结构严谨'], exZh: '科学研究必须保持严谨求实的治学态度。', exVi: 'Nghiên cứu khoa học phải giữ thái độ học thuật chặt chẽ, thực tế.' },
+                    { zh: '严肃', py: 'yánsù', vi: 'nghiêm trang, nghiêm túc', pos: 'Tính từ', emoji: '🏛️', nuance: 'Dùng cho bầu không khí, nét mặt, thái độ đối xử với vấn đề quan trọng (không đùa cợt, trang nghiêm).', collocs: ['表情严肃', '气氛严肃', '严肃对待'], exZh: '讨论学术规范问题时，教授的神情格外严肃。', exVi: 'Khi thảo luận chuẩn mực học thuật, nét mặt giáo sư đặc biệt nghiêm trang.' },
+                    { zh: '严厉', py: 'yánlì', vi: 'nghiêm khắc, gay gắt', pos: 'Tính từ', emoji: '⚖️', nuance: 'Nhấn mạnh mức độ mạnh tay, không khoan nhượng trong phê bình, trừng phạt hoặc xử lý kỷ luật.', collocs: ['严厉批评', '严厉打击', '措施严厉'], exZh: '学校对考试作弊行为采取了十分严厉的处分措施。', exVi: 'Nhà trường áp dụng biện pháp kỷ luật rất nghiêm khắc với gian lận thi cử.' },
+                    { zh: '严峻', py: 'yánjùn', vi: 'nghiêm trọng, gay go, khốc liệt', pos: 'Tính từ', emoji: '⛈️', nuance: 'Chỉ tình hình, thử thách, cục diện bên ngoài vô cùng khó khăn, áp lực và đáng lo ngại.', collocs: ['形势严峻', '严峻考验', '严峻挑战'], exZh: '全球气候变化给沿海城市带来了严峻的生态挑战。', exVi: 'Biến đổi khí hậu mang đến thách thức sinh thái gay go cho đô thị ven biển.' }
+                ]
+            },
+            {
+                id: 'syn_b2_2', lesson: 2, title: 'Nhóm 5: Làm nổi bật · Thể hiện', emoji: '✨',
+                words: [
+                    { zh: '凸显', py: 'tūxiǎn', vi: 'làm nổi bật rõ nét (vấn đề/ưu thế)', pos: 'Động từ', emoji: '📈', nuance: 'Văn viết báo chí HSK 6: khiến một đặc điểm, mâu thuẫn hoặc ưu thế hiện lên rất rõ rệt giữa bối cảnh chung.', collocs: ['日益凸显', '充分凸显', '优势凸显'], exZh: '在危机应对中，基层治理的韧性得到了充分凸显。', exVi: 'Trong ứng phó khủng hoảng, sức chống chịu quản trị được làm nổi bật rõ.' },
+                    { zh: '彰显', py: 'zhāngxiǎn', vi: 'làm rạng rỡ, biểu dương rõ nét', pos: 'Động từ', emoji: '🏅', nuance: 'Sắc thái trang trọng, tích cực; làm tôn lên giá trị đẹp đẽ, sức mạnh, bản lĩnh hay tinh hoa văn hóa.', collocs: ['彰显魅力', '彰显实力', '彰显匠心'], exZh: '这部纪录片充分彰显了东方传统工艺的匠心之美。', exVi: 'Bộ phim tài liệu làm rạng rỡ vẻ đẹp tài hoa của thủ công phương Đông.' },
+                    { zh: '体现', py: 'tǐxiàn', vi: 'thể hiện ra qua hành động/hình thức', pos: 'Động từ', emoji: '🪞', nuance: 'Tính chất, tư tưởng hoặc quy luật trừu tượng được biểu hiện cụ thể thông qua sự vật hoặc việc làm cụ thể.', collocs: ['充分体现', '体现在细节中', '体现价值'], exZh: '城市公共建筑深刻体现了一座城市的文化品格。', exVi: 'Kiến trúc công cộng thể hiện sâu sắc bản sắc văn hóa của đô thị.' },
+                    { zh: '反映', py: 'fǎnyìng', vi: 'phản ánh, báo cáo lại thực trạng', pos: 'Động từ', emoji: '📰', nuance: 'Phản chiếu trung thực hiện thực khách quan (tác phẩm, số liệu phản ánh xã hội) hoặc trình bày ý kiến lên cấp trên.', collocs: ['真实反映', '反映问题', '反映时代'], exZh: '这组消费指数敏锐地反映了居民生活水平的变化。', exVi: 'Nhóm chỉ số tiêu dùng này phản ánh nhạy bén biến đổi mức sống cư dân.' }
+                ]
+            },
+            {
+                id: 'syn_b2_3', lesson: 2, title: 'Nhóm 6: Gạt bỏ · Từ bỏ', emoji: '🗑️',
+                words: [
+                    { zh: '摒弃', py: 'bìngqì', vi: 'gạt bỏ, loại bỏ hoàn toàn', pos: 'Động từ', emoji: '🚫', nuance: 'Rất trang trọng (HSK 6), chuyên dùng để bỏ hẳn tư tưởng lạc hậu, thành kiến, mô hình cũ kỹ sai lầm.', collocs: ['坚决摒弃', '摒弃偏见', '摒弃粗放模式'], exZh: '高质量发展必须坚决摒弃牺牲生态环境的粗放模式。', exVi: 'Phát triển chất lượng cao phải kiên quyết gạt bỏ mô hình thô sơ hại môi trường.' },
+                    { zh: '放弃', py: 'fàngqì', vi: 'từ bỏ (quyền lợi, kế hoạch, mục tiêu)', pos: 'Động từ', emoji: '🏳️', nuance: 'Phổ biến nhất; chủ động buông bỏ một quyền lợi, cơ hội hoặc ngừng theo đuổi mục tiêu vốn có.', collocs: ['轻言放弃', '放弃机会', '放弃权利'], exZh: '面对实验瓶颈，团队成员没有一个人轻言放弃。', exVi: 'Trước nút thắt thí nghiệm, không thành viên nào dễ dàng từ bỏ.' },
+                    { zh: '抛弃', py: 'pāoqì', vi: 'ruồng bỏ, vứt bỏ (sắc thái mạnh)', pos: 'Động từ', emoji: '💨', nuance: 'Sắc thái dứt khoát hoặc phê phán (bỏ rơi người thân, bị thời đại đào thải/ruồng bỏ).', collocs: ['被时代抛弃', '抛弃旧观念', '无情抛弃'], exZh: '不愿学习新技术的企业最终难免会被市场抛弃。', exVi: 'Doanh nghiệp không chịu học công nghệ mới cuối cùng khó tránh bị thị trường đào thải.' },
+                    { zh: '舍弃', py: 'shěqì', vi: 'hy sinh, buông bỏ dù còn tiếc nuối', pos: 'Động từ', emoji: '⚖️', nuance: 'Nhấn mạnh phải chấp nhận bỏ đi một phần đáng quý để bảo toàn hoặc lựa chọn điều quan trọng hơn.', collocs: ['有所舍弃', '舍弃次要细节', '学会舍弃'], exZh: '为了突出核心论点，编辑不得不舍弃几段精彩插叙。', exVi: 'Để làm nổi bật luận điểm chính, biên tập viên đành bỏ vài đoạn xen kẽ hay.' }
+                ]
+            },
+            // BÀI 3
+            {
+                id: 'syn_b3_1', lesson: 3, title: 'Nhóm 7: Đo lường · Cân nhắc', emoji: '⚖️',
+                words: [
+                    { zh: '衡量', py: 'héngliáng', vi: 'đo lường, đánh giá theo tiêu chuẩn', pos: 'Động từ', emoji: '📏', nuance: 'Dùng một thước đo/chỉ tiêu cụ thể để đánh giá giá trị, nặng nhẹ hay mức độ thành công.', collocs: ['衡量标准', '衡量价值', '客观衡量'], exZh: '论文数量已不再是衡量学者贡献的唯一尺标。', exVi: 'Số lượng bài báo không còn là thước đo duy nhất đánh giá đóng góp học giả.' },
+                    { zh: '权衡', py: 'quánhéng', vi: 'cân nhắc thiệt hơn giữa các phương án', pos: 'Động từ', emoji: '⚖️', nuance: 'Nhấn mạnh đặt hai mặt lợi – hại, được – mất lên bàn cân để chọn phương án tối ưu.', collocs: ['权衡利弊', '审慎权衡', '权衡得失'], exZh: '决策者必须在治理效果与运行成本之间审慎权衡。', exVi: 'Người hoạch định chính sách phải cân nhắc kỹ giữa hiệu quả và chi phí.' },
+                    { zh: '斟酌', py: 'zhēnzhuó', vi: 'cân nhắc tỉ mỉ từng câu chữ/chi tiết', pos: 'Động từ', emoji: '✒️', nuance: 'Thường dùng khi gọt giũa ngôn từ, dịch thuật văn chương hoặc suy tính cẩn trọng xem việc gì có thỏa đáng không.', collocs: ['反复斟酌', '斟酌字句', '仔细斟酌'], exZh: '译者在处理古诗词意象时往往需要反复斟酌字句。', exVi: 'Dịch giả xử lý thơ cổ thường phải cân nhắc tỉ mỉ từng câu chữ.' },
+                    { zh: '考量', py: 'kǎoliáng', vi: 'xem xét tổng hợp nhiều nhân tố', pos: 'Động/Danh từ', emoji: '🧭', nuance: 'Thiên về văn viết chính luận, nhấn mạnh cân nhắc chiến lược dựa trên nhiều yếu tố dài hạn.', collocs: ['综合考量', '战略考量', '多方考量'], exZh: '选址方案是综合考量交通、人才与生态后的结果。', exVi: 'Phương án chọn địa điểm là kết quả cân nhắc tổng hợp giao thông, nhân lực và sinh thái.' }
+                ]
+            },
+            {
+                id: 'syn_b3_2', lesson: 3, title: 'Nhóm 8: Xây dựng · Kiến tạo', emoji: '🏗️',
+                words: [
+                    { zh: '构建', py: 'gòujiàn', vi: 'xây dựng (hệ thống, mô hình trừu tượng)', pos: 'Động từ', emoji: '🧩', nuance: 'Chuyên dùng cho đối tượng trừu tượng có cấu trúc hoàn chỉnh: hệ thống, khuôn khổ, mạng lưới, cơ chế.', collocs: ['构建体系', '构建框架', '构建新格局'], exZh: '构建终身教育体系是应对知识快速更新的必然选择。', exVi: 'Xây dựng hệ thống giáo dục suốt đời là lựa chọn tất yếu.' },
+                    { zh: '构筑', py: 'gòuzhù', vi: 'kiến thiết vững chắc (phòng tuyến/nền tảng)', pos: 'Động từ', emoji: '🏰', nuance: 'Mang sắc thái kiên cố, bền vững như xây đắp thành lũy, hàng rào an ninh hoặc đỉnh cao nhân tài.', collocs: ['构筑防线', '构筑高地', '构筑屏障'], exZh: '协同创新有助于构筑面向未来的高水平人才高地。', exVi: 'Đổi mới hiệp đồng giúp kiến thiết trung tâm nhân lực trình độ cao.' },
+                    { zh: '建立', py: 'jiànlì', vi: 'thiết lập, thành lập (thông dụng)', pos: 'Động từ', emoji: '🤝', nuance: 'Phạm vi rộng nhất: thiết lập mối quan hệ, tổ chức, chế độ, niềm tin, tiêu chuẩn.', collocs: ['建立联系', '建立制度', '建立信任'], exZh: '两所高校正式建立了常态化学生交换机制。', exVi: 'Hai trường đại học chính thức thiết lập cơ chế trao đổi sinh viên thường kỳ.' },
+                    { zh: '创立', py: 'chuànglì', vi: 'sáng lập (lần đầu tiên từ con số 0)', pos: 'Động từ', emoji: '🌟', nuance: 'Nhấn mạnh tính khởi đầu, mở đường: sáng lập học phái, lý thuyết, thương hiệu, tổ chức chưa từng có.', collocs: ['创立学派', '创立品牌', '共同创立'], exZh: '这所跨学科研究中心由几位教授于十年前共同创立。', exVi: 'Trung tâm nghiên cứu liên ngành này do các giáo sư đồng sáng lập 10 năm trước.' }
+                ]
+            },
+            {
+                id: 'syn_b3_3', lesson: 3, title: 'Nhóm 9: Hội tụ · Gắn kết', emoji: '🧲',
+                words: [
+                    { zh: '汇聚', py: 'huìjù', vi: 'hội tụ, quy tụ từ nhiều nguồn', pos: 'Động từ', emoji: '🌊', nuance: 'Hình ảnh nhiều dòng chảy đổ về một điểm: hội tụ nhân tài, trí tuệ, dòng vốn, nguồn lực từ khắp nơi.', collocs: ['汇聚人才', '汇聚力量', '汇聚一堂'], exZh: '本次国际论坛汇聚了来自四十余所顶尖高校的学者。', exVi: 'Diễn đàn quốc tế lần này quy tụ học giả từ hơn 40 trường hàng đầu.' },
+                    { zh: '凝聚', py: 'níngjù', vi: 'ngưng tụ, gắn kết chặt chẽ tinh thần', pos: 'Động từ', emoji: '🤝', nuance: 'Nhấn mạnh sự kết dính bền chặt về tâm huyết, đồng thuận, sức mạnh tinh thần hay công sức kết tinh.', collocs: ['凝聚共识', '凝聚人心', '凝聚心血'], exZh: '共同的文化记忆能够有效凝聚海内外的情感认同。', exVi: 'Ký ức văn hóa chung gắn kết hiệu quả bản sắc tình cảm cộng đồng.' },
+                    { zh: '聚集', py: 'jùjí', vi: 'tụ tập, tập hợp lại một chỗ', pos: 'Động từ', emoji: '👥', nuance: 'Thiên về sự tập trung vật lý của người hoặc sự vật tại một không gian cụ thể.', collocs: ['人群聚集', '产业聚集', '聚集在一起'], exZh: '学术报告厅门前早早就聚集了大批旁听学生。', exVi: 'Trước cửa hội trường từ sớm đã tập trung đông đảo sinh viên dự thính.' },
+                    { zh: '集中', py: 'jízhōng', vi: 'tập trung (nguồn lực, chú ý)', pos: 'Động/Tính từ', emoji: '🎯', nuance: 'Dồn sức lực, sự chú ý, thời gian hoặc tài nguyên phân tán về một mục tiêu trọng điểm.', collocs: ['集中精力', '集中资源', '高度集中'], exZh: '冲刺阶段应集中精力攻克高频错题与薄弱环节。', exVi: 'Giai đoạn nước rút cần tập trung sức lực xử lý các câu hay sai.' }
+                ]
+            },
+            // BÀI 4
+            {
+                id: 'syn_b4_1', lesson: 4, title: 'Nhóm 10: Tham khảo · Học hỏi', emoji: '📚',
+                words: [
+                    { zh: '借鉴', py: 'jièjiàn', vi: 'tham khảo chọn lọc, rút kinh nghiệm', pos: 'Động từ', emoji: '🔍', nuance: 'Lấy kinh nghiệm thành công hoặc bài học thất bại của người khác làm gương soi để cải tiến cho mình (có chọn lọc).', collocs: ['互相借鉴', '借鉴经验', '值得借鉴'], exZh: '推进法治现代化既要立足国情，又要善于借鉴国际经验。', exVi: 'Hiện đại hóa pháp quyền cần vừa bám sát quốc tình vừa biết tham khảo quốc tế.' },
+                    { zh: '参考', py: 'cānkǎo', vi: 'tham khảo (tài liệu, số liệu)', pos: 'Động từ', emoji: '📖', nuance: 'Tra cứu tài liệu, dữ liệu, ý kiến để có thêm căn cứ đối chiếu trước khi tự quyết định.', collocs: ['参考文献', '仅供参考', '参考意见'], exZh: '撰写论文时必须规范标注所有参考文献的出处。', exVi: 'Khi viết luận văn phải ghi chú chuẩn xác nguồn mọi tài liệu tham khảo.' },
+                    { zh: '效仿', py: 'xiàofǎng', vi: 'noi theo, làm theo khuôn mẫu', pos: 'Động từ', emoji: '🏛️', nuance: 'Văn viết, mang nghĩa coi cách làm thành công của người khác là hình mẫu để làm theo gần giống.', collocs: ['纷纷效仿', '争相效仿', '效仿前人'], exZh: '这一创新教学模式取得了显著成效，引来多所高校效仿。', exVi: 'Mô hình giảng dạy đổi mới đạt hiệu quả rõ rệt, khiến nhiều trường làm theo.' },
+                    { zh: '模仿', py: 'mófǎng', vi: 'bắt chước (động tác, giọng nói, phong cách)', pos: 'Động từ', emoji: '🦜', nuance: 'Tái hiện giống hệt hành động, phát âm hoặc hình thức bề ngoài (trung tính, dùng nhiều khi tập phát âm/diễn xuất).', collocs: ['模仿发音', '盲目模仿', '善于模仿'], exZh: '初学者可以通过模仿播音员的语调来改善口语。', exVi: 'Người mới học có thể bắt chước ngữ điệu phát thanh viên để cải thiện khẩu ngữ.' }
+                ]
+            },
+            {
+                id: 'syn_b4_2', lesson: 4, title: 'Nhóm 11: Biến chuyển · Lột xác', emoji: '🦋',
+                words: [
+                    { zh: '蜕变', py: 'tuìbiàn', vi: 'lột xác, chuyển mình về chất', pos: 'Động từ', emoji: '🦋', nuance: 'Biến đổi căn bản về bản chất sang trạng thái hoàn toàn mới (thường dùng theo nghĩa tích cực: trưởng thành, nâng cấp vượt bậc).', collocs: ['华丽蜕变', '完成蜕变', '实现蜕变'], exZh: '历经十年攻坚，这家工厂完成了向智能制造的华丽蜕变。', exVi: 'Sau 10 năm đột phá, nhà máy đã hoàn thành cuộc lột xác sang sản xuất thông minh.' },
+                    { zh: '嬗变', py: 'shànbiàn', vi: 'chuyển hóa sâu sắc qua tiến trình lịch sử', pos: 'Động/Danh từ', emoji: '⏳', nuance: 'Rất học thuật (HSK 6 cao cấp), chỉ sự chuyển biến tự nhiên, triệt để của chế độ xã hội, văn hóa, ngôn ngữ qua thời đại.', collocs: ['历史嬗变', '文化嬗变', '风格嬗变'], exZh: '该专著系统梳理了近百年来汉语书面语体的嬗变。', exVi: 'Chuyên khảo hệ thống hóa sự chuyển hóa của văn viết tiếng Hán gần trăm năm qua.' },
+                    { zh: '演变', py: 'yǎnbiàn', vi: 'diễn biến, tiến hóa dần theo thời gian', pos: 'Động từ', emoji: '🌿', nuance: 'Nhấn mạnh quá trình biến đổi dần dần, có mạch lạc xuyên suốt qua thời gian dài (chữ viết, khí hậu, xã hội).', collocs: ['历史演变', '逐步演变', '演变过程'], exZh: '甲骨文历经数千年逐步演变为今天的现代汉字。', exVi: 'Chữ Giáp Cốt trải qua hàng nghìn năm dần diễn biến thành chữ Hán hiện đại.' },
+                    { zh: '转变', py: 'zhuǎnbiàn', vi: 'chuyển biến, đổi sang hướng khác', pos: 'Động/Danh từ', emoji: '🔄', nuance: 'Thông dụng, chỉ sự chuyển đổi từ trạng thái, thái độ hay cách nhìn này sang trạng thái khác.', collocs: ['转变观念', '态度转变', '根本转变'], exZh: '随着阅历增长，他对职业成功的理解发生了深刻转变。', exVi: 'Cùng với sự trưởng thành, cách hiểu của anh ấy về thành công đã chuyển biến sâu sắc.' }
+                ]
+            },
+            {
+                id: 'syn_b4_3', lesson: 4, title: 'Nhóm 12: Tuân thủ · Giữ vững', emoji: '📜',
+                words: [
+                    { zh: '恪守', py: 'kèshǒu', vi: 'tuân thủ nghiêm ngặt tuyệt đối', pos: 'Động từ', emoji: '🛡️', nuance: 'Văn viết trang trọng (HSK 6), nhấn mạnh giữ gìn cực kỳ nghiêm túc không dám vi phạm dù nhỏ (đạo đức nghề nghiệp, lời hứa).', collocs: ['恪守规范', '恪守底线', '恪守承诺'], exZh: '新闻从业者应当恪守客观真实、公正平衡的职业伦理。', exVi: 'Người làm báo cần tuân thủ nghiêm ngặt chuẩn mực đạo đức khách quan, trung thực.' },
+                    { zh: '秉持', py: 'bǐngchí', vi: 'kiên trì giữ vững (tư tưởng/tôn chỉ)', pos: 'Động từ', emoji: '🧭', nuance: 'Đi với khái niệm định hướng hành động cao đẹp: tôn chỉ, quan niệm, tinh thần, thái độ.', collocs: ['秉持理念', '秉持宗旨', '秉持公平原则'], exZh: '编委会始终秉持匿名评审与质量至上的办刊宗旨。', exVi: 'Ban biên tập luôn giữ vững tôn chỉ phản biện ẩn danh và chất lượng trên hết.' },
+                    { zh: '遵守', py: 'zūnshǒu', vi: 'tuân thủ (luật lệ, kỷ luật, quy định)', pos: 'Động từ', emoji: '✅', nuance: 'Thông dụng nhất; làm đúng theo quy định, pháp luật, nội quy đã ban hành.', collocs: ['遵守纪律', '遵守法律', '严格遵守'], exZh: '所有参赛选手必须严格遵守学术诚信准则。', exVi: 'Tất cả thí sinh phải tuân thủ nghiêm ngặt quy tắc liêm chính học thuật.' },
+                    { zh: '遵循', py: 'zūnxún', vi: 'tuân theo (quy luật, nguyên lý, trình tự)', pos: 'Động từ', emoji: '📐', nuance: 'Đi theo đúng quy luật khách quan, nguyên tắc khoa học hoặc truyền thống đã định.', collocs: ['遵循规律', '遵循原则', '遵循步骤'], exZh: '掌握外语唯有遵循语言习得的客观规律，循序渐进。', exVi: 'Làm chủ ngoại ngữ chỉ có cách tuân theo quy luật khách quan, tiến từng bước.' }
+                ]
+            },
+            // BÀI 5
+            {
+                id: 'syn_b5_1', lesson: 5, title: 'Nhóm 13: Thúc đẩy · Khơi dậy', emoji: '⚡',
+                words: [
+                    { zh: '激发', py: 'jīfā', vi: 'khơi dậy, kích hoạt (cảm hứng/tiềm năng)', pos: 'Động từ', emoji: '💡', nuance: 'Đánh thức yếu tố vốn có bên trong con người (hứng thú, tiềm năng, cảm hứng sáng tạo, nhiệt huyết) bùng phát ra.', collocs: ['激发灵感', '激发潜能', '激发兴趣'], exZh: '宽松包容的氛围最能激发青年学者原始创新的灵感。', exVi: 'Bầu không khí cởi mở dễ khơi dậy cảm hứng sáng tạo nguyên bản nhất.' },
+                    { zh: '促进', py: 'cùjìn', vi: 'thúc đẩy (phát triển, hợp tác)', pos: 'Động từ', emoji: '🚀', nuance: 'Đẩy sự vật phát triển theo chiều hướng tích cực, tốt đẹp hơn (kinh tế, giao lưu, hợp tác).', collocs: ['促进发展', '促进合作', '促进交流'], exZh: '国际学术交流能够有效促进各国高校之间的合作创新。', exVi: 'Giao lưu học thuật quốc tế thúc đẩy hiệu quả hợp tác giữa các đại học.' },
+                    { zh: '促使', py: 'cùshǐ', vi: 'thúc đẩy, khiến cho (dẫn tới kết quả)', pos: 'Động từ', emoji: '➡️', nuance: 'Cấu trúc kiêm ngữ (促使 + Ai/Cái gì + Làm gì): tác nhân bên ngoài thúc ép dẫn đến một hành động hoặc thay đổi.', collocs: ['促使反思', '促使改革', '促使其转变'], exZh: '激烈的行业竞争促使传统企业加快数字化转型步伐。', exVi: 'Cạnh tranh khốc liệt khiến doanh nghiệp truyền thống đẩy nhanh chuyển đổi số.' },
+                    { zh: '刺激', py: 'cìjī', vi: 'kích thích (kinh tế, giác quan, tâm lý)', pos: 'Động/Danh từ', emoji: '⚡', nuance: 'Tạo tác động mạnh từ bên ngoài gây phản ứng nhanh (kích cầu tiêu dùng, kích thích thần kinh hoặc gây sốc tâm lý).', collocs: ['刺激消费', '刺激增长', '外界刺激'], exZh: '适度降息能够在短期内有效刺激国内消费需求。', exVi: 'Hạ lãi suất hợp lý có thể kích thích hiệu quả nhu cầu tiêu dùng ngắn hạn.' }
+                ]
+            },
+            {
+                id: 'syn_b5_2', lesson: 5, title: 'Nhóm 14: Phổ biến · Rộng rãi', emoji: '🌍',
+                words: [
+                    { zh: '普遍', py: 'pǔbiàn', vi: 'phổ biến (hiện tượng, quy luật chung)', pos: 'Tính từ', emoji: '🌐', nuance: 'Nhấn mạnh tính tồn tại rộng khắp, mang tính phổ quát (hiện tượng phổ biến, nhận thức chung).', collocs: ['普遍现象', '普遍存在', '普遍认为'], exZh: '移动支付已经成为当代社会非常普遍的消费方式。', exVi: 'Thanh toán di động đã trở thành phương thức tiêu dùng rất phổ biến.' },
+                    { zh: '广泛', py: 'guǎngfàn', vi: 'rộng rãi, phong phú nhiều phạm vi', pos: 'Tính từ', emoji: '📡', nuance: 'Nhấn mạnh diện bao phủ lớn về phạm vi, đối tượng, chủ đề hoặc mối quan tâm.', collocs: ['广泛应用', '广泛讨论', '兴趣广泛'], exZh: '该模型在气象预测与金融风控领域得到了广泛应用。', exVi: 'Mô hình này được ứng dụng rộng rãi trong dự báo khí tượng và tài chính.' },
+                    { zh: '普及', py: 'pǔjí', vi: 'phổ cập (đưa tới mọi người)', pos: 'Động/Tính từ', emoji: '📶', nuance: 'Nhấn mạnh quá trình phổ biến rộng ra đến đại chúng (phổ cập giáo dục, phổ cập Internet, kiến thức khoa học).', collocs: ['普及教育', '知识普及', '高度普及'], exZh: '普及数字基础设施是弥合数字鸿沟的根本途径。', exVi: 'Phổ cập hạ tầng số là con đường căn bản để thu hẹp khoảng cách số.' },
+                    { zh: '普通', py: 'pǔtōng', vi: 'bình thường, thông thường', pos: 'Tính từ', emoji: '👤', nuance: 'Nhấn mạnh không có gì đặc biệt hay nổi trội (người bình thường, phương pháp thông thường).', collocs: ['普通人', '普通话', '普普通通'], exZh: '伟大的社会进步往往源于无数普通劳动者的默默奉献。', exVi: 'Tiến bộ xã hội vĩ đại thường bắt nguồn từ sự cống hiến của người lao động bình thường.' }
+                ]
+            },
+            {
+                id: 'syn_b5_3', lesson: 5, title: 'Nhóm 15: Ràng buộc · Cản trở', emoji: '⛓️',
+                words: [
+                    { zh: '制约', py: 'zhìyuē', vi: 'kiềm chế, ràng buộc lẫn nhau, cản trở', pos: 'Động từ', emoji: '⛓️', nuance: 'Văn viết kinh tế/xã hội: một nhân tố quyết định giới hạn hoặc kìm hãm sự phát triển của nhân tố khác.', collocs: ['相互制约', '制约发展', '主要制约因素'], exZh: '核心算法人才短缺已成为制约产业升级的主要瓶颈。', exVi: 'Thiếu nhân lực thuật toán lõi trở thành nút thắt ràng buộc nâng cấp ngành.' },
+                    { zh: '掣肘', py: 'chèzhǒu', vi: 'kéo khuỷu tay, kìm hãm tiến độ', pos: 'Động từ', emoji: '🚧', nuance: 'Từ HSK 6 gốc Hán cổ (nghĩa gốc: kéo tay người đang viết), chỉ sự can thiệp hoặc rào cản từ bên cạnh gây vướng víu, chậm trễ.', collocs: ['互相掣肘', '严重掣肘', '多方掣肘'], exZh: '部门间的数据壁垒一度严重掣肘了智慧政务的统一调度。', exVi: 'Rào cản dữ liệu giữa các ban ngành từng kìm hãm nghiêm trọng việc điều phối chung.' },
+                    { zh: '限制', py: 'xiànzhì', vi: 'hạn chế, đặt ra giới hạn', pos: 'Động/Danh từ', emoji: '📏', nuance: 'Quy định rõ ranh giới không được vượt qua (giới hạn thời gian, số lượng, tốc độ, độ tuổi).', collocs: ['时间限制', '打破限制', '严格限制'], exZh: '论文摘要的篇幅有严格的字数限制，不得超过三百字。', exVi: 'Tóm tắt luận văn có giới hạn số chữ nghiêm ngặt, không quá 300 chữ.' },
+                    { zh: '妨碍', py: 'fáng’ài', vi: 'gây trở ngại, làm phiền, cản trở', pos: 'Động từ', emoji: '⚠️', nuance: 'Làm ảnh hưởng bất lợi khiến một việc cụ thể không thể tiến hành suôn sẻ (cản trở giao thông, ảnh hưởng sức khỏe).', collocs: ['妨碍工作', '妨碍交通', '互不妨碍'], exZh: '在图书馆大声接听电话会严重妨碍其他同学自习。', exVi: 'Nghe điện thoại lớn tiếng trong thư viện sẽ gây trở ngại cho bạn khác tự học.' }
+                ]
+            },
+            // BÀI 6
+            {
+                id: 'syn_b6_1', lesson: 6, title: 'Nhóm 16: Xem xét · Nhìn thấu', emoji: '👁️',
+                words: [
+                    { zh: '审视', py: 'shěnshì', vi: 'xem xét kỹ lưỡng, soi chiếu lại', pos: 'Động từ', emoji: '🔎', nuance: 'Đứng ở góc độ cao hơn hoặc thái độ nghiêm túc, phản tỉnh để đánh giá lại một vấn đề quan trọng.', collocs: ['重新审视', '理性审视', '审视自身'], exZh: '有必要站在全球视野下重新审视气候治理合作问题。', exVi: 'Cần đứng trên tầm nhìn toàn cầu để xem xét lại hợp tác quản trị khí hậu.' },
+                    { zh: '洞察', py: 'dòngchá', vi: 'nhìn thấu bản chất sâu bên trong', pos: 'Động từ', emoji: '🦅', nuance: 'Sắc thái khen ngợi tầm nhìn cực kỳ sắc bén, nhìn xuyên qua bề ngoài để hiểu rõ xu thế, tâm lý hay bản chất.', collocs: ['敏锐洞察', '洞察趋势', '洞察力'], exZh: '优秀的管理者必须具备洞察行业周期的敏锐眼光。', exVi: 'Nhà quản trị giỏi phải có con mắt sắc bén nhìn thấu chu kỳ ngành.' },
+                    { zh: '观察', py: 'guānchá', vi: 'quan sát (hiện tượng, hành vi)', pos: 'Động từ', emoji: '🔭', nuance: 'Dùng mắt hoặc dụng cụ theo dõi tỉ mỉ sự vật, hiện tượng diễn ra (dùng nhiều trong thí nghiệm, đời sống).', collocs: ['仔细观察', '观察现象', '临床观察'], exZh: '研究者借助显微镜连续观察了细胞的分裂过程。', exVi: 'Nhà nghiên cứu dùng kính hiển vi quan sát liên tục quá trình phân bào.' },
+                    { zh: '考察', py: 'kǎochá', vi: 'khảo sát thực địa, đánh giá thực tế', pos: 'Động từ', emoji: '🗺️', nuance: 'Đi tới tận nơi điều tra nghiên cứu thực tế (khảo sát địa chất, doanh nghiệp) hoặc kiểm tra năng lực cán bộ.', collocs: ['实地考察', '学术考察', '考察市场'], exZh: '暑假期间，学院组织研究生赴西部地区进行实地考察。', exVi: 'Dịp hè, khoa tổ chức học viên cao học đi khảo sát thực địa vùng phía Tây.' }
+                ]
+            },
+            {
+                id: 'syn_b6_2', lesson: 6, title: 'Nhóm 17: Duy trì · Gắn giữ', emoji: '🔗',
+                words: [
+                    { zh: '维系', py: 'wéixì', vi: 'duy trì sự gắn kết (mối dây liên hệ)', pos: 'Động từ', emoji: '🧵', nuance: 'Văn viết trang trọng HSK 6: giữ cho mối quan hệ, tình cảm, trật tự hay sinh mệnh không bị đứt gãy, tan rã.', collocs: ['维系关系', '维系纽带', '维系运转'], exZh: '诚信契约精神是维系现代市场经济运转的无形纽带。', exVi: 'Tinh thần chữ tín là sợi dây vô hình gắn giữ sự vận hành kinh tế thị trường.' },
+                    { zh: '维持', py: 'wéichí', vi: 'duy trì (trạng thái hiện có không tụt giảm)', pos: 'Động từ', emoji: '⚖️', nuance: 'Giữ nguyên trạng thái đang có trong hoàn cảnh cần nỗ lực (duy trì trật tự, cuộc sống, mức giá).', collocs: ['维持秩序', '维持现状', '维持生计'], exZh: '在外部冲击下，该行业依然维持了稳健的增长态势。', exVi: 'Dưới cú sốc bên ngoài, ngành này vẫn duy trì đà tăng trưởng ổn định.' },
+                    { zh: '保持', py: 'bǎochí', vi: 'giữ gìn, duy trì (trạng thái tốt đẹp)', pos: 'Động từ', emoji: '✨', nuance: 'Thông dụng, sắc thái tích cực: giữ vững phong độ, thái độ, thói quen, liên lạc, kỷ lục.', collocs: ['保持冷静', '保持联系', '保持优势'], exZh: '面对高强度考场压力，保持冷静头脑至关重要。', exVi: 'Trước áp lực phòng thi cao độ, giữ cái đầu lạnh là vô cùng quan trọng.' },
+                    { zh: '维护', py: 'wéihù', vi: 'bảo vệ, bảo trì (lợi ích, hòa bình, hệ thống)', pos: 'Động từ', emoji: '🛡️', nuance: 'Bảo vệ khỏi bị xâm hại (lợi ích, chủ quyền, công bằng) hoặc bảo dưỡng thiết bị/hệ thống kỹ thuật.', collocs: ['维护权益', '维护和平', '系统维护'], exZh: '完善的法律法规旨在切实维护消费者的合法权益。', exVi: 'Hệ thống pháp luật hoàn thiện nhằm bảo vệ thiết thực quyền lợi người tiêu dùng.' }
+                ]
+            },
+            {
+                id: 'syn_b6_3', lesson: 6, title: 'Nhóm 18: Lắng đọng · Tích lũy', emoji: '🏺',
+                words: [
+                    { zh: '沉淀', py: 'chéndiàn', vi: 'lắng đọng (chất rắn / giá trị tinh thần)', pos: 'Động/Danh từ', emoji: '🏺', nuance: 'Nghĩa bóng rất hay dùng ở HSK 6: những giá trị tinh túy lắng lại sâu sắc sau thời gian dài suy ngẫm, trải nghiệm.', collocs: ['历史沉淀', '文化沉淀', '自我沉淀'], exZh: '真正有生命力的经典作品往往需要历经漫长的历史沉淀。', exVi: 'Tác phẩm kinh điển có sức sống thường cần trải qua sự lắng đọng lịch sử dài lâu.' },
+                    { zh: '积累', py: 'jīlěi', vi: 'tích lũy dần dần (kiến thức, kinh nghiệm, vốn)', pos: 'Động/Danh từ', emoji: '📚', nuance: 'Thông dụng nhất; gom góp từng chút một theo thời gian để tăng lên về số lượng và chiều sâu.', collocs: ['积累经验', '词汇积累', '长期积累'], exZh: '高水平语言表达离不开日常阅读中的持续词汇积累。', exVi: 'Diễn đạt ngôn ngữ trình độ cao không thể thiếu việc tích lũy từ vựng hàng ngày.' },
+                    { zh: '积淀', py: 'jīdiàn', vi: 'tích tụ và lắng sâu (văn hóa, tư tưởng)', pos: 'Động/Danh từ', emoji: '🏛️', nuance: 'Kết hợp cả "tích lũy" và "lắng đọng", mang màu sắc văn học trang trọng cho di sản văn hóa, bề dày lịch sử.', collocs: ['深厚积淀', '文化积淀', '精神积淀'], exZh: '这座千年古都拥有极为深厚的历史文化积淀。', exVi: 'Cố đô nghìn năm này sở hữu bề dày tích tụ lịch sử văn hóa vô cùng sâu sắc.' },
+                    { zh: '积蓄', py: 'jīxù', vi: 'tích trữ, dành dụm (năng lượng, tiền bạc)', pos: 'Động/Danh từ', emoji: '🔋', nuance: 'Dành dụm tiền bạc phòng khi cần thiết hoặc tích trữ nội lực, năng lượng chờ thời cơ bứt phá.', collocs: ['积蓄能量', '积蓄力量', '多年积蓄'], exZh: '本科阶段夯实基础，正是为了日后深造积蓄能量。', exVi: 'Củng cố nền tảng bậc đại học chính là để tích trữ năng lực cho việc học lên cao.' }
+                ]
+            }
+        ];
+
+        /* =====================================================================
            5. DYNAMIC QUESTION GENERATOR ENGINE & PERSISTENT ANTI-REPEAT SYSTEM
            ===================================================================== */
         const SKILL_FILTERS = [
@@ -3061,6 +3513,7 @@
 
             if (tabId === 'vocab') {
                 renderVocabSection();
+                renderSynonymSection();
                 renderCustomVocabUI();
             }
             if (tabId === 'practice') {
@@ -3393,7 +3846,16 @@
             const learned = getLearnedList(level);
             const starred = getStarredList(level);
 
-            let list = corpus.filter(item => {
+            // Nếu đang ở HSK 6 và chọn 1 bài học cụ thể (Bài 1 - Bài 6) thì lọc theo đúng bài đó
+            let baseList = corpus;
+            if (level === 6 && appState.hsk6Lesson && appState.hsk6Lesson !== 'all') {
+                const lessonObj = HSK6_LESSON_META.find(m => m.id === Number(appState.hsk6Lesson));
+                if (lessonObj) {
+                    baseList = corpus.slice(lessonObj.start, lessonObj.end);
+                }
+            }
+
+            let list = baseList.filter(item => {
                 const zh = item[0];
                 if (vocabSubTab === 'unlearned') return !learned.includes(zh);
                 if (vocabSubTab === 'learned') return learned.includes(zh);
@@ -3410,6 +3872,15 @@
                 );
             }
             return list;
+        }
+
+        function setHSK6Lesson(lessonId) {
+            SoundFX.click();
+            appState.hsk6Lesson = lessonId;
+            vocabFlashIndex = 0;
+            vocabFlashFlipped = false;
+            saveState();
+            renderVocabSection();
         }
 
         function setVocabSubTab(subTab) {
@@ -3503,9 +3974,54 @@
 
         function renderVocabSection() {
             const level = appState.level;
-            const corpus = HSK_VOCAB_CORPUS[level] || HSK_VOCAB_CORPUS[3];
+            const fullCorpus = HSK_VOCAB_CORPUS[level] || HSK_VOCAB_CORPUS[3];
             const learned = getLearnedList(level);
             const starred = getStarredList(level);
+
+            // Xác định phạm vi bài học hiện tại (HSK 6 có chia mục nhỏ theo Bài 1 - Bài 6)
+            let corpus = fullCorpus;
+            let activeLessonObj = null;
+            const hsk6Bar = document.getElementById('hsk6-lesson-bar');
+            if (hsk6Bar) {
+                if (level === 6) {
+                    hsk6Bar.classList.remove('hidden');
+                    if (appState.hsk6Lesson && appState.hsk6Lesson !== 'all') {
+                        activeLessonObj = HSK6_LESSON_META.find(m => m.id === Number(appState.hsk6Lesson)) || null;
+                        if (activeLessonObj) corpus = fullCorpus.slice(activeLessonObj.start, activeLessonObj.end);
+                    }
+                    const hintEl = document.getElementById('hsk6-lesson-topic-hint');
+                    if (hintEl) {
+                        hintEl.textContent = activeLessonObj
+                            ? `${activeLessonObj.title}: ${activeLessonObj.topic} (${corpus.length} từ)`
+                            : `Tất cả 6 bài học HSK 6 (${fullCorpus.length} từ học thuật)`;
+                    }
+                    const pillsEl = document.getElementById('hsk6-lesson-pills');
+                    if (pillsEl) {
+                        const isAll = !activeLessonObj;
+                        const allBtn = `
+                            <button onclick="setHSK6Lesson('all')"
+                                class="btn-academic px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isAll ? 'bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-blue-500'}">
+                                Tất cả (${fullCorpus.length})
+                            </button>
+                        `;
+                        const lessonBtns = HSK6_LESSON_META.map(m => {
+                            const slice = fullCorpus.slice(m.start, m.end);
+                            const doneCnt = slice.filter(it => learned.includes(it[0])).length;
+                            const isAct = activeLessonObj && activeLessonObj.id === m.id;
+                            return `
+                                <button onclick="setHSK6Lesson(${m.id})"
+                                    class="btn-academic px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 ${isAct ? 'bg-blue-700 text-white border-blue-700 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-blue-500'}">
+                                    <span>${m.title}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded ${isAct ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${doneCnt}/${slice.length}</span>
+                                </button>
+                            `;
+                        }).join('');
+                        pillsEl.innerHTML = allBtn + lessonBtns;
+                    }
+                } else {
+                    hsk6Bar.classList.add('hidden');
+                }
+            }
 
             const learnedCount = corpus.filter(item => learned.includes(item[0])).length;
             const unlearnedCount = corpus.length - learnedCount;
@@ -3526,9 +4042,13 @@
             }
 
             const pillEl = document.getElementById('vocab-level-pill');
-            if (pillEl) pillEl.textContent = `HSK ${level} · ${corpus.length} từ chuẩn`;
+            if (pillEl) {
+                pillEl.textContent = activeLessonObj
+                    ? `HSK 6 · ${activeLessonObj.title} (${corpus.length} từ)`
+                    : `HSK ${level} · ${corpus.length} từ chuẩn`;
+            }
             const progLvl = document.getElementById('vocab-progress-lvl');
-            if (progLvl) progLvl.textContent = level;
+            if (progLvl) progLvl.textContent = activeLessonObj ? `6 (${activeLessonObj.title})` : level;
             const progTxt = document.getElementById('vocab-progress-text');
             if (progTxt) progTxt.textContent = `${learnedCount} / ${corpus.length} từ (${pct}%)`;
             const progBar = document.getElementById('vocab-progress-bar');
@@ -3767,14 +4287,439 @@
         }
 
         /* =====================================================================
+           6B-2. MỤC TỪ ĐỒNG NGHĨA HSK 6 (CHIA BÀI + HIỆN HÀNG DỌC + FLASHCARD KHI ẤN)
+           ===================================================================== */
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let synonymSearchQuery = '';
+        let synonymFilterMode = 'all'; // 'all' | 'unchecked' | 'starred'
+        let activeSynonymRef = null; // { groupId, wordIndex }
+
+        function getAllSynonymGroups() {
+            const custom = Array.isArray(appState.customSynonymGroups) ? appState.customSynonymGroups : [];
+            return [...custom, ...HSK6_SYNONYM_GROUPS];
+        }
+
+        function getSynonymWordKey(groupId, zh) {
+            return `${groupId}::${zh}`;
+        }
+
+        function isSynonymChecked(groupId, zh) {
+            return Boolean(appState.synonymChecked && appState.synonymChecked[getSynonymWordKey(groupId, zh)]);
+        }
+
+        function isSynonymStarred(groupId, zh) {
+            return Boolean(appState.synonymStarred && appState.synonymStarred[getSynonymWordKey(groupId, zh)]);
+        }
+
+        function setSynonymLesson(lessonId) {
+            SoundFX.click();
+            appState.synonymLesson = lessonId;
+            saveState();
+            renderSynonymSection();
+        }
+
+        function setSynonymFilter(mode) {
+            SoundFX.click();
+            synonymFilterMode = mode;
+            renderSynonymSection();
+        }
+
+        function onSynonymSearch(val) {
+            synonymSearchQuery = val || '';
+            renderSynonymSection();
+        }
+
+        function toggleSynonymCheck(groupId, zh, eventObj) {
+            if (eventObj) eventObj.stopPropagation();
+            if (!appState.synonymChecked) appState.synonymChecked = {};
+            const key = getSynonymWordKey(groupId, zh);
+            if (appState.synonymChecked[key]) {
+                delete appState.synonymChecked[key];
+                SoundFX.click();
+            } else {
+                appState.synonymChecked[key] = true;
+                appState.xp += 3;
+                SoundFX.correct();
+            }
+            saveState();
+            renderSynonymSection();
+            if (activeSynonymRef && activeSynonymRef.groupId === groupId) {
+                renderActiveSynonymFlashcard();
+            }
+            updateUI();
+        }
+
+        function toggleSynonymStar(groupId, zh, eventObj) {
+            if (eventObj) eventObj.stopPropagation();
+            if (!appState.synonymStarred) appState.synonymStarred = {};
+            const key = getSynonymWordKey(groupId, zh);
+            if (appState.synonymStarred[key]) {
+                delete appState.synonymStarred[key];
+                SoundFX.click();
+                showToast(`Đã bỏ dấu sao từ đồng nghĩa “${zh}”.`);
+            } else {
+                appState.synonymStarred[key] = true;
+                SoundFX.click();
+                showToast(`⭐ Đã gắn sao chưa nhớ cho từ đồng nghĩa “${zh}”.`);
+            }
+            saveState();
+            renderSynonymSection();
+            if (activeSynonymRef && activeSynonymRef.groupId === groupId) {
+                renderActiveSynonymFlashcard();
+            }
+            updateUI();
+        }
+
+        function renderSynonymSection() {
+            const allGroups = getAllSynonymGroups();
+            const badgeEl = document.getElementById('synonym-vocab-total-badge');
+            if (badgeEl) badgeEl.textContent = `${allGroups.length} nhóm`;
+
+            // Tổng tiến độ tích chọn
+            let totalWordsAll = 0;
+            let checkedWordsAll = 0;
+            allGroups.forEach(g => {
+                (g.words || []).forEach(w => {
+                    totalWordsAll += 1;
+                    if (isSynonymChecked(g.id, w.zh)) checkedWordsAll += 1;
+                });
+            });
+            const progPill = document.getElementById('synonym-progress-pill');
+            if (progPill) progPill.textContent = `Đã tích: ${checkedWordsAll}/${totalWordsAll} từ`;
+
+            // Render các nút lọc trạng thái
+            ['all', 'unchecked', 'starred'].forEach(f => {
+                const el = document.getElementById(`syn-filter-${f}`);
+                if (!el) return;
+                el.className = synonymFilterMode === f
+                    ? 'px-2.5 py-1 rounded-md text-[11px] font-bold border transition bg-teal-600 text-white border-teal-600'
+                    : 'px-2.5 py-1 rounded-md text-[11px] font-bold border transition bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:border-teal-500';
+            });
+
+            // Render các mục nhỏ chia theo Bài 1 - Bài 6
+            const activeLesson = appState.synonymLesson || 'all';
+            const lessonPills = document.getElementById('synonym-lesson-pills');
+            if (lessonPills) {
+                const isAll = activeLesson === 'all';
+                const allBtn = `
+                    <button onclick="setSynonymLesson('all')"
+                        class="btn-academic px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isAll ? 'bg-slate-900 dark:bg-teal-600 text-white border-slate-900 dark:border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-teal-500'}">
+                        Tất cả (${allGroups.length} nhóm)
+                    </button>
+                `;
+                const btns = HSK6_LESSON_META.map(m => {
+                    const gCount = allGroups.filter(g => Number(g.lesson) === m.id).length;
+                    const isAct = Number(activeLesson) === m.id;
+                    return `
+                        <button onclick="setSynonymLesson(${m.id})"
+                            class="btn-academic px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 ${isAct ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-teal-500'}">
+                            <span>${m.title}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded ${isAct ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${gCount} nhóm</span>
+                        </button>
+                    `;
+                }).join('');
+                lessonPills.innerHTML = allBtn + btns;
+            }
+
+            // Lọc danh sách nhóm từ đồng nghĩa hiển thị đồng đều cùng lúc
+            const qNorm = normalizeSearchText(synonymSearchQuery);
+            const visibleGroups = [];
+            allGroups.forEach(group => {
+                if (activeLesson !== 'all' && Number(group.lesson) !== Number(activeLesson)) return;
+
+                const filteredWords = (group.words || []).map((w, origIdx) => ({ ...w, _origIdx: origIdx })).filter(w => {
+                    if (synonymFilterMode === 'unchecked' && isSynonymChecked(group.id, w.zh)) return false;
+                    if (synonymFilterMode === 'starred' && !isSynonymStarred(group.id, w.zh)) return false;
+                    if (qNorm) {
+                        const matchSelf = (w.zh || '').includes(synonymSearchQuery.trim()) ||
+                            normalizeSearchText(w.py).includes(qNorm) ||
+                            normalizeSearchText(w.vi).includes(qNorm) ||
+                            normalizeSearchText(group.title).includes(qNorm);
+                        if (!matchSelf) return false;
+                    }
+                    return true;
+                });
+
+                if (filteredWords.length > 0) {
+                    visibleGroups.push({ ...group, _filteredWords: filteredWords });
+                }
+            });
+
+            const container = document.getElementById('synonym-groups-container');
+            const emptyBox = document.getElementById('synonym-empty-box');
+            if (!container || !emptyBox) return;
+
+            if (visibleGroups.length === 0) {
+                container.classList.add('hidden');
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            // Hiển thị tất cả nhóm và tất cả từ theo hàng dọc có ô tích kiểm tra giống sổ tay mẫu
+            container.innerHTML = visibleGroups.map(group => {
+                const doneInGroup = (group.words || []).filter(w => isSynonymChecked(group.id, w.zh)).length;
+                const totalInGroup = (group.words || []).length;
+                const isCustom = Boolean(group.isCustom);
+
+                const rowsHtml = group._filteredWords.map(w => {
+                    const checked = isSynonymChecked(group.id, w.zh);
+                    const starred = isSynonymStarred(group.id, w.zh);
+                    const safeZh = w.zh.replace(/'/g, "\\'");
+
+                    return `
+                        <div onclick="openSynonymFlashcard('${group.id}', ${w._origIdx})"
+                            class="group cursor-pointer flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border transition ${checked ? 'bg-teal-50/80 dark:bg-teal-950/35 border-teal-300 dark:border-teal-700' : 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:bg-white dark:hover:bg-slate-800'}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <button onclick="toggleSynonymCheck('${group.id}', '${safeZh}', event)"
+                                    class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-400 dark:border-slate-500 bg-white dark:bg-slate-900 hover:border-teal-500'}"
+                                    title="${checked ? 'Bỏ tích đã học' : 'Tích đã thuộc từ này'}">
+                                    ${checked ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                                </button>
+                                <span class="zh text-lg sm:text-xl font-bold tracking-wide transition ${checked ? 'text-teal-800 dark:text-teal-200' : 'text-slate-950 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-300'}">${escapeHtml(w.zh)}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleSynonymStar('${group.id}', '${safeZh}', event)"
+                                    class="w-7 h-7 rounded-lg flex items-center justify-center transition ${starred ? 'text-amber-500 bg-amber-100/80 dark:bg-amber-950/60' : 'text-slate-300 dark:text-slate-600 hover:text-amber-500'}"
+                                    title="Đánh dấu sao (Chưa nhớ)">
+                                    <i class="${starred ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
+                                </button>
+                                <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-teal-700 dark:text-teal-300 group-hover:bg-teal-600 group-hover:text-white group-hover:border-teal-600 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-clone text-[10px]"></i> Thẻ
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="academic-card rounded-2xl p-4 flex flex-col justify-between space-y-3 border-t-4 border-t-teal-600">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-700">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200">Bài ${group.lesson}</span>
+                                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${doneInGroup}/${totalInGroup} đã tích</span>
+                                    </div>
+                                    <h3 class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">
+                                        <span class="mr-1">${group.emoji || '🔖'}</span>${escapeHtml(group.title)}
+                                    </h3>
+                                </div>
+                                ${isCustom ? `<button onclick="requestDeleteCustomSynonymGroup('${group.id}')" class="w-7 h-7 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950 text-rose-500 flex items-center justify-center shrink-0" title="Xóa nhóm tự tạo"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                            </div>
+
+                            <!-- Danh sách các từ đồng nghĩa hiển thị hàng dọc đồng đều cùng 1 lúc -->
+                            <div class="flex flex-col gap-2">
+                                ${rowsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openSynonymFlashcard(groupId, wordIndex) {
+            SoundFX.click();
+            activeSynonymRef = { groupId, wordIndex };
+            renderActiveSynonymFlashcard();
+            document.getElementById('synonym-flashcard-modal').classList.remove('hidden');
+        }
+
+        function renderActiveSynonymFlashcard() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            if (!group || !group.words || !group.words[activeSynonymRef.wordIndex]) return;
+            const w = group.words[activeSynonymRef.wordIndex];
+            const checked = isSynonymChecked(group.id, w.zh);
+            const starred = isSynonymStarred(group.id, w.zh);
+
+            document.getElementById('syn-fc-group-badge').textContent = `Bài ${group.lesson} · ${group.title}`;
+            document.getElementById('syn-fc-emoji').textContent = w.emoji || group.emoji || '🔖';
+            document.getElementById('syn-fc-pos-pill').textContent = w.pos || 'Từ đồng nghĩa';
+            document.getElementById('syn-fc-zh').textContent = w.zh;
+            document.getElementById('syn-fc-py').textContent = w.py || '';
+            document.getElementById('syn-fc-vi').textContent = w.vi || '';
+            document.getElementById('syn-fc-nuance').textContent = w.nuance || 'Từ đồng nghĩa trọng tâm HSK 6 — Hãy chú ý ngữ cảnh và cụm từ đi kèm.';
+
+            const collocWrap = document.getElementById('syn-fc-colloc-wrap');
+            const collocBox = document.getElementById('syn-fc-collocs');
+            if (Array.isArray(w.collocs) && w.collocs.length > 0) {
+                collocWrap.classList.remove('hidden');
+                collocBox.innerHTML = w.collocs.map(c => `
+                    <span onclick="speakChinese('${c.replace(/'/g, "\\'")}')" class="cursor-pointer zh px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900 text-teal-900 dark:text-teal-200 border border-teal-200 dark:border-teal-700 text-xs font-bold transition">
+                        ${escapeHtml(c)}
+                    </span>
+                `).join('');
+            } else {
+                collocWrap.classList.add('hidden');
+            }
+
+            const exWrap = document.getElementById('syn-fc-ex-wrap');
+            if (w.exZh) {
+                exWrap.classList.remove('hidden');
+                document.getElementById('syn-fc-ex-zh').textContent = w.exZh;
+                document.getElementById('syn-fc-ex-vi').textContent = w.exVi || '';
+            } else {
+                exWrap.classList.add('hidden');
+            }
+
+            // Thanh nút các từ đồng nghĩa cùng nhóm để bấm đối chiếu ngay trong thẻ Flashcard
+            document.getElementById('syn-fc-siblings').innerHTML = group.words.map((sib, idx) => {
+                const isCurr = idx === activeSynonymRef.wordIndex;
+                return `
+                    <button onclick="openSynonymFlashcard('${group.id}', ${idx})"
+                        class="btn-academic zh px-3 py-1.5 rounded-xl text-sm font-bold border-2 transition ${isCurr ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:border-teal-500'}">
+                        ${escapeHtml(sib.zh)}
+                    </button>
+                `;
+            }).join('');
+
+            const starBtn = document.getElementById('syn-fc-star-btn');
+            starBtn.className = starred
+                ? 'btn-academic w-9 h-9 rounded-xl bg-amber-400 text-slate-950 border border-amber-300 flex items-center justify-center'
+                : 'btn-academic w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center';
+            starBtn.innerHTML = `<i class="${starred ? 'fa-solid' : 'fa-regular'} fa-star text-sm"></i>`;
+
+            const chkBtn = document.getElementById('syn-fc-check-btn');
+            chkBtn.className = checked
+                ? 'btn-academic flex-1 py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition'
+                : 'btn-academic flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-teal-50 dark:bg-slate-800 dark:hover:bg-teal-950/60 border-2 border-teal-500 text-teal-800 dark:text-teal-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition';
+            chkBtn.innerHTML = checked
+                ? '<i class="fa-solid fa-square-check"></i> <span>Đã thuộc (Nhấn để bỏ tích)</span>'
+                : '<i class="fa-regular fa-square"></i> <span>Tích đã thuộc từ này</span>';
+        }
+
+        function closeSynonymFlashcardModal() {
+            SoundFX.click();
+            document.getElementById('synonym-flashcard-modal').classList.add('hidden');
+            activeSynonymRef = null;
+        }
+
+        function speakActiveSynonymWord() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (w && w.zh) speakChinese(w.zh);
+        }
+
+        function speakActiveSynonymExample() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (w && w.exZh) speakChinese(w.exZh);
+        }
+
+        function toggleActiveSynonymChecked() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (w) toggleSynonymCheck(group.id, w.zh);
+        }
+
+        function toggleActiveSynonymStar() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (w) toggleSynonymStar(group.id, w.zh);
+        }
+
+        function openAddSynonymGroupModal() {
+            SoundFX.click();
+            document.getElementById('syn-new-title').value = '';
+            document.getElementById('syn-new-lines').value = '';
+            if (appState.synonymLesson && appState.synonymLesson !== 'all') {
+                document.getElementById('syn-new-lesson').value = String(appState.synonymLesson);
+            }
+            document.getElementById('add-synonym-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('syn-new-title').focus(), 40);
+        }
+
+        function closeAddSynonymGroupModal() {
+            document.getElementById('add-synonym-modal').classList.add('hidden');
+        }
+
+        function saveCustomSynonymGroup(e) {
+            e.preventDefault();
+            const lesson = Number(document.getElementById('syn-new-lesson').value) || 1;
+            const title = document.getElementById('syn-new-title').value.trim();
+            const rawLines = document.getElementById('syn-new-lines').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (!title || rawLines.length === 0) return;
+
+            const words = [];
+            rawLines.forEach(line => {
+                const parts = line.split('|').map(p => p.trim());
+                if (parts[0]) {
+                    words.push({
+                        zh: parts[0],
+                        py: parts[1] || '',
+                        vi: parts[2] || 'Từ đồng nghĩa tự ghi chú',
+                        pos: 'Từ đồng nghĩa',
+                        emoji: '🔖',
+                        nuance: parts[3] || 'Ghi chú phân biệt từ đồng nghĩa cá nhân.',
+                        collocs: [],
+                        exZh: parts[4] || '',
+                        exVi: ''
+                    });
+                }
+            });
+
+            if (words.length === 0) {
+                SoundFX.wrong();
+                showToast('Vui lòng nhập ít nhất 1 dòng từ đồng nghĩa hợp lệ.');
+                return;
+            }
+
+            if (!Array.isArray(appState.customSynonymGroups)) appState.customSynonymGroups = [];
+            appState.customSynonymGroups.unshift({
+                id: `syn_custom_${Date.now()}`,
+                lesson,
+                title,
+                emoji: '📝',
+                isCustom: true,
+                words
+            });
+            appState.xp += 15;
+            SoundFX.milestone();
+            saveState();
+            closeAddSynonymGroupModal();
+            renderSynonymSection();
+            updateUI();
+            showToast(`Đã thêm nhóm từ đồng nghĩa “${title}” vào Bài ${lesson} (+15 XP).`);
+        }
+
+        function requestDeleteCustomSynonymGroup(groupId) {
+            const target = (appState.customSynonymGroups || []).find(g => g.id === groupId);
+            if (!target) return;
+            SoundFX.click();
+            pendingDeleteAction = () => {
+                appState.customSynonymGroups = appState.customSynonymGroups.filter(g => g.id !== groupId);
+                saveState();
+                renderSynonymSection();
+                showToast(`Đã xóa nhóm từ đồng nghĩa “${target.title}”.`);
+            };
+            document.getElementById('custom-confirm-text').textContent = `Bạn có chắc muốn xóa nhóm từ đồng nghĩa tự tạo "${target.title}" không?`;
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+        }
+
+        /* =====================================================================
            6C. SỔ TỪ MỚI TỰ NOTE (PHONG CÁCH QUIZLET - SETS, BULK IMPORT, LEARN, MATCH)
            ===================================================================== */
-        let vocabSource = 'system'; // 'system' | 'custom'
+        let vocabSource = 'system'; // 'system' | 'synonym' | 'custom'
         let customStudyMode = 'list'; // 'list' | 'flashcard' | 'quiz' | 'match'
         let customFilter = 'all'; // 'all' | 'unlearned' | 'learned' | 'starred'
         let customSearchQuery = '';
         let editingCustomSetId = null;
-        let editingWordRef = null; // { setId, wordId }
+        let editingCustomWordRef = null; // { setId, wordId }
         let pendingDeleteAction = null;
 
         let cFlashOrder = [];
@@ -3788,59 +4733,19 @@
         let cQuizAnswered = false;
         let cQuizCurrent = null;
 
-        let customMatchTimer = null;
-        let cMatchStartTime = 0;
         let cMatchPairs = [];
         let cMatchSelLeft = null;
         let cMatchSelRight = null;
         let cMatchDoneCount = 0;
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function setVocabSource(src) {
-            SoundFX.click();
-            vocabSource = src;
-            clearInterval(customMatchTimer);
-            const sysBtn = document.getElementById('vocab-source-system');
-            const cusBtn = document.getElementById('vocab-source-custom');
-            const sysWrap = document.getElementById('vocab-system-wrapper');
-            const cusWrap = document.getElementById('vocab-custom-wrapper');
-
-            if (src === 'system') {
-                sysBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm';
-                cusBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
-                sysWrap.classList.remove('hidden');
-                cusWrap.classList.add('hidden');
-                renderVocabSection();
-            } else {
-                cusBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm';
-                sysBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
-                sysWrap.classList.add('hidden');
-                cusWrap.classList.remove('hidden');
-                renderCustomVocabUI();
-            }
-        }
+        let cMatchStartTime = 0;
+        let customMatchTimer = null;
 
         function ensureActiveCustomSet() {
             if (!Array.isArray(appState.customSets) || appState.customSets.length === 0) {
-                appState.customSets = [{
-                    id: `set_${Date.now()}`,
-                    name: 'Học Phần Đầu Tiên',
-                    tag: 'HSK 6',
-                    desc: 'Sổ tay tự ghi chú từ vựng mới',
-                    words: []
-                }];
-                appState.activeCustomSetId = appState.customSets[0].id;
-                saveState();
+                appState.customSets = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SETS));
             }
-            if (appState.activeCustomSetId !== 'ALL' && !appState.customSets.some(s => s.id === appState.activeCustomSetId)) {
+            const valid = appState.activeCustomSetId === 'ALL' || appState.customSets.some(s => s.id === appState.activeCustomSetId);
+            if (!valid) {
                 appState.activeCustomSetId = appState.customSets[0].id;
             }
         }
@@ -3854,14 +4759,11 @@
         function getActiveCustomWordsRaw() {
             ensureActiveCustomSet();
             if (appState.activeCustomSetId === 'ALL') {
-                const all = [];
-                appState.customSets.forEach(s => {
-                    (s.words || []).forEach(w => all.push({ ...w, _setId: s.id, _setName: s.name }));
-                });
-                return all;
+                return appState.customSets.flatMap(s => (s.words || []).map(w => ({ ...w, _setId: s.id, _setName: s.name })));
             }
             const set = appState.customSets.find(s => s.id === appState.activeCustomSetId);
-            return (set && set.words ? set.words : []).map(w => ({ ...w, _setId: set.id, _setName: set.name }));
+            if (!set) return [];
+            return (set.words || []).map(w => ({ ...w, _setId: set.id, _setName: set.name }));
         }
 
         function getFilteredCustomWords() {
@@ -3871,12 +4773,12 @@
             else if (customFilter === 'starred') list = list.filter(w => w.starred);
 
             if (customSearchQuery) {
-                const q = normalizeSearchText(customSearchQuery);
+                const qNorm = normalizeSearchText(customSearchQuery);
                 list = list.filter(w =>
                     (w.zh || '').includes(customSearchQuery.trim()) ||
-                    normalizeSearchText(w.py).includes(q) ||
-                    normalizeSearchText(w.vi).includes(q) ||
-                    normalizeSearchText(w.note).includes(q)
+                    normalizeSearchText(w.py).includes(qNorm) ||
+                    normalizeSearchText(w.vi).includes(qNorm) ||
+                    normalizeSearchText(w.note).includes(qNorm)
                 );
             }
             return list;
@@ -3884,6 +4786,7 @@
 
         function selectCustomSet(setId) {
             SoundFX.click();
+            clearInterval(customMatchTimer);
             appState.activeCustomSetId = setId;
             cancelEditCustomWord(true);
             cFlashIndex = 0;
@@ -3893,29 +4796,39 @@
             renderCustomVocabUI();
         }
 
-        function openCreateSetModal(editSetId = null) {
+        function setCustomFilter(f) {
             SoundFX.click();
-            editingCustomSetId = editSetId;
-            const titleEl = document.getElementById('cset-modal-title');
-            const nameIn = document.getElementById('cset-name-input');
-            const tagIn = document.getElementById('cset-tag-input');
-            const descIn = document.getElementById('cset-desc-input');
+            clearInterval(customMatchTimer);
+            customFilter = f;
+            cFlashIndex = 0;
+            cFlashFlipped = false;
+            cFlashOrder = [];
+            renderCustomVocabUI();
+        }
 
-            if (editSetId) {
-                const target = appState.customSets.find(s => s.id === editSetId);
+        function openCreateSetModal(editId = null) {
+            SoundFX.click();
+            editingCustomSetId = editId;
+            const modalTitle = document.getElementById('cset-modal-title');
+            const nameInput = document.getElementById('cset-name-input');
+            const tagInput = document.getElementById('cset-tag-input');
+            const descInput = document.getElementById('cset-desc-input');
+
+            if (editId) {
+                const target = appState.customSets.find(s => s.id === editId);
                 if (!target) return;
-                titleEl.textContent = 'Chỉnh Sửa Học Phần';
-                nameIn.value = target.name || '';
-                tagIn.value = target.tag || 'HSK 6';
-                descIn.value = target.desc || '';
+                modalTitle.textContent = 'Chỉnh Sửa Học Phần';
+                nameInput.value = target.name || '';
+                tagInput.value = target.tag || 'HSK 6';
+                descInput.value = target.desc || '';
             } else {
-                titleEl.textContent = 'Tạo Học Phần Mới (Kiểu Quizlet)';
-                nameIn.value = '';
-                tagIn.value = `HSK ${appState.level}`;
-                descIn.value = '';
+                modalTitle.textContent = 'Tạo Học Phần Mới';
+                nameInput.value = '';
+                tagInput.value = `HSK ${appState.level}`;
+                descInput.value = '';
             }
             document.getElementById('custom-set-modal').classList.remove('hidden');
-            setTimeout(() => nameIn.focus(), 40);
+            setTimeout(() => nameInput.focus(), 40);
         }
 
         function closeCreateSetModal() {
@@ -3950,6 +4863,7 @@
                 appState.activeCustomSetId = newSet.id;
                 showToast(`Đã tạo học phần mới “${name}”.`);
             }
+
             SoundFX.correct();
             saveState();
             closeCreateSetModal();
@@ -3960,44 +4874,24 @@
         function requestDeleteCustomSet(setId) {
             const target = appState.customSets.find(s => s.id === setId);
             if (!target) return;
+            if (appState.customSets.length <= 1) {
+                SoundFX.wrong();
+                showToast('Cần giữ lại ít nhất 1 học phần trong Sổ Tự Note.');
+                return;
+            }
             SoundFX.click();
             pendingDeleteAction = () => {
                 appState.customSets = appState.customSets.filter(s => s.id !== setId);
-                ensureActiveCustomSet();
+                if (appState.activeCustomSetId === setId) {
+                    appState.activeCustomSetId = appState.customSets[0].id;
+                }
                 saveState();
                 renderCustomVocabUI();
                 updateUI();
                 showToast(`Đã xóa học phần “${target.name}”.`);
             };
-            document.getElementById('custom-confirm-text').textContent = `Bạn có chắc muốn xóa học phần "${target.name}" cùng toàn bộ ${target.words.length} từ vựng bên trong không?`;
+            document.getElementById('custom-confirm-text').textContent = `Bạn có chắc muốn xóa học phần "${target.name}" cùng toàn bộ ${(target.words || []).length} từ bên trong không?`;
             document.getElementById('custom-confirm-modal').classList.remove('hidden');
-        }
-
-        function requestDeleteCustomWord(setId, wordId) {
-            const set = appState.customSets.find(s => s.id === setId);
-            const word = set ? set.words.find(w => w.id === wordId) : null;
-            if (!word) return;
-            SoundFX.click();
-            pendingDeleteAction = () => {
-                set.words = set.words.filter(w => w.id !== wordId);
-                cFlashOrder = [];
-                saveState();
-                renderCustomVocabUI();
-                updateUI();
-                showToast(`Đã xóa từ “${word.zh}”.`);
-            };
-            document.getElementById('custom-confirm-text').textContent = `Bạn muốn xóa từ “${word.zh}” (${word.vi}) khỏi học phần này?`;
-            document.getElementById('custom-confirm-modal').classList.remove('hidden');
-        }
-
-        function closeConfirmModal() {
-            document.getElementById('custom-confirm-modal').classList.add('hidden');
-            pendingDeleteAction = null;
-        }
-
-        function executePendingDelete() {
-            if (typeof pendingDeleteAction === 'function') pendingDeleteAction();
-            closeConfirmModal();
         }
 
         function saveCustomWord(e) {
@@ -4008,19 +4902,20 @@
             const note = document.getElementById('cw-note').value.trim();
             if (!zh || !vi) return;
 
-            if (editingWordRef) {
-                const set = appState.customSets.find(s => s.id === editingWordRef.setId);
-                const word = set ? set.words.find(w => w.id === editingWordRef.wordId) : null;
+            if (editingCustomWordRef) {
+                const set = appState.customSets.find(s => s.id === editingCustomWordRef.setId);
+                const word = set && set.words ? set.words.find(w => w.id === editingCustomWordRef.wordId) : null;
                 if (word) {
                     word.zh = zh;
                     word.py = py;
                     word.vi = vi;
                     word.note = note;
-                    showToast(`Đã cập nhật từ “${zh}”.`);
+                    showToast(`Đã cập nhật thẻ từ “${zh}”.`);
                 }
                 cancelEditCustomWord(true);
             } else {
                 const targetSet = getTargetSetForAdding();
+                if (!Array.isArray(targetSet.words)) targetSet.words = [];
                 targetSet.words.unshift({
                     id: `cw_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
                     zh,
@@ -4031,16 +4926,11 @@
                     starred: false
                 });
                 appState.xp += 3;
+                document.getElementById('custom-word-form').reset();
                 showToast(`Đã lưu “${zh}” vào ${targetSet.name} (+3 XP).`);
             }
 
             SoundFX.correct();
-            document.getElementById('cw-zh').value = '';
-            document.getElementById('cw-py').value = '';
-            document.getElementById('cw-vi').value = '';
-            document.getElementById('cw-note').value = '';
-            document.getElementById('cw-zh').focus();
-
             cFlashOrder = [];
             saveState();
             renderCustomVocabUI();
@@ -4049,10 +4939,11 @@
 
         function editCustomWord(setId, wordId) {
             const set = appState.customSets.find(s => s.id === setId);
-            const word = set ? set.words.find(w => w.id === wordId) : null;
+            const word = set && set.words ? set.words.find(w => w.id === wordId) : null;
             if (!word) return;
+
             SoundFX.click();
-            editingWordRef = { setId, wordId };
+            editingCustomWordRef = { setId, wordId };
             document.getElementById('cw-zh').value = word.zh || '';
             document.getElementById('cw-py').value = word.py || '';
             document.getElementById('cw-vi').value = word.vi || '';
@@ -4066,19 +4957,40 @@
 
         function cancelEditCustomWord(silent = false) {
             if (!silent) SoundFX.click();
-            editingWordRef = null;
-            document.getElementById('cw-zh').value = '';
-            document.getElementById('cw-py').value = '';
-            document.getElementById('cw-vi').value = '';
-            document.getElementById('cw-note').value = '';
-            document.getElementById('custom-edit-indicator').classList.add('hidden');
-            document.getElementById('btn-cancel-edit-word').classList.add('hidden');
-            document.getElementById('btn-save-custom-word').innerHTML = '<i class="fa-solid fa-plus"></i> <span>Lưu Từ</span>';
+            editingCustomWordRef = null;
+            const form = document.getElementById('custom-word-form');
+            if (form) form.reset();
+            const ind = document.getElementById('custom-edit-indicator');
+            const btnCancel = document.getElementById('btn-cancel-edit-word');
+            const btnSave = document.getElementById('btn-save-custom-word');
+            if (ind) ind.classList.add('hidden');
+            if (btnCancel) btnCancel.classList.add('hidden');
+            if (btnSave) btnSave.innerHTML = '<i class="fa-solid fa-plus"></i> <span>Lưu Từ</span>';
+        }
+
+        function requestDeleteCustomWord(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set && set.words ? set.words.find(w => w.id === wordId) : null;
+            if (!word) return;
+            SoundFX.click();
+            pendingDeleteAction = () => {
+                set.words = set.words.filter(w => w.id !== wordId);
+                if (editingCustomWordRef && editingCustomWordRef.wordId === wordId) {
+                    cancelEditCustomWord(true);
+                }
+                cFlashOrder = [];
+                saveState();
+                renderCustomVocabUI();
+                updateUI();
+                showToast(`Đã xóa từ “${word.zh}”.`);
+            };
+            document.getElementById('custom-confirm-text').textContent = `Bạn có chắc muốn xóa từ "${word.zh}" (${word.vi}) khỏi học phần không?`;
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
         }
 
         function toggleCustomWordLearned(setId, wordId) {
             const set = appState.customSets.find(s => s.id === setId);
-            const word = set ? set.words.find(w => w.id === wordId) : null;
+            const word = set && set.words ? set.words.find(w => w.id === wordId) : null;
             if (!word) return;
             word.learned = !word.learned;
             if (word.learned) {
@@ -4097,11 +5009,11 @@
 
         function toggleCustomWordStarred(setId, wordId) {
             const set = appState.customSets.find(s => s.id === setId);
-            const word = set ? set.words.find(w => w.id === wordId) : null;
+            const word = set && set.words ? set.words.find(w => w.id === wordId) : null;
             if (!word) return;
             word.starred = !word.starred;
             SoundFX.click();
-            showToast(word.starred ? `⭐ Đã gắn sao chưa nhớ cho “${word.zh}”.` : `Đã bỏ sao từ “${word.zh}”.`);
+            showToast(word.starred ? `⭐ Đã gắn sao chưa nhớ “${word.zh}”.` : `Đã bỏ dấu sao “${word.zh}”.`);
             saveState();
             renderCustomVocabUI();
             updateUI();
@@ -4109,32 +5021,8 @@
 
         function speakCustomWordById(setId, wordId) {
             const set = appState.customSets.find(s => s.id === setId);
-            const word = set ? set.words.find(w => w.id === wordId) : null;
+            const word = set && set.words ? set.words.find(w => w.id === wordId) : null;
             if (word && word.zh) speakChinese(word.zh);
-        }
-
-        // --- Bulk Import (Quizlet Style) ---
-        function parseBulkLines(rawText) {
-            const lines = (rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const parsed = [];
-            for (const line of lines) {
-                let parts = [];
-                if (line.includes('|')) parts = line.split('|').map(p => p.trim());
-                else if (line.includes('\t')) parts = line.split('\t').map(p => p.trim());
-                else if (line.includes(' - ')) parts = line.split(' - ').map(p => p.trim());
-                else if (line.includes(':')) parts = line.split(':').map(p => p.trim());
-                else if (line.includes(',')) parts = line.split(',').map(p => p.trim());
-
-                parts = parts.filter(Boolean);
-                if (parts.length >= 2) {
-                    if (parts.length === 2) {
-                        parsed.push({ zh: parts[0], py: '', vi: parts[1], note: '' });
-                    } else {
-                        parsed.push({ zh: parts[0], py: parts[1], vi: parts[2], note: parts.slice(3).join(' · ') });
-                    }
-                }
-            }
-            return parsed;
         }
 
         function openBulkImportModal() {
@@ -4149,31 +5037,59 @@
             document.getElementById('bulk-import-modal').classList.add('hidden');
         }
 
+        function parseBulkImportLines(rawText) {
+            const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsed = [];
+            lines.forEach(line => {
+                let parts = [];
+                if (line.includes('|')) {
+                    parts = line.split('|').map(p => p.trim());
+                } else if (line.includes('\t')) {
+                    parts = line.split('\t').map(p => p.trim());
+                } else if (line.includes(' - ')) {
+                    parts = line.split(' - ').map(p => p.trim());
+                } else if (line.includes(':')) {
+                    const idx = line.indexOf(':');
+                    parts = [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+                }
+                if (parts.length >= 2 && parts[0]) {
+                    if (parts.length === 2) {
+                        parsed.push({ zh: parts[0], py: '', vi: parts[1], note: '' });
+                    } else {
+                        parsed.push({ zh: parts[0], py: parts[1] || '', vi: parts[2] || parts[1], note: parts.slice(3).join(' · ') });
+                    }
+                }
+            });
+            return parsed;
+        }
+
         function updateBulkImportPreview() {
-            const items = parseBulkLines(document.getElementById('bulk-import-textarea').value);
+            const raw = document.getElementById('bulk-import-textarea').value;
+            const items = parseBulkImportLines(raw);
             document.getElementById('bulk-preview-count').textContent = `Nhận diện: ${items.length} từ hợp lệ`;
         }
 
         function executeBulkImport() {
-            const items = parseBulkLines(document.getElementById('bulk-import-textarea').value);
+            const raw = document.getElementById('bulk-import-textarea').value;
+            const items = parseBulkImportLines(raw);
             if (items.length === 0) {
                 SoundFX.wrong();
-                showToast('Chưa nhận diện được dòng hợp lệ (cần có dấu |, -, : hoặc Tab giữa từ và nghĩa).');
+                showToast('Chưa nhận diện được dòng hợp lệ. Hãy ngăn cách bằng dấu | , Tab hoặc dấu - .');
                 return;
             }
             const targetSet = getTargetSetForAdding();
+            if (!Array.isArray(targetSet.words)) targetSet.words = [];
             const now = Date.now();
-            items.reverse().forEach((it, i) => {
-                targetSet.words.unshift({
-                    id: `cw_${now}_${i}_${Math.floor(Math.random() * 1000)}`,
-                    zh: it.zh,
-                    py: it.py,
-                    vi: it.vi,
-                    note: it.note,
-                    learned: false,
-                    starred: false
-                });
-            });
+            const newCards = items.map((it, idx) => ({
+                id: `cw_${now}_${idx}`,
+                zh: it.zh,
+                py: it.py,
+                vi: it.vi,
+                note: it.note,
+                learned: false,
+                starred: false
+            }));
+            targetSet.words = [...newCards, ...targetSet.words];
             appState.xp += Math.min(50, items.length * 2);
             SoundFX.milestone();
             cFlashOrder = [];
@@ -4181,16 +5097,47 @@
             closeBulkImportModal();
             renderCustomVocabUI();
             updateUI();
-            showToast(`Đã nhập thành công ${items.length} từ mới vào “${targetSet.name}”!`);
+            showToast(`Đã nhập thành công ${items.length} từ vào “${targetSet.name}”!`);
         }
 
-        function setCustomFilter(f) {
+        function closeConfirmModal() {
+            document.getElementById('custom-confirm-modal').classList.add('hidden');
+            pendingDeleteAction = null;
+        }
+
+        function executePendingDelete() {
+            const fn = pendingDeleteAction;
+            closeConfirmModal();
+            if (typeof fn === 'function') {
+                SoundFX.click();
+                fn();
+            }
+        }
+
+        function setVocabSource(src) {
             SoundFX.click();
-            customFilter = f;
-            cFlashIndex = 0;
-            cFlashFlipped = false;
-            cFlashOrder = [];
-            renderCustomVocabUI();
+            vocabSource = src;
+            clearInterval(customMatchTimer);
+            const sysBtn = document.getElementById('vocab-source-system');
+            const synBtn = document.getElementById('vocab-source-synonym');
+            const cusBtn = document.getElementById('vocab-source-custom');
+            const sysWrap = document.getElementById('vocab-system-wrapper');
+            const synWrap = document.getElementById('vocab-synonym-wrapper');
+            const cusWrap = document.getElementById('vocab-custom-wrapper');
+
+            const inactiveCls = 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+            sysBtn.className = src === 'system' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm' : inactiveCls;
+            synBtn.className = src === 'synonym' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-teal-600 text-white shadow-sm' : inactiveCls;
+            cusBtn.className = src === 'custom' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm' : inactiveCls;
+
+            sysWrap.classList.toggle('hidden', src !== 'system');
+            synWrap.classList.toggle('hidden', src !== 'synonym');
+            cusWrap.classList.toggle('hidden', src !== 'custom');
+
+            if (src === 'system') renderVocabSection();
+            else if (src === 'synonym') renderSynonymSection();
+            else renderCustomVocabUI();
         }
 
         function onCustomSearch(val) {
@@ -6120,6 +7067,7 @@
             setExamMode('cert');
             renderCertificatesGallery();
             renderVocabSection();
+            renderSynonymSection();
             renderCustomVocabUI();
             updateUI();
             switchTab('vocab');
