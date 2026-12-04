@@ -184,7 +184,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anhh cutii của anh</span>
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anhh cutii</span>
                         <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/30">汉语水平考试 · HSK 3–6</span>
                     </div>
                     <div class="text-xs text-slate-300 flex items-center gap-2 mt-0.5">
@@ -250,6 +250,21 @@
 
         <!-- ==================== PHÂN KHU: HỌC TỪ MỚI (CHƯA HỌC / ĐÃ HỌC / ĐÁNH DẤU SAO) ==================== -->
         <section id="tab-vocab" class="tab-content hidden space-y-5">
+            <!-- Thanh Chuyển Đổi Giữa Kho Chuẩn HSK & Sổ Tự Note (Kiểu Quizlet) -->
+            <div class="academic-card rounded-2xl p-2 flex flex-col sm:flex-row gap-2">
+                <button id="vocab-source-system" onclick="setVocabSource('system')" class="btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Kho Từ Chuẩn HSK 3–6 (240 từ)</span>
+                </button>
+                <button id="vocab-source-custom" onclick="setVocabSource('custom')" class="btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="fa-solid fa-folder-plus text-amber-500"></i>
+                    <span>Sổ Tự Note Từ Mới (Kiểu Quizlet)</span>
+                    <span id="custom-vocab-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950">0</span>
+                </button>
+            </div>
+
+            <!-- ==================== KHO TỪ CHUẨN HSK 3-6 ==================== -->
+            <div id="vocab-system-wrapper" class="space-y-5">
             <!-- Bảng Điều Khiển & Tiến Độ Từ Vựng HSK -->
             <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-amber-500">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -408,6 +423,245 @@
                 </div>
                 <h3 id="vocab-empty-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Danh sách hiện đang trống</h3>
                 <p id="vocab-empty-desc" class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto"></p>
+            </div>
+            </div>
+
+            <!-- ==================== SỔ TỰ NOTE TỪ MỚI (PHONG CÁCH QUIZLET) ==================== -->
+            <div id="vocab-custom-wrapper" class="hidden space-y-5">
+                <!-- A. Thư Mục & Danh Sách Học Phần (Study Sets) -->
+                <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-indigo-600">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-indigo-600 dark:text-indigo-400"></i>
+                                <span>Học Phần Từ Mới Tự Note (Quizlet Style)</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Tự chia bài học theo từng chương/SBT, thêm từ lẻ hoặc dán danh sách hàng loạt rồi học bằng Flashcard, Trắc nghiệm & Ghép thẻ.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="openCreateSetModal()" class="btn-academic px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-folder-plus"></i> Tạo Học Phần Mới
+                            </button>
+                            <button onclick="openBulkImportModal()" class="btn-academic px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-file-import"></i> Nhập Hàng Loạt
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lưới Các Học Phần -->
+                    <div id="custom-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- B. Khu Vực Thêm / Sửa Từ Mới Nhanh Vào Học Phần Đang Chọn -->
+                <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-3 border-l-4 border-l-teal-600">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="custom-form-heading" class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square text-teal-600"></i> Thêm Từ Mới Vào: <span id="custom-active-set-title" class="text-indigo-700 dark:text-indigo-300">SBT HSK 6 · Bài 1</span>
+                            </h3>
+                            <span id="custom-edit-indicator" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 border border-amber-300">Đang chỉnh sửa thẻ</span>
+                        </div>
+                        <button id="btn-cancel-edit-word" onclick="cancelEditCustomWord()" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                            <i class="fa-solid fa-xmark mr-1"></i> Hủy sửa
+                        </button>
+                    </div>
+
+                    <form id="custom-word-form" onsubmit="saveCustomWord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+                        <div class="lg:col-span-3">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Chữ Hán (Thuật ngữ) *</label>
+                            <input id="cw-zh" type="text" required placeholder="VD: 潜移默化" class="zh w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Pinyin</label>
+                            <input id="cw-py" type="text" placeholder="VD: qiányí-mòhuà" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="lg:col-span-3">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Nghĩa Tiếng Việt *</label>
+                            <input id="cw-vi" type="text" required placeholder="VD: thấm nhuần âm thầm" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Ghi chú / Ví dụ</label>
+                            <input id="cw-note" type="text" placeholder="Tùy chọn..." class="zh w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="lg:col-span-2">
+                            <button type="submit" id="btn-save-custom-word" class="btn-academic w-full py-2 px-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> <span>Lưu Từ</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- C. Thanh Công Cụ 4 Chế Độ Học Kiểu Quizlet & Lọc Trạng Thái -->
+                <div class="academic-card rounded-2xl p-4 space-y-3.5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <!-- 4 Chế Độ Học Quizlet -->
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                            <button id="cmode-list" onclick="setCustomStudyMode('list')" class="btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-list-ul"></i> Thẻ & Danh sách
+                            </button>
+                            <button id="cmode-flashcard" onclick="setCustomStudyMode('flashcard')" class="btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-clone"></i> Flashcard
+                            </button>
+                            <button id="cmode-quiz" onclick="setCustomStudyMode('quiz')" class="btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-circle-question"></i> Học (Trắc nghiệm)
+                            </button>
+                            <button id="cmode-match" onclick="setCustomStudyMode('match')" class="btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-puzzle-piece"></i> Ghép thẻ
+                            </button>
+                        </div>
+
+                        <!-- Ô Tìm Kiếm -->
+                        <div class="relative min-w-[210px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input id="custom-search-input" type="text" oninput="onCustomSearch(this.value)" placeholder="Tìm trong học phần..."
+                                class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                    </div>
+
+                    <!-- Lọc Chưa học / Đã học / Đánh dấu sao -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button id="cfilter-all" onclick="setCustomFilter('all')" class="px-3 py-1 rounded-lg text-xs font-bold border transition">Tất cả (<span id="ccount-all">0</span>)</button>
+                            <button id="cfilter-unlearned" onclick="setCustomFilter('unlearned')" class="px-3 py-1 rounded-lg text-xs font-bold border transition">Chưa học (<span id="ccount-unlearned">0</span>)</button>
+                            <button id="cfilter-learned" onclick="setCustomFilter('learned')" class="px-3 py-1 rounded-lg text-xs font-bold border transition">Đã học (<span id="ccount-learned">0</span>)</button>
+                            <button id="cfilter-starred" onclick="setCustomFilter('starred')" class="px-3 py-1 rounded-lg text-xs font-bold border transition"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Chưa nhớ (<span id="ccount-starred">0</span>)</button>
+                        </div>
+                        <span id="custom-set-progress-label" class="text-xs font-bold text-teal-700 dark:text-teal-300">Tiến độ: 0/0 từ</span>
+                    </div>
+                </div>
+
+                <!-- D1. CHẾ ĐỘ DANH SÁCH THẺ TỰ NOTE -->
+                <div id="custom-view-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- D2. CHẾ ĐỘ FLASHCARD TỰ NOTE -->
+                <div id="custom-view-flashcard" class="hidden max-w-2xl mx-auto space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 px-1">
+                        <span id="cflash-counter">Thẻ 1 / 1</span>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-cflash-reverse" onclick="toggleCustomFlashReverse()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:border-indigo-500">
+                                <i class="fa-solid fa-right-left mr-1"></i> <span id="cflash-dir-label">Chiều: Hán → Việt</span>
+                            </button>
+                            <button onclick="shuffleCustomFlashcards()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:border-indigo-500">
+                                <i class="fa-solid fa-shuffle mr-1"></i> Xáo trộn
+                            </button>
+                        </div>
+                    </div>
+
+                    <div onclick="flipCustomFlashcard()" class="academic-card cursor-pointer rounded-2xl p-6 sm:p-8 min-h-[280px] flex flex-col justify-between border-2 border-indigo-200 dark:border-slate-600 hover:border-indigo-500 transition select-none">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="cflash-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200">Chưa học</span>
+                            <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                                <button onclick="speakCustomFlashcard()" class="btn-academic w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 border border-blue-300 dark:border-slate-600 text-blue-700 dark:text-blue-300 flex items-center justify-center" title="Phát âm tiếng Trung">
+                                    <i class="fa-solid fa-volume-high text-sm"></i>
+                                </button>
+                                <button id="cflash-star-top" onclick="toggleCustomFlashcardStar()" class="btn-academic w-9 h-9 rounded-lg border flex items-center justify-center transition" title="Đánh dấu sao (Chưa nhớ)">
+                                    <i class="fa-regular fa-star text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mặt Trước -->
+                        <div id="cflash-front" class="text-center py-6 space-y-2.5">
+                            <div id="cflash-front-main" class="zh text-4xl sm:text-5xl font-bold text-slate-950 dark:text-white"></div>
+                            <div id="cflash-front-sub" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Nhấn vào thẻ để lật mặt sau</div>
+                        </div>
+
+                        <!-- Mặt Sau -->
+                        <div id="cflash-back" class="hidden text-center py-4 space-y-2.5">
+                            <div id="cflash-back-zh" class="zh text-3xl font-bold text-slate-950 dark:text-white"></div>
+                            <div id="cflash-back-py" class="text-sm sm:text-base font-bold text-teal-700 dark:text-teal-300"></div>
+                            <div id="cflash-back-vi" class="text-lg sm:text-xl font-extrabold text-indigo-800 dark:text-indigo-300"></div>
+                            <div id="cflash-back-note" class="hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 zh"></div>
+                        </div>
+
+                        <div class="text-center text-[11px] text-slate-400 font-medium">Chạm vào thẻ để lật qua lại</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button onclick="navCustomFlashcard(-1)" class="btn-academic py-2.5 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Thẻ trước
+                        </button>
+                        <button id="cflash-star-btn" onclick="toggleCustomFlashcardStar()" class="btn-academic py-2.5 px-3 rounded-xl border font-bold text-xs sm:text-sm">
+                            <i class="fa-regular fa-star mr-1"></i> Chưa nhớ
+                        </button>
+                        <button id="cflash-learned-btn" onclick="toggleCustomFlashcardLearned()" class="btn-academic py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-check mr-1"></i> Đã học ✓
+                        </button>
+                        <button onclick="navCustomFlashcard(1)" class="btn-academic py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm">
+                            Thẻ tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- D3. CHẾ ĐỘ HỌC TRẮC NGHIỆM (QUIZLET LEARN) -->
+                <div id="custom-view-quiz" class="hidden max-w-2xl mx-auto academic-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-indigo-600">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <span id="cquiz-progress" class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-200">Câu 1 / 5</span>
+                        <span id="cquiz-score-pill" class="text-xs font-bold text-teal-700 dark:text-teal-300">Đúng: 0</span>
+                    </div>
+
+                    <div id="cquiz-play-area" class="space-y-4">
+                        <div class="flex items-start justify-between gap-3 bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <div class="space-y-1">
+                                <div id="cquiz-prompt-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn nghĩa Tiếng Việt đúng</div>
+                                <div id="cquiz-q-main" class="zh text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white"></div>
+                                <div id="cquiz-q-sub" class="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-300"></div>
+                            </div>
+                            <button onclick="speakCustomQuizWord()" class="btn-academic w-10 h-10 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-slate-900 border border-blue-300 dark:border-slate-600 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+
+                        <div id="cquiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                        <div id="cquiz-feedback" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2">
+                            <span id="cquiz-fb-text"></span>
+                            <button onclick="nextCustomQuizQuestion()" class="btn-academic px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                                Câu tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="cquiz-done-area" class="hidden text-center py-6 space-y-3">
+                        <div class="text-4xl text-teal-600"><i class="fa-solid fa-circle-check"></i></div>
+                        <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Hoàn Thành Vòng Ôn Trắc Nghiệm!</h4>
+                        <p id="cquiz-done-desc" class="text-sm text-slate-600 dark:text-slate-300 font-medium"></p>
+                        <button onclick="startCustomQuiz()" class="btn-academic px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Học Lại Vòng Mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- D4. CHẾ ĐỘ GHÉP THẺ (QUIZLET MATCH) -->
+                <div id="custom-view-match" class="hidden max-w-3xl mx-auto academic-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-teal-600">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Ghép đúng Chữ Hán với Nghĩa Tiếng Việt nhanh nhất!</div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs sm:text-sm font-extrabold px-3 py-1 rounded-lg bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200 border border-teal-300 dark:border-teal-700">
+                                <i class="fa-regular fa-clock mr-1"></i><span id="cmatch-timer">0.0s</span>
+                            </span>
+                            <button onclick="startCustomMatch()" class="btn-academic px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200">Chơi lại</button>
+                        </div>
+                    </div>
+                    <div id="cmatch-board" class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div id="cmatch-left" class="space-y-2.5"></div>
+                        <div id="cmatch-right" class="space-y-2.5"></div>
+                    </div>
+                    <div id="cmatch-done" class="hidden text-center py-6 space-y-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl p-5">
+                        <h4 class="text-xl font-extrabold text-teal-700 dark:text-teal-300">Ghép Hoàn Tất!</h4>
+                        <p id="cmatch-done-desc" class="text-sm text-slate-700 dark:text-slate-200 font-medium"></p>
+                        <button onclick="startCustomMatch()" class="btn-academic px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Ghép Ván Mới</button>
+                    </div>
+                </div>
+
+                <!-- Trạng Thái Trống Cho Sổ Tự Note -->
+                <div id="custom-empty-box" class="hidden academic-card rounded-2xl p-8 text-center space-y-3">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-note-sticky"></i>
+                    </div>
+                    <h3 id="custom-empty-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Chưa có từ vựng nào trong mục này</h3>
+                    <p id="custom-empty-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">Hãy điền vào ô Thêm Từ Mới ở phía trên hoặc nhấn <strong>Nhập Hàng Loạt</strong> để dán danh sách từ mới của bạn vào đây.</p>
+                </div>
             </div>
         </section>
 
@@ -1198,82 +1452,81 @@
                 </div>
             </div>
 
-            <!-- Official Certificate Visual Card -->
-            <div class="cert-paper rounded-2xl p-3 sm:p-5">
-                <div class="cert-inner-frame rounded-xl p-5 sm:p-8 relative overflow-hidden space-y-5">
-                    <!-- Subtle Watermark -->
-                    <div class="zh pointer-events-none select-none absolute inset-0 flex items-center justify-center text-[180px] font-bold text-amber-900/[0.04]">汉</div>
-
-                    <!-- Top Emblem & Title -->
-                    <div class="text-center space-y-1.5 relative z-10 border-b-2 border-amber-500/40 pb-4">
-                        <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-900">
-                            <span class="zh text-base bg-blue-900 text-white px-2 py-0.5 rounded">汉</span>
-                            <span>HSK ACADEMIC PRO · SIMULATED EXAMINATION BOARD</span>
-                        </div>
-                        <h3 class="zh text-2xl sm:text-3xl font-bold text-slate-900 tracking-wide pt-1">汉语水平考试成绩报告</h3>
-                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-amber-700">
-                            CHỨNG CHỈ ĐẠT CHUẨN NĂNG LỰC HÁN NGỮ (MÔ PHỎNG)
-                        </div>
-                    </div>
-
-                    <!-- Candidate Info -->
-                    <div class="text-center space-y-1.5 relative z-10">
-                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Chứng nhận thí sinh (考生姓名 / Candidate)</div>
-                        <div id="cert-view-name" class="text-2xl sm:text-3xl font-extrabold text-blue-950 tracking-wide uppercase">NGUYỄN VĂN A</div>
-                        <div class="text-sm font-semibold text-slate-700">
-                            Đã hoàn thành xuất sắc kỳ thi giả định trình độ
-                            <span id="cert-view-level" class="inline-block ml-1 px-2.5 py-0.5 rounded bg-blue-900 text-amber-300 font-extrabold">HSK 4 · 四级</span>
-                        </div>
-                    </div>
-
-                    <!-- Official 3-Part Score Table -->
-                    <div class="relative z-10 max-w-xl mx-auto">
-                        <div class="grid grid-cols-4 border border-slate-300 rounded-xl overflow-hidden text-center bg-white/90 shadow-sm">
-                            <div class="p-3 border-r border-slate-200">
-                                <div class="zh text-xs font-bold text-slate-500">听力 · Nghe</div>
-                                <div id="cert-view-listen" class="text-xl font-extrabold text-slate-900 mt-1">80</div>
-                                <div class="text-[10px] text-slate-400">/ 100</div>
-                            </div>
-                            <div class="p-3 border-r border-slate-200">
-                                <div class="zh text-xs font-bold text-slate-500">阅读 · Đọc</div>
-                                <div id="cert-view-read" class="text-xl font-extrabold text-slate-900 mt-1">90</div>
-                                <div class="text-[10px] text-slate-400">/ 100</div>
-                            </div>
-                            <div class="p-3 border-r border-slate-200">
-                                <div class="zh text-xs font-bold text-slate-500">书写 · Viết/Từ</div>
-                                <div id="cert-view-write" class="text-xl font-extrabold text-slate-900 mt-1">80</div>
-                                <div class="text-[10px] text-slate-400">/ 100</div>
-                            </div>
-                            <div class="p-3 bg-blue-950 text-white">
-                                <div class="zh text-xs font-bold text-amber-300">总分 · Tổng</div>
-                                <div id="cert-view-total" class="text-xl font-extrabold text-white mt-1">250</div>
-                                <div class="text-[10px] text-blue-200">/ 300</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Footer Metadata & Red Official Stamp -->
-                    <div class="relative z-10 flex flex-wrap items-end justify-between gap-4 pt-3 border-t border-amber-500/30 text-xs">
-                        <div class="space-y-1 text-slate-700 font-medium">
-                            <div>Xếp loại (等级): <strong id="cert-view-grade" class="text-teal-800">Giỏi (良好)</strong></div>
-                            <div>Số báo danh (准考证号): <span id="cert-view-ticket" class="font-mono font-bold text-slate-900">HSK4-2026-0001</span></div>
-                            <div>Ngày cấp (发证日期): <span id="cert-view-date" class="font-bold text-slate-900">04/12/2026</span></div>
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <div class="cert-stamp flex flex-col items-center justify-center text-center p-1 select-none shrink-0">
-                                <span class="zh text-[10px] font-bold tracking-widest">汉考模拟</span>
-                                <span class="zh text-base font-extrabold leading-none my-0.5">合格</span>
-                                <span class="text-[8px] font-extrabold uppercase tracking-wider">CERTIFIED</span>
-                            </div>
-                            <div class="text-right space-y-1">
-                                <div class="font-serif italic text-base font-bold text-blue-950">Academic Council</div>
-                                <div class="h-px w-32 bg-slate-400 ml-auto"></div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Hội Đồng Khảo Thí Mô Phỏng</div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ==================== MODAL TẠO / SỬA HỌC PHẦN (QUIZLET SET) ==================== -->
+    <div id="custom-set-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="academic-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 id="cset-modal-title" class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Tạo Học Phần Mới</h3>
+                <button onclick="closeCreateSetModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveCustomSet(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Học Phần / Bài học *</label>
+                    <input id="cset-name-input" type="text" required maxlength="60" placeholder="VD: SBT HSK 6 - Bài 2: Môi trường" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
                 </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nhãn phân loại</label>
+                    <select id="cset-tag-input" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-900 dark:text-white">
+                        <option value="HSK 6">HSK 6</option>
+                        <option value="HSK 5">HSK 5</option>
+                        <option value="HSK 4">HSK 4</option>
+                        <option value="HSK 3">HSK 3</option>
+                        <option value="Tự chọn">Tự chọn / Chuyên ngành</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mô tả ngắn (tùy chọn)</label>
+                    <input id="cset-desc-input" type="text" maxlength="100" placeholder="VD: Từ mới sách bài tập, thành ngữ hay ra thi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeCreateSetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold">Hủy</button>
+                    <button type="submit" class="btn-academic px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">Lưu Học Phần</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL NHẬP HÀNG LOẠT KIỂU QUIZLET ==================== -->
+    <div id="bulk-import-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="academic-card w-full max-w-2xl rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-import text-amber-500"></i> Nhập Từ Mới Hàng Loạt (Giống Quizlet)
+                </h3>
+                <button onclick="closeBulkImportModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bg-blue-50 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <div class="font-bold text-blue-900 dark:text-blue-200">Mỗi dòng nhập 1 từ theo một trong các định dạng sau (hỗ trợ dán thẳng từ Excel / Quizlet):</div>
+                <div class="font-mono text-[11px] bg-white/80 dark:bg-slate-900 p-2 rounded border border-blue-200 dark:border-slate-700">
+                    阐明 | chǎnmíng | làm sáng tỏ | Ví dụ ghi chú<br>
+                    潜移默化 - thấm nhuần âm thầm<br>
+                    衡量 &nbsp;&nbsp;[Tab]&nbsp;&nbsp; đo lường, đánh giá
+                </div>
+            </div>
+            <textarea id="bulk-import-textarea" rows="8" oninput="updateBulkImportPreview()" placeholder="Dán danh sách từ vựng của bạn vào đây (mỗi dòng 1 từ)..."
+                class="zh w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span id="bulk-preview-count" class="text-xs font-bold text-teal-700 dark:text-teal-300">Nhận diện: 0 từ hợp lệ</span>
+                <div class="flex gap-2">
+                    <button onclick="closeBulkImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold">Đóng</button>
+                    <button onclick="executeBulkImport()" class="btn-academic px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-check mr-1"></i> Nhập Vào Học Phần
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN XÓA (KHÔNG DÙNG CONFIRM()) ==================== -->
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="academic-card w-full max-w-sm rounded-2xl p-5 space-y-4">
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Xác Nhận Xóa
+            </h3>
+            <p id="custom-confirm-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Hủy</button>
+                <button onclick="executePendingDelete()" class="btn-academic px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Xóa ngay</button>
             </div>
         </div>
     </div>
@@ -1408,6 +1661,21 @@
             6: { name: 'HSK 6 (六级)', correct: 0, total: 0 }
         };
 
+        const DEFAULT_CUSTOM_SETS = [
+            {
+                id: 'set_sbt_hsk6_1',
+                name: 'SBT HSK 6 · Bài 1 (Mẫu)',
+                tag: 'HSK 6',
+                desc: 'Bộ mẫu kiểu Quizlet — Bạn có thể thêm, sửa, xóa hoặc tạo bài mới tùy ý.',
+                words: [
+                    { id: 'cw_1', zh: '迫不及待', py: 'pòbùjídài', vi: 'nóng lòng, không thể chờ đợi thêm', note: '听到这个好消息，他迫不及待地告诉了家人。', learned: false, starred: true },
+                    { id: 'cw_2', zh: '一丝不苟', py: 'yīsī-bùgǒu', vi: 'tỉ mỉ cẩn thận, không chút sơ sót', note: '做实验必须一丝不苟。', learned: false, starred: false },
+                    { id: 'cw_3', zh: '潜移默化', py: 'qiányí-mòhuà', vi: 'thấm nhuần âm thầm, ảnh hưởng tự nhiên', note: '家庭环境对孩子有潜移默化的影响。', learned: true, starred: false },
+                    { id: 'cw_4', zh: '相辅相成', py: 'xiāngfǔ-xiāngchéng', vi: 'bổ trợ lẫn nhau, không thể tách rời', note: '理论与实践是相辅相成的。', learned: false, starred: false }
+                ]
+            }
+        ];
+
         const DEFAULT_STATE = {
             level: 3,
             difficulty: 'easy',
@@ -1435,6 +1703,8 @@
             seenQuestions: { 3: [], 4: [], 5: [], 6: [] },
             learnedVocab: { 3: [], 4: [], 5: [], 6: [] },
             starredVocab: { 3: [], 4: [], 5: [], 6: [] },
+            customSets: JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SETS)),
+            activeCustomSetId: 'set_sbt_hsk6_1',
             skillStats: JSON.parse(JSON.stringify(DEFAULT_SKILLS)),
             levelStats: JSON.parse(JSON.stringify(DEFAULT_LEVEL_STATS))
         };
@@ -1461,6 +1731,7 @@
                         3: [], 4: [], 5: [], 6: [],
                         ...(parsed.starredVocab || {})
                     },
+                    customSets: Array.isArray(parsed.customSets) ? parsed.customSets : JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SETS)),
                     skillStats: { ...JSON.parse(JSON.stringify(DEFAULT_SKILLS)), ...(parsed.skillStats || {}) },
                     levelStats: { ...JSON.parse(JSON.stringify(DEFAULT_LEVEL_STATS)), ...(parsed.levelStats || {}) }
                 };
@@ -2784,8 +3055,13 @@
                 closeDrills();
             }
 
+            if (tabId !== 'vocab') {
+                clearInterval(customMatchTimer);
+            }
+
             if (tabId === 'vocab') {
                 renderVocabSection();
+                renderCustomVocabUI();
             }
             if (tabId === 'practice') {
                 if (!currentPracticeQ) generateNewPracticeQuestion();
@@ -2936,13 +3212,19 @@
             }
 
             const totalStarredAll = [3, 4, 5, 6].reduce((sum, lvl) => sum + getStarredList(lvl).length, 0);
+            const customWordsAll = (appState.customSets || []).reduce((sum, s) => sum + (s.words ? s.words.length : 0), 0);
+            const customStarredAll = (appState.customSets || []).reduce((sum, s) => sum + (s.words ? s.words.filter(w => w.starred).length : 0), 0);
+            const customBadge = document.getElementById('custom-vocab-total-badge');
+            if (customBadge) customBadge.textContent = customWordsAll;
+
+            const combinedStars = totalStarredAll + customStarredAll;
             const navStarBadge = document.getElementById('nav-star-badge');
             const mobStarBadge = document.getElementById('mob-star-badge');
             if (navStarBadge && mobStarBadge) {
-                if (totalStarredAll > 0) {
-                    navStarBadge.textContent = totalStarredAll;
+                if (combinedStars > 0) {
+                    navStarBadge.textContent = combinedStars;
                     navStarBadge.classList.remove('hidden');
-                    mobStarBadge.textContent = totalStarredAll;
+                    mobStarBadge.textContent = combinedStars;
                     mobStarBadge.classList.remove('hidden');
                 } else {
                     navStarBadge.classList.add('hidden');
@@ -3482,6 +3764,896 @@
         function toggleCurrentFlashcardLearned() {
             const filtered = getFilteredVocabList(appState.level);
             if (filtered[vocabFlashIndex]) toggleWordLearned(filtered[vocabFlashIndex][0], appState.level);
+        }
+
+        /* =====================================================================
+           6C. SỔ TỪ MỚI TỰ NOTE (PHONG CÁCH QUIZLET - SETS, BULK IMPORT, LEARN, MATCH)
+           ===================================================================== */
+        let vocabSource = 'system'; // 'system' | 'custom'
+        let customStudyMode = 'list'; // 'list' | 'flashcard' | 'quiz' | 'match'
+        let customFilter = 'all'; // 'all' | 'unlearned' | 'learned' | 'starred'
+        let customSearchQuery = '';
+        let editingCustomSetId = null;
+        let editingWordRef = null; // { setId, wordId }
+        let pendingDeleteAction = null;
+
+        let cFlashOrder = [];
+        let cFlashIndex = 0;
+        let cFlashFlipped = false;
+        let cFlashReverse = false;
+
+        let cQuizQueue = [];
+        let cQuizIndex = 0;
+        let cQuizScore = 0;
+        let cQuizAnswered = false;
+        let cQuizCurrent = null;
+
+        let customMatchTimer = null;
+        let cMatchStartTime = 0;
+        let cMatchPairs = [];
+        let cMatchSelLeft = null;
+        let cMatchSelRight = null;
+        let cMatchDoneCount = 0;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setVocabSource(src) {
+            SoundFX.click();
+            vocabSource = src;
+            clearInterval(customMatchTimer);
+            const sysBtn = document.getElementById('vocab-source-system');
+            const cusBtn = document.getElementById('vocab-source-custom');
+            const sysWrap = document.getElementById('vocab-system-wrapper');
+            const cusWrap = document.getElementById('vocab-custom-wrapper');
+
+            if (src === 'system') {
+                sysBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm';
+                cusBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+                sysWrap.classList.remove('hidden');
+                cusWrap.classList.add('hidden');
+                renderVocabSection();
+            } else {
+                cusBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm';
+                sysBtn.className = 'btn-academic flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+                sysWrap.classList.add('hidden');
+                cusWrap.classList.remove('hidden');
+                renderCustomVocabUI();
+            }
+        }
+
+        function ensureActiveCustomSet() {
+            if (!Array.isArray(appState.customSets) || appState.customSets.length === 0) {
+                appState.customSets = [{
+                    id: `set_${Date.now()}`,
+                    name: 'Học Phần Đầu Tiên',
+                    tag: 'HSK 6',
+                    desc: 'Sổ tay tự ghi chú từ vựng mới',
+                    words: []
+                }];
+                appState.activeCustomSetId = appState.customSets[0].id;
+                saveState();
+            }
+            if (appState.activeCustomSetId !== 'ALL' && !appState.customSets.some(s => s.id === appState.activeCustomSetId)) {
+                appState.activeCustomSetId = appState.customSets[0].id;
+            }
+        }
+
+        function getTargetSetForAdding() {
+            ensureActiveCustomSet();
+            if (appState.activeCustomSetId === 'ALL') return appState.customSets[0];
+            return appState.customSets.find(s => s.id === appState.activeCustomSetId) || appState.customSets[0];
+        }
+
+        function getActiveCustomWordsRaw() {
+            ensureActiveCustomSet();
+            if (appState.activeCustomSetId === 'ALL') {
+                const all = [];
+                appState.customSets.forEach(s => {
+                    (s.words || []).forEach(w => all.push({ ...w, _setId: s.id, _setName: s.name }));
+                });
+                return all;
+            }
+            const set = appState.customSets.find(s => s.id === appState.activeCustomSetId);
+            return (set && set.words ? set.words : []).map(w => ({ ...w, _setId: set.id, _setName: set.name }));
+        }
+
+        function getFilteredCustomWords() {
+            let list = getActiveCustomWordsRaw();
+            if (customFilter === 'unlearned') list = list.filter(w => !w.learned);
+            else if (customFilter === 'learned') list = list.filter(w => w.learned);
+            else if (customFilter === 'starred') list = list.filter(w => w.starred);
+
+            if (customSearchQuery) {
+                const q = normalizeSearchText(customSearchQuery);
+                list = list.filter(w =>
+                    (w.zh || '').includes(customSearchQuery.trim()) ||
+                    normalizeSearchText(w.py).includes(q) ||
+                    normalizeSearchText(w.vi).includes(q) ||
+                    normalizeSearchText(w.note).includes(q)
+                );
+            }
+            return list;
+        }
+
+        function selectCustomSet(setId) {
+            SoundFX.click();
+            appState.activeCustomSetId = setId;
+            cancelEditCustomWord(true);
+            cFlashIndex = 0;
+            cFlashFlipped = false;
+            cFlashOrder = [];
+            saveState();
+            renderCustomVocabUI();
+        }
+
+        function openCreateSetModal(editSetId = null) {
+            SoundFX.click();
+            editingCustomSetId = editSetId;
+            const titleEl = document.getElementById('cset-modal-title');
+            const nameIn = document.getElementById('cset-name-input');
+            const tagIn = document.getElementById('cset-tag-input');
+            const descIn = document.getElementById('cset-desc-input');
+
+            if (editSetId) {
+                const target = appState.customSets.find(s => s.id === editSetId);
+                if (!target) return;
+                titleEl.textContent = 'Chỉnh Sửa Học Phần';
+                nameIn.value = target.name || '';
+                tagIn.value = target.tag || 'HSK 6';
+                descIn.value = target.desc || '';
+            } else {
+                titleEl.textContent = 'Tạo Học Phần Mới (Kiểu Quizlet)';
+                nameIn.value = '';
+                tagIn.value = `HSK ${appState.level}`;
+                descIn.value = '';
+            }
+            document.getElementById('custom-set-modal').classList.remove('hidden');
+            setTimeout(() => nameIn.focus(), 40);
+        }
+
+        function closeCreateSetModal() {
+            document.getElementById('custom-set-modal').classList.add('hidden');
+            editingCustomSetId = null;
+        }
+
+        function saveCustomSet(e) {
+            e.preventDefault();
+            const name = document.getElementById('cset-name-input').value.trim();
+            const tag = document.getElementById('cset-tag-input').value;
+            const desc = document.getElementById('cset-desc-input').value.trim();
+            if (!name) return;
+
+            if (editingCustomSetId) {
+                const target = appState.customSets.find(s => s.id === editingCustomSetId);
+                if (target) {
+                    target.name = name;
+                    target.tag = tag;
+                    target.desc = desc;
+                    showToast(`Đã cập nhật học phần “${name}”.`);
+                }
+            } else {
+                const newSet = {
+                    id: `set_${Date.now()}`,
+                    name,
+                    tag,
+                    desc,
+                    words: []
+                };
+                appState.customSets.unshift(newSet);
+                appState.activeCustomSetId = newSet.id;
+                showToast(`Đã tạo học phần mới “${name}”.`);
+            }
+            SoundFX.correct();
+            saveState();
+            closeCreateSetModal();
+            renderCustomVocabUI();
+            updateUI();
+        }
+
+        function requestDeleteCustomSet(setId) {
+            const target = appState.customSets.find(s => s.id === setId);
+            if (!target) return;
+            SoundFX.click();
+            pendingDeleteAction = () => {
+                appState.customSets = appState.customSets.filter(s => s.id !== setId);
+                ensureActiveCustomSet();
+                saveState();
+                renderCustomVocabUI();
+                updateUI();
+                showToast(`Đã xóa học phần “${target.name}”.`);
+            };
+            document.getElementById('custom-confirm-text').textContent = `Bạn có chắc muốn xóa học phần "${target.name}" cùng toàn bộ ${target.words.length} từ vựng bên trong không?`;
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+        }
+
+        function requestDeleteCustomWord(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set ? set.words.find(w => w.id === wordId) : null;
+            if (!word) return;
+            SoundFX.click();
+            pendingDeleteAction = () => {
+                set.words = set.words.filter(w => w.id !== wordId);
+                cFlashOrder = [];
+                saveState();
+                renderCustomVocabUI();
+                updateUI();
+                showToast(`Đã xóa từ “${word.zh}”.`);
+            };
+            document.getElementById('custom-confirm-text').textContent = `Bạn muốn xóa từ “${word.zh}” (${word.vi}) khỏi học phần này?`;
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('custom-confirm-modal').classList.add('hidden');
+            pendingDeleteAction = null;
+        }
+
+        function executePendingDelete() {
+            if (typeof pendingDeleteAction === 'function') pendingDeleteAction();
+            closeConfirmModal();
+        }
+
+        function saveCustomWord(e) {
+            e.preventDefault();
+            const zh = document.getElementById('cw-zh').value.trim();
+            const py = document.getElementById('cw-py').value.trim();
+            const vi = document.getElementById('cw-vi').value.trim();
+            const note = document.getElementById('cw-note').value.trim();
+            if (!zh || !vi) return;
+
+            if (editingWordRef) {
+                const set = appState.customSets.find(s => s.id === editingWordRef.setId);
+                const word = set ? set.words.find(w => w.id === editingWordRef.wordId) : null;
+                if (word) {
+                    word.zh = zh;
+                    word.py = py;
+                    word.vi = vi;
+                    word.note = note;
+                    showToast(`Đã cập nhật từ “${zh}”.`);
+                }
+                cancelEditCustomWord(true);
+            } else {
+                const targetSet = getTargetSetForAdding();
+                targetSet.words.unshift({
+                    id: `cw_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+                    zh,
+                    py,
+                    vi,
+                    note,
+                    learned: false,
+                    starred: false
+                });
+                appState.xp += 3;
+                showToast(`Đã lưu “${zh}” vào ${targetSet.name} (+3 XP).`);
+            }
+
+            SoundFX.correct();
+            document.getElementById('cw-zh').value = '';
+            document.getElementById('cw-py').value = '';
+            document.getElementById('cw-vi').value = '';
+            document.getElementById('cw-note').value = '';
+            document.getElementById('cw-zh').focus();
+
+            cFlashOrder = [];
+            saveState();
+            renderCustomVocabUI();
+            updateUI();
+        }
+
+        function editCustomWord(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set ? set.words.find(w => w.id === wordId) : null;
+            if (!word) return;
+            SoundFX.click();
+            editingWordRef = { setId, wordId };
+            document.getElementById('cw-zh').value = word.zh || '';
+            document.getElementById('cw-py').value = word.py || '';
+            document.getElementById('cw-vi').value = word.vi || '';
+            document.getElementById('cw-note').value = word.note || '';
+            document.getElementById('custom-edit-indicator').classList.remove('hidden');
+            document.getElementById('btn-cancel-edit-word').classList.remove('hidden');
+            document.getElementById('btn-save-custom-word').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>Cập Nhật</span>';
+            document.getElementById('cw-zh').focus();
+            document.getElementById('custom-word-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEditCustomWord(silent = false) {
+            if (!silent) SoundFX.click();
+            editingWordRef = null;
+            document.getElementById('cw-zh').value = '';
+            document.getElementById('cw-py').value = '';
+            document.getElementById('cw-vi').value = '';
+            document.getElementById('cw-note').value = '';
+            document.getElementById('custom-edit-indicator').classList.add('hidden');
+            document.getElementById('btn-cancel-edit-word').classList.add('hidden');
+            document.getElementById('btn-save-custom-word').innerHTML = '<i class="fa-solid fa-plus"></i> <span>Lưu Từ</span>';
+        }
+
+        function toggleCustomWordLearned(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set ? set.words.find(w => w.id === wordId) : null;
+            if (!word) return;
+            word.learned = !word.learned;
+            if (word.learned) {
+                appState.xp += 5;
+                SoundFX.correct();
+                showToast(`Đã thuộc “${word.zh}” (+5 XP).`);
+            } else {
+                SoundFX.click();
+                showToast(`Đã chuyển “${word.zh}” về Chưa học.`);
+            }
+            cFlashFlipped = false;
+            saveState();
+            renderCustomVocabUI();
+            updateUI();
+        }
+
+        function toggleCustomWordStarred(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set ? set.words.find(w => w.id === wordId) : null;
+            if (!word) return;
+            word.starred = !word.starred;
+            SoundFX.click();
+            showToast(word.starred ? `⭐ Đã gắn sao chưa nhớ cho “${word.zh}”.` : `Đã bỏ sao từ “${word.zh}”.`);
+            saveState();
+            renderCustomVocabUI();
+            updateUI();
+        }
+
+        function speakCustomWordById(setId, wordId) {
+            const set = appState.customSets.find(s => s.id === setId);
+            const word = set ? set.words.find(w => w.id === wordId) : null;
+            if (word && word.zh) speakChinese(word.zh);
+        }
+
+        // --- Bulk Import (Quizlet Style) ---
+        function parseBulkLines(rawText) {
+            const lines = (rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsed = [];
+            for (const line of lines) {
+                let parts = [];
+                if (line.includes('|')) parts = line.split('|').map(p => p.trim());
+                else if (line.includes('\t')) parts = line.split('\t').map(p => p.trim());
+                else if (line.includes(' - ')) parts = line.split(' - ').map(p => p.trim());
+                else if (line.includes(':')) parts = line.split(':').map(p => p.trim());
+                else if (line.includes(',')) parts = line.split(',').map(p => p.trim());
+
+                parts = parts.filter(Boolean);
+                if (parts.length >= 2) {
+                    if (parts.length === 2) {
+                        parsed.push({ zh: parts[0], py: '', vi: parts[1], note: '' });
+                    } else {
+                        parsed.push({ zh: parts[0], py: parts[1], vi: parts[2], note: parts.slice(3).join(' · ') });
+                    }
+                }
+            }
+            return parsed;
+        }
+
+        function openBulkImportModal() {
+            SoundFX.click();
+            document.getElementById('bulk-import-textarea').value = '';
+            document.getElementById('bulk-preview-count').textContent = 'Nhận diện: 0 từ hợp lệ';
+            document.getElementById('bulk-import-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('bulk-import-textarea').focus(), 40);
+        }
+
+        function closeBulkImportModal() {
+            document.getElementById('bulk-import-modal').classList.add('hidden');
+        }
+
+        function updateBulkImportPreview() {
+            const items = parseBulkLines(document.getElementById('bulk-import-textarea').value);
+            document.getElementById('bulk-preview-count').textContent = `Nhận diện: ${items.length} từ hợp lệ`;
+        }
+
+        function executeBulkImport() {
+            const items = parseBulkLines(document.getElementById('bulk-import-textarea').value);
+            if (items.length === 0) {
+                SoundFX.wrong();
+                showToast('Chưa nhận diện được dòng hợp lệ (cần có dấu |, -, : hoặc Tab giữa từ và nghĩa).');
+                return;
+            }
+            const targetSet = getTargetSetForAdding();
+            const now = Date.now();
+            items.reverse().forEach((it, i) => {
+                targetSet.words.unshift({
+                    id: `cw_${now}_${i}_${Math.floor(Math.random() * 1000)}`,
+                    zh: it.zh,
+                    py: it.py,
+                    vi: it.vi,
+                    note: it.note,
+                    learned: false,
+                    starred: false
+                });
+            });
+            appState.xp += Math.min(50, items.length * 2);
+            SoundFX.milestone();
+            cFlashOrder = [];
+            saveState();
+            closeBulkImportModal();
+            renderCustomVocabUI();
+            updateUI();
+            showToast(`Đã nhập thành công ${items.length} từ mới vào “${targetSet.name}”!`);
+        }
+
+        function setCustomFilter(f) {
+            SoundFX.click();
+            customFilter = f;
+            cFlashIndex = 0;
+            cFlashFlipped = false;
+            cFlashOrder = [];
+            renderCustomVocabUI();
+        }
+
+        function onCustomSearch(val) {
+            customSearchQuery = val || '';
+            cFlashIndex = 0;
+            cFlashFlipped = false;
+            cFlashOrder = [];
+            renderCustomVocabUI();
+        }
+
+        function setCustomStudyMode(mode) {
+            SoundFX.click();
+            clearInterval(customMatchTimer);
+            customStudyMode = mode;
+            cFlashFlipped = false;
+            renderCustomVocabUI();
+        }
+
+        function renderCustomVocabUI() {
+            ensureActiveCustomSet();
+            const setsGrid = document.getElementById('custom-sets-grid');
+            if (!setsGrid) return;
+
+            const allCount = appState.customSets.reduce((s, set) => s + (set.words ? set.words.length : 0), 0);
+            const allActive = appState.activeCustomSetId === 'ALL';
+
+            const allCardHtml = `
+                <div onclick="selectCustomSet('ALL')" class="cursor-pointer rounded-xl p-3.5 border-2 transition flex flex-col justify-between ${allActive ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-600 text-white">Tổng hợp</span>
+                        <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">${allCount} từ</span>
+                    </div>
+                    <div class="mt-2">
+                        <div class="font-extrabold text-sm text-slate-900 dark:text-white">Tất cả từ tự note</div>
+                        <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Ôn gộp toàn bộ các học phần</div>
+                    </div>
+                </div>
+            `;
+
+            const setCardsHtml = appState.customSets.map(s => {
+                const active = appState.activeCustomSetId === s.id;
+                const total = s.words ? s.words.length : 0;
+                const lrn = s.words ? s.words.filter(w => w.learned).length : 0;
+                const pct = total > 0 ? Math.round((lrn / total) * 100) : 0;
+                return `
+                    <div onclick="selectCustomSet('${s.id}')" class="cursor-pointer rounded-xl p-3.5 border-2 transition flex flex-col justify-between space-y-2 ${active ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200">${escapeHtml(s.tag || 'HSK')}</span>
+                            <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                                <button onclick="openCreateSetModal('${s.id}')" class="w-6 h-6 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center text-[11px]" title="Đổi tên học phần"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="requestDeleteCustomSet('${s.id}')" class="w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-950 text-rose-600 flex items-center justify-center text-[11px]" title="Xóa học phần"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(s.name)}</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(s.desc || `${total} thuật ngữ`)}</div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                                <span>${total} từ</span>
+                                <span class="text-teal-700 dark:text-teal-300">Thuộc ${pct}%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-teal-600 transition-all" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            setsGrid.innerHTML = allCardHtml + setCardsHtml;
+
+            const addTarget = getTargetSetForAdding();
+            document.getElementById('custom-active-set-title').textContent = addTarget.name;
+
+            // Đếm trạng thái trong bộ đang chọn
+            const rawWords = getActiveCustomWordsRaw();
+            const unlCount = rawWords.filter(w => !w.learned).length;
+            const lrnCount = rawWords.filter(w => w.learned).length;
+            const strCount = rawWords.filter(w => w.starred).length;
+            document.getElementById('ccount-all').textContent = rawWords.length;
+            document.getElementById('ccount-unlearned').textContent = unlCount;
+            document.getElementById('ccount-learned').textContent = lrnCount;
+            document.getElementById('ccount-starred').textContent = strCount;
+            document.getElementById('custom-set-progress-label').textContent = `Tiến độ: ${lrnCount}/${rawWords.length} từ đã thuộc`;
+
+            // Style cho 4 nút lọc
+            ['all', 'unlearned', 'learned', 'starred'].forEach(f => {
+                const el = document.getElementById(`cfilter-${f}`);
+                if (!el) return;
+                el.className = customFilter === f
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold border transition bg-slate-900 dark:bg-indigo-600 text-white border-slate-900 dark:border-indigo-600'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold border transition bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:border-indigo-500';
+            });
+
+            // Style cho 4 chế độ học Quizlet
+            ['list', 'flashcard', 'quiz', 'match'].forEach(m => {
+                const btn = document.getElementById(`cmode-${m}`);
+                if (!btn) return;
+                btn.className = customStudyMode === m
+                    ? 'btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition bg-indigo-600 text-white shadow-sm'
+                    : 'btn-academic px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+
+            const filtered = getFilteredCustomWords();
+            const views = {
+                list: document.getElementById('custom-view-list'),
+                flashcard: document.getElementById('custom-view-flashcard'),
+                quiz: document.getElementById('custom-view-quiz'),
+                match: document.getElementById('custom-view-match')
+            };
+            const emptyBox = document.getElementById('custom-empty-box');
+
+            Object.values(views).forEach(v => v.classList.add('hidden'));
+
+            if (filtered.length === 0) {
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+            emptyBox.classList.add('hidden');
+
+            if (customStudyMode === 'list') {
+                views.list.classList.remove('hidden');
+                views.list.innerHTML = filtered.map(w => `
+                    <div class="academic-card rounded-2xl p-4 flex flex-col justify-between space-y-3 border-t-4 ${w.starred ? 'border-t-amber-500' : (w.learned ? 'border-t-teal-600' : 'border-t-indigo-600')}">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="zh text-2xl font-bold text-slate-950 dark:text-white break-words">${escapeHtml(w.zh)}</div>
+                                    ${w.py ? `<div class="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-300 mt-0.5">${escapeHtml(w.py)}</div>` : ''}
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="speakCustomWordById('${w._setId}', '${w.id}')" class="btn-academic w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 border border-blue-200 dark:border-slate-600 text-blue-700 dark:text-blue-300 flex items-center justify-center" title="Phát âm"><i class="fa-solid fa-volume-high text-xs"></i></button>
+                                    <button onclick="editCustomWord('${w._setId}', '${w.id}')" class="btn-academic w-8 h-8 rounded-lg bg-slate-50 hover:bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 flex items-center justify-center" title="Sửa thẻ"><i class="fa-solid fa-pen text-xs"></i></button>
+                                    <button onclick="requestDeleteCustomWord('${w._setId}', '${w.id}')" class="btn-academic w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 flex items-center justify-center" title="Xóa thẻ"><i class="fa-solid fa-trash text-xs"></i></button>
+                                </div>
+                            </div>
+                            <div class="text-sm font-extrabold text-slate-900 dark:text-slate-100">${escapeHtml(w.vi)}</div>
+                            ${w.note ? `<div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-700 dark:text-slate-300 zh leading-relaxed">${escapeHtml(w.note)}</div>` : ''}
+                            ${appState.activeCustomSetId === 'ALL' ? `<div class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-folder mr-1"></i>${escapeHtml(w._setName)}</div>` : ''}
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700">
+                            <button onclick="toggleCustomWordStarred('${w._setId}', '${w.id}')" class="btn-academic py-1.5 px-2.5 rounded-lg text-xs font-bold border transition flex items-center justify-center gap-1 ${w.starred ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-800 dark:text-amber-200' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-amber-400'}">
+                                <i class="${w.starred ? 'fa-solid text-amber-500' : 'fa-regular'} fa-star"></i>
+                                <span>${w.starred ? 'Đã gắn sao' : 'Chưa nhớ'}</span>
+                            </button>
+                            <button onclick="toggleCustomWordLearned('${w._setId}', '${w.id}')" class="btn-academic py-1.5 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 ${w.learned ? 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-500' : 'bg-teal-600 hover:bg-teal-700 text-white'}">
+                                <i class="fa-solid ${w.learned ? 'fa-rotate-left' : 'fa-check'}"></i>
+                                <span>${w.learned ? 'Về Chưa học' : 'Đã học ✓'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else if (customStudyMode === 'flashcard') {
+                views.flashcard.classList.remove('hidden');
+                if (cFlashOrder.length !== filtered.length) {
+                    cFlashOrder = [...filtered];
+                } else {
+                    // Đồng bộ trạng thái learned/starred mới nhất
+                    const map = new Map(filtered.map(w => [w.id, w]));
+                    cFlashOrder = cFlashOrder.map(w => map.get(w.id)).filter(Boolean);
+                    if (cFlashOrder.length === 0) cFlashOrder = [...filtered];
+                }
+                renderCustomFlashcard();
+            } else if (customStudyMode === 'quiz') {
+                views.quiz.classList.remove('hidden');
+                startCustomQuiz();
+            } else if (customStudyMode === 'match') {
+                views.match.classList.remove('hidden');
+                startCustomMatch();
+            }
+        }
+
+        // --- Custom Flashcard Controls ---
+        function renderCustomFlashcard() {
+            if (cFlashOrder.length === 0) return;
+            if (cFlashIndex >= cFlashOrder.length) cFlashIndex = 0;
+            if (cFlashIndex < 0) cFlashIndex = cFlashOrder.length - 1;
+
+            const w = cFlashOrder[cFlashIndex];
+            document.getElementById('cflash-counter').textContent = `Thẻ ${cFlashIndex + 1} / ${cFlashOrder.length}`;
+            document.getElementById('cflash-dir-label').textContent = cFlashReverse ? 'Chiều: Việt → Hán' : 'Chiều: Hán → Việt';
+
+            const pill = document.getElementById('cflash-status-pill');
+            pill.textContent = w.learned ? 'Đã học ✓' : 'Chưa học';
+            pill.className = w.learned
+                ? 'text-[11px] font-bold px-2.5 py-1 rounded-md bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200 border border-teal-300'
+                : 'text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200 border border-blue-300';
+
+            const frontMain = document.getElementById('cflash-front-main');
+            frontMain.textContent = cFlashReverse ? w.vi : w.zh;
+            frontMain.className = cFlashReverse
+                ? 'text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white'
+                : 'zh text-4xl sm:text-5xl font-bold text-slate-950 dark:text-white';
+
+            document.getElementById('cflash-back-zh').textContent = w.zh;
+            document.getElementById('cflash-back-py').textContent = w.py || '';
+            document.getElementById('cflash-back-vi').textContent = w.vi;
+            const noteEl = document.getElementById('cflash-back-note');
+            if (w.note) {
+                noteEl.textContent = w.note;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+
+            document.getElementById('cflash-front').classList.toggle('hidden', cFlashFlipped);
+            document.getElementById('cflash-back').classList.toggle('hidden', !cFlashFlipped);
+
+            const starTop = document.getElementById('cflash-star-top');
+            starTop.className = w.starred
+                ? 'btn-academic w-9 h-9 rounded-lg border border-amber-400 bg-amber-100 dark:bg-amber-950/70 text-amber-600 flex items-center justify-center'
+                : 'btn-academic w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-400 flex items-center justify-center';
+            starTop.innerHTML = `<i class="${w.starred ? 'fa-solid' : 'fa-regular'} fa-star text-sm"></i>`;
+
+            const starBtn = document.getElementById('cflash-star-btn');
+            starBtn.className = w.starred
+                ? 'btn-academic py-2.5 px-3 rounded-xl border border-amber-400 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-bold text-xs sm:text-sm'
+                : 'btn-academic py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm';
+            starBtn.innerHTML = `<i class="${w.starred ? 'fa-solid text-amber-500' : 'fa-regular'} fa-star mr-1"></i> ${w.starred ? 'Đã gắn sao' : 'Chưa nhớ'}`;
+
+            const lrnBtn = document.getElementById('cflash-learned-btn');
+            lrnBtn.className = w.learned
+                ? 'btn-academic py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs sm:text-sm'
+                : 'btn-academic py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm';
+            lrnBtn.innerHTML = `<i class="fa-solid ${w.learned ? 'fa-rotate-left' : 'fa-check'} mr-1"></i> ${w.learned ? 'Về Chưa học' : 'Đã học ✓'}`;
+        }
+
+        function flipCustomFlashcard() {
+            SoundFX.click();
+            cFlashFlipped = !cFlashFlipped;
+            renderCustomFlashcard();
+        }
+
+        function navCustomFlashcard(delta) {
+            if (cFlashOrder.length === 0) return;
+            SoundFX.click();
+            cFlashIndex = (cFlashIndex + delta + cFlashOrder.length) % cFlashOrder.length;
+            cFlashFlipped = false;
+            renderCustomFlashcard();
+        }
+
+        function toggleCustomFlashReverse() {
+            SoundFX.click();
+            cFlashReverse = !cFlashReverse;
+            cFlashFlipped = false;
+            renderCustomFlashcard();
+        }
+
+        function shuffleCustomFlashcards() {
+            SoundFX.click();
+            cFlashOrder = shuffleArray(cFlashOrder);
+            cFlashIndex = 0;
+            cFlashFlipped = false;
+            renderCustomFlashcard();
+            showToast('Đã xáo trộn thứ tự thẻ ghi nhớ.');
+        }
+
+        function speakCustomFlashcard() {
+            if (cFlashOrder[cFlashIndex]) speakChinese(cFlashOrder[cFlashIndex].zh);
+        }
+
+        function toggleCustomFlashcardStar() {
+            const w = cFlashOrder[cFlashIndex];
+            if (w) toggleCustomWordStarred(w._setId, w.id);
+        }
+
+        function toggleCustomFlashcardLearned() {
+            const w = cFlashOrder[cFlashIndex];
+            if (w) toggleCustomWordLearned(w._setId, w.id);
+        }
+
+        // --- Custom Quiz (Quizlet Learn Mode) ---
+        function startCustomQuiz() {
+            const list = getFilteredCustomWords();
+            if (list.length === 0) return;
+            cQuizQueue = shuffleArray(list);
+            cQuizIndex = 0;
+            cQuizScore = 0;
+            document.getElementById('cquiz-play-area').classList.remove('hidden');
+            document.getElementById('cquiz-done-area').classList.add('hidden');
+            renderCustomQuizQuestion();
+        }
+
+        function renderCustomQuizQuestion() {
+            cQuizAnswered = false;
+            const w = cQuizQueue[cQuizIndex];
+            const askZh = Math.random() < 0.65;
+
+            // Tạo 3 đáp án nhiễu từ chính các bộ tự note trước, thiếu thì bổ sung từ kho HSK chuẩn
+            const allCustom = appState.customSets.flatMap(s => s.words || []);
+            const fallbackHsk = (HSK_VOCAB_CORPUS[appState.level] || HSK_VOCAB_CORPUS[6]).map(i => ({ zh: i[0], py: i[1], vi: i[2] }));
+            const distractorPool = shuffleArray([...allCustom, ...fallbackHsk]);
+
+            const distractors = [];
+            for (const cand of distractorPool) {
+                const val = askZh ? cand.vi : cand.zh;
+                const ansVal = askZh ? w.vi : w.zh;
+                if (val && val !== ansVal && !distractors.includes(val)) {
+                    distractors.push(val);
+                    if (distractors.length === 3) break;
+                }
+            }
+
+            const answer = askZh ? w.vi : w.zh;
+            const options = shuffleArray([answer, ...distractors]);
+            cQuizCurrent = { word: w, askZh, answer, options };
+
+            document.getElementById('cquiz-progress').textContent = `Câu ${cQuizIndex + 1} / ${cQuizQueue.length}`;
+            document.getElementById('cquiz-score-pill').textContent = `Đúng: ${cQuizScore}`;
+            document.getElementById('cquiz-prompt-label').textContent = askZh ? 'Chọn nghĩa Tiếng Việt đúng' : 'Chọn Chữ Hán tương ứng';
+            document.getElementById('cquiz-q-main').textContent = askZh ? w.zh : w.vi;
+            document.getElementById('cquiz-q-sub').textContent = askZh ? (w.py || '') : (w.py ? `Gợi ý Pinyin: ${w.py}` : '');
+            document.getElementById('cquiz-feedback').classList.add('hidden');
+
+            const labels = ['A', 'B', 'C', 'D'];
+            document.getElementById('cquiz-options').innerHTML = options.map((opt, idx) => `
+                <button onclick="answerCustomQuiz(${idx})"
+                    class="cquiz-opt-btn btn-academic bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 hover:border-indigo-500 rounded-xl p-3.5 text-left flex items-center gap-3 transition">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-slate-900 border border-indigo-200 dark:border-slate-600 text-indigo-800 dark:text-indigo-300 font-extrabold flex items-center justify-center text-sm shrink-0">${labels[idx]}</span>
+                    <span class="${askZh ? '' : 'zh text-lg'} font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">${escapeHtml(opt)}</span>
+                </button>
+            `).join('');
+        }
+
+        function speakCustomQuizWord() {
+            if (cQuizCurrent && cQuizCurrent.word) speakChinese(cQuizCurrent.word.zh);
+        }
+
+        function answerCustomQuiz(idx) {
+            if (cQuizAnswered || !cQuizCurrent) return;
+            cQuizAnswered = true;
+            const chosen = cQuizCurrent.options[idx];
+            const isOk = chosen === cQuizCurrent.answer;
+
+            document.querySelectorAll('.cquiz-opt-btn').forEach((btn, i) => {
+                btn.disabled = true;
+                if (cQuizCurrent.options[i] === cQuizCurrent.answer) {
+                    btn.className = 'cquiz-opt-btn rounded-xl p-3.5 text-left flex items-center gap-3 bg-emerald-600 text-white border-2 border-emerald-700';
+                } else if (i === idx && !isOk) {
+                    btn.className = 'cquiz-opt-btn animate-shake rounded-xl p-3.5 text-left flex items-center gap-3 bg-rose-600 text-white border-2 border-rose-700';
+                }
+            });
+
+            const fb = document.getElementById('cquiz-feedback');
+            const fbTxt = document.getElementById('cquiz-fb-text');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
+
+            if (isOk) {
+                SoundFX.correct();
+                cQuizScore += 1;
+                appState.xp += 8;
+                document.getElementById('cquiz-score-pill').textContent = `Đúng: ${cQuizScore}`;
+                fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                fbTxt.textContent = `Chính xác! ${cQuizCurrent.word.zh} (${cQuizCurrent.word.py || '...'}) = ${cQuizCurrent.word.vi} (+8 XP)`;
+            } else {
+                SoundFX.wrong();
+                fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+                fbTxt.textContent = `Chưa đúng! Đáp án: ${cQuizCurrent.word.zh} (${cQuizCurrent.word.py || '...'}) = ${cQuizCurrent.word.vi}`;
+            }
+            saveState();
+            updateUI();
+        }
+
+        function nextCustomQuizQuestion() {
+            SoundFX.click();
+            cQuizIndex += 1;
+            if (cQuizIndex >= cQuizQueue.length) {
+                SoundFX.milestone();
+                document.getElementById('cquiz-play-area').classList.add('hidden');
+                document.getElementById('cquiz-done-area').classList.remove('hidden');
+                document.getElementById('cquiz-done-desc').textContent = `Bạn trả lời đúng ${cQuizScore} / ${cQuizQueue.length} từ trong học phần này!`;
+            } else {
+                renderCustomQuizQuestion();
+            }
+        }
+
+        // --- Custom Match (Quizlet Match Mode) ---
+        function startCustomMatch() {
+            clearInterval(customMatchTimer);
+            const list = getFilteredCustomWords();
+            if (list.length === 0) return;
+
+            cMatchPairs = shuffleArray(list).slice(0, 6).map((w, idx) => ({ id: idx, zh: w.zh, py: w.py, vi: w.vi }));
+            cMatchSelLeft = null;
+            cMatchSelRight = null;
+            cMatchDoneCount = 0;
+            cMatchStartTime = Date.now();
+
+            document.getElementById('cmatch-board').classList.remove('hidden');
+            document.getElementById('cmatch-done').classList.add('hidden');
+            document.getElementById('cmatch-timer').textContent = '0.0s';
+
+            document.getElementById('cmatch-left').innerHTML = shuffleArray(cMatchPairs).map(p => `
+                <button id="cm-l-${p.id}" onclick="selectCustomMatch('left', ${p.id})"
+                    class="cm-left-btn btn-academic w-full py-3 px-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white zh font-bold text-base sm:text-lg transition">
+                    ${escapeHtml(p.zh)}
+                </button>
+            `).join('');
+
+            document.getElementById('cmatch-right').innerHTML = shuffleArray(cMatchPairs).map(p => `
+                <button id="cm-r-${p.id}" onclick="selectCustomMatch('right', ${p.id})"
+                    class="cm-right-btn btn-academic w-full py-3 px-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm transition">
+                    ${p.py ? `<span class="text-teal-700 dark:text-teal-300 font-bold">${escapeHtml(p.py)}</span> · ` : ''}${escapeHtml(p.vi)}
+                </button>
+            `).join('');
+
+            customMatchTimer = setInterval(() => {
+                const sec = ((Date.now() - cMatchStartTime) / 1000).toFixed(1);
+                document.getElementById('cmatch-timer').textContent = `${sec}s`;
+            }, 100);
+        }
+
+        function selectCustomMatch(side, id) {
+            SoundFX.click();
+            if (side === 'left') {
+                document.querySelectorAll('.cm-left-btn:not(:disabled)').forEach(b => b.classList.remove('ring-2', 'ring-indigo-600', 'bg-indigo-50'));
+                cMatchSelLeft = id;
+                document.getElementById(`cm-l-${id}`).classList.add('ring-2', 'ring-indigo-600', 'bg-indigo-50');
+                const found = cMatchPairs.find(p => p.id === id);
+                if (found) speakChinese(found.zh);
+            } else {
+                document.querySelectorAll('.cm-right-btn:not(:disabled)').forEach(b => b.classList.remove('ring-2', 'ring-teal-600', 'bg-teal-50'));
+                cMatchSelRight = id;
+                document.getElementById(`cm-r-${id}`).classList.add('ring-2', 'ring-teal-600', 'bg-teal-50');
+            }
+
+            if (cMatchSelLeft !== null && cMatchSelRight !== null) {
+                const lBtn = document.getElementById(`cm-l-${cMatchSelLeft}`);
+                const rBtn = document.getElementById(`cm-r-${cMatchSelRight}`);
+                if (cMatchSelLeft === cMatchSelRight) {
+                    SoundFX.correct();
+                    lBtn.disabled = true;
+                    rBtn.disabled = true;
+                    lBtn.className = 'cm-left-btn w-full py-3 px-3 rounded-xl bg-emerald-600 text-white border-2 border-emerald-700 zh font-bold text-base sm:text-lg opacity-90';
+                    rBtn.className = 'cm-right-btn w-full py-3 px-3 rounded-xl bg-emerald-600 text-white border-2 border-emerald-700 font-semibold text-xs sm:text-sm opacity-90';
+                    cMatchDoneCount += 1;
+                    if (cMatchDoneCount === cMatchPairs.length) {
+                        clearInterval(customMatchTimer);
+                        const finalSec = ((Date.now() - cMatchStartTime) / 1000).toFixed(1);
+                        appState.xp += 30;
+                        saveState();
+                        updateUI();
+                        setTimeout(() => {
+                            SoundFX.milestone();
+                            document.getElementById('cmatch-board').classList.add('hidden');
+                            document.getElementById('cmatch-done').classList.remove('hidden');
+                            document.getElementById('cmatch-done-desc').textContent = `Hoàn thành ghép ${cMatchPairs.length}/${cMatchPairs.length} cặp trong ${finalSec} giây · Cộng +30 XP!`;
+                        }, 300);
+                    }
+                } else {
+                    SoundFX.wrong();
+                    lBtn.classList.add('animate-shake');
+                    rBtn.classList.add('animate-shake');
+                    setTimeout(() => {
+                        lBtn.classList.remove('animate-shake', 'ring-2', 'ring-indigo-600', 'bg-indigo-50');
+                        rBtn.classList.remove('animate-shake', 'ring-2', 'ring-teal-600', 'bg-teal-50');
+                    }, 300);
+                }
+                cMatchSelLeft = null;
+                cMatchSelRight = null;
+            }
         }
 
         function speakFocusWord() {
@@ -4948,6 +6120,7 @@
             setExamMode('cert');
             renderCertificatesGallery();
             renderVocabSection();
+            renderCustomVocabUI();
             updateUI();
             switchTab('vocab');
         });
