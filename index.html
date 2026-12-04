@@ -184,7 +184,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anh cutii</span>
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Phương Anhh cutii</span>
                         <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/30">汉语水平考试 · HSK 3–6</span>
                     </div>
                     <div class="text-xs text-slate-300 flex items-center gap-2 mt-0.5">
@@ -221,26 +221,31 @@
         </div>
 
         <!-- Desktop 5 Academic Navigation Tabs -->
+        <!-- Desktop Academic Navigation Tabs -->
         <nav class="hidden md:flex max-w-7xl mx-auto px-4 border-t border-slate-700/70 bg-slate-950/40 gap-1 overflow-x-auto">
             <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 relative shrink-0">
-                <i class="fa-solid fa-layer-group text-xs"></i> 1. Học Từ Mới
+                <i class="fa-solid fa-layer-group text-xs"></i> 1. Từ Mới
                 <span id="nav-star-badge" class="hidden bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
             </button>
+            <button onclick="switchTab('synonym')" data-tab="synonym" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 relative shrink-0">
+                <i class="fa-solid fa-code-compare text-xs"></i> 2. Từ Đồng Nghĩa
+                <span id="nav-syn-img-badge" class="hidden bg-teal-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
             <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 relative shrink-0">
-                <i class="fa-solid fa-book-open-reader text-xs"></i> 2. Luyện Tập
+                <i class="fa-solid fa-book-open-reader text-xs"></i> 3. Luyện Tập
                 <span id="nav-wrong-badge" class="hidden bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
             </button>
             <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-file-signature text-xs"></i> 3. Thi HSK & Chứng Chỉ
+                <i class="fa-solid fa-file-signature text-xs"></i> 4. Thi HSK & Chứng Chỉ
             </button>
             <button onclick="switchTab('drills')" data-tab="drills" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-bolt text-xs"></i> 4. Luyện Phản Xạ
+                <i class="fa-solid fa-bolt text-xs"></i> 5. Luyện Phản Xạ
             </button>
             <button onclick="switchTab('milestones')" data-tab="milestones" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-medal text-xs"></i> 5. Thành Tựu
+                <i class="fa-solid fa-medal text-xs"></i> 6. Thành Tựu
             </button>
             <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-chart-line text-xs"></i> 6. Phân Tích
+                <i class="fa-solid fa-chart-line text-xs"></i> 7. Phân Tích
             </button>
         </nav>
     </header>
@@ -248,18 +253,13 @@
     <!-- ==================== MAIN WORKSPACE ==================== -->
     <main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
 
-        <!-- ==================== PHÂN KHU: HỌC TỪ MỚI (CHƯA HỌC / ĐÃ HỌC / ĐÁNH DẤU SAO) ==================== -->
+        <!-- ==================== PHÂN KHU 1: HỌC TỪ MỚI (TÁCH RIÊNG HOÀN TOÀN VỚI TỪ ĐỒNG NGHĨA) ==================== -->
         <section id="tab-vocab" class="tab-content hidden space-y-5">
-            <!-- Thanh Chuyển Đổi Giữa Kho Chuẩn HSK, Từ Đồng Nghĩa & Sổ Tự Note (Kiểu Quizlet) -->
-            <div class="academic-card rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <!-- Thanh Chuyển Đổi Giữa Kho Chuẩn HSK & Sổ Tự Note (Kiểu Quizlet) -->
+            <div class="academic-card rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button id="vocab-source-system" onclick="setVocabSource('system')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm">
                     <i class="fa-solid fa-book-bookmark"></i>
                     <span>Kho Từ Chuẩn HSK 3–6</span>
-                </button>
-                <button id="vocab-source-synonym" onclick="setVocabSource('synonym')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    <i class="fa-solid fa-code-compare text-teal-600 dark:text-teal-400"></i>
-                    <span>Từ Đồng Nghĩa HSK 6</span>
-                    <span id="synonym-vocab-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-600 text-white">18 nhóm</span>
                 </button>
                 <button id="vocab-source-custom" onclick="setVocabSource('custom')" class="btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
                     <i class="fa-solid fa-folder-plus text-amber-500"></i>
@@ -440,62 +440,6 @@
                 <h3 id="vocab-empty-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Danh sách hiện đang trống</h3>
                 <p id="vocab-empty-desc" class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto"></p>
             </div>
-            </div>
-
-            <!-- ==================== MỤC TỪ ĐỒNG NGHĨA HSK 6 (CHIA BÀI + HIỆN HÀNG DỌC + FLASHCARD KHI ẤN) ==================== -->
-            <div id="vocab-synonym-wrapper" class="hidden space-y-5">
-                <!-- Thanh Điều Khiển Chia Bài Từ Đồng Nghĩa -->
-                <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-teal-600">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-code-compare text-teal-600 dark:text-teal-400"></i>
-                                    <span>Nhóm Từ Đồng Nghĩa HSK 6 (近义词辨析)</span>
-                                </h2>
-                                <span id="synonym-progress-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950/70 text-teal-900 dark:text-teal-200 border border-teal-300 dark:border-teal-700">Đã tích: 0/72 từ</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                                Tất cả nhóm từ đồng nghĩa hiển thị đồng đều theo <strong>hàng dọc</strong> cùng lúc. <strong>Chạm vào bất kỳ từ nào</strong> để mở thẻ Flashcard minh họa & phân biệt sắc thái từ đồng nghĩa đó.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <div class="relative flex-1 sm:flex-initial min-w-[190px]">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                <input id="synonym-search-input" type="text" oninput="onSynonymSearch(this.value)" placeholder="Tìm từ đồng nghĩa..."
-                                    class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                            </div>
-                            <button onclick="openAddSynonymGroupModal()" class="btn-academic px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm shrink-0">
-                                <i class="fa-solid fa-plus"></i> Thêm Nhóm Mới
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Mục Nhỏ Chia Từ Đồng Nghĩa Theo Từng Bài (Bài 1 - Bài 6) -->
-                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
-                                <i class="fa-solid fa-layer-group mr-1"></i> Chọn Mục Nhỏ Theo Bài Học:
-                            </span>
-                            <div class="flex items-center gap-1.5">
-                                <button id="syn-filter-all" onclick="setSynonymFilter('all')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Tất cả</button>
-                                <button id="syn-filter-unchecked" onclick="setSynonymFilter('unchecked')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Chưa tích</button>
-                                <button id="syn-filter-starred" onclick="setSynonymFilter('starred')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Chưa nhớ</button>
-                            </div>
-                        </div>
-                        <div id="synonym-lesson-pills" class="flex flex-wrap gap-2"></div>
-                    </div>
-                </div>
-
-                <!-- Danh Sách Tất Cả Nhóm Từ Đồng Nghĩa Hiển Thị Đồng Đều Hàng Dọc Cùng Lúc -->
-                <div id="synonym-groups-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-                <!-- Trạng Thái Trống Từ Đồng Nghĩa -->
-                <div id="synonym-empty-box" class="hidden academic-card rounded-2xl p-8 text-center space-y-2">
-                    <div class="text-3xl text-slate-400"><i class="fa-solid fa-code-compare"></i></div>
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Không tìm thấy nhóm từ đồng nghĩa phù hợp</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Hãy đổi bộ lọc hoặc bấm nút <strong>Thêm Nhóm Mới</strong> để tự note nhóm từ đồng nghĩa của bạn.</p>
-                </div>
             </div>
 
             <!-- ==================== SỔ TỰ NOTE TỪ MỚI (PHONG CÁCH QUIZLET) ==================== -->
@@ -737,71 +681,71 @@
             </div>
         </section>
 
-        <!-- ==================== PHÂN KHU 1: LUYỆN TẬP CHUYÊN SÂU ==================== -->
-        <section id="tab-practice" class="tab-content space-y-5">
-            <!-- Control Bar: HSK Level, Difficulty, Pinyin Toggle, Wrong Bank -->
-            <div class="academic-card rounded-2xl p-4 sm:p-5">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <!-- HSK Level Selector -->
-                    <div class="space-y-2">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Cấp độ mục tiêu (HSK Standard)</div>
-                        <div class="flex flex-wrap gap-2" id="hsk-level-selector"></div>
+        <!-- ==================== PHÂN KHU 2 (ĐỘC LẬP): TỪ ĐỒNG NGHĨA HSK 6 + UP ẢNH FLASHCARD ==================== -->
+        <section id="tab-synonym" class="tab-content hidden space-y-5">
+            <!-- Input tải ảnh ẩn dùng chung cho tất cả các từ đồng nghĩa -->
+            <input id="synonym-image-file-input" type="file" accept="image/*" class="hidden" onchange="handleSynonymImageSelected(event)" />
+
+            <!-- Thanh Điều Khiển Chia Bài Từ Đồng Nghĩa -->
+            <div class="academic-card rounded-2xl p-4 sm:p-5 space-y-4 border-t-4 border-t-teal-600">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-code-compare text-teal-600 dark:text-teal-400"></i>
+                                <span>Nhóm Từ Đồng Nghĩa HSK 6 (近义词辨析)</span>
+                            </h2>
+                            <span id="synonym-vocab-total-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700">18 nhóm</span>
+                            <span id="synonym-progress-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950/70 text-teal-900 dark:text-teal-200 border border-teal-300 dark:border-teal-700">Đã tích: 0/72 từ</span>
+                            <span id="synonym-photo-count-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700">
+                                <i class="fa-solid fa-image mr-1"></i>Đã up ảnh: 0
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                            Tất cả từ đồng nghĩa hiển thị <strong>hàng dọc cùng lúc</strong>. Nhấn biểu tượng <strong><i class="fa-solid fa-camera text-teal-600"></i></strong> để tải ảnh lên cho từng từ, hoặc <strong>chạm trực tiếp vào từ</strong> để xem ảnh flashcard bạn đã tải lên.
+                        </p>
                     </div>
-
-                    <!-- Difficulty & Tools -->
-                    <div class="flex flex-wrap items-center gap-4">
-                        <div class="space-y-2">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Mức độ bài tập</div>
-                            <div class="flex gap-1.5" id="difficulty-selector"></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input id="synonym-search-input" type="text" oninput="onSynonymSearch(this.value)" placeholder="Tìm từ đồng nghĩa..."
+                                class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
                         </div>
-
-                        <div class="space-y-2">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Chế độ học</div>
-                            <div class="flex gap-1.5">
-                                <button id="mode-btn-normal" onclick="setPracticeMode('normal')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-slate-900 dark:bg-blue-600 text-white shadow-sm">
-                                    Ngân hàng đề
-                                </button>
-                                <button id="mode-btn-review" onclick="setPracticeMode('review')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 flex items-center gap-1.5">
-                                    Ôn câu sai (<span id="review-tab-count">0</span>)
-                                </button>
-                            </div>
-                        </div>
+                        <button onclick="openAddSynonymGroupModal()" class="btn-academic px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm shrink-0">
+                            <i class="fa-solid fa-plus"></i> Thêm Nhóm Mới
+                        </button>
                     </div>
                 </div>
 
-                <!-- Syllabus Brief -->
-                <div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-700 flex flex-col gap-3 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span id="hsk-syllabus-desc" class="font-medium text-slate-700 dark:text-slate-300 leading-relaxed">HSK 3 (600 từ vựng): Giao tiếp đời sống, học tập, công việc cơ bản; cấu trúc 把, 被, 越来越, 除了...以外.</span>
-                            <span id="pool-size-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800 font-bold text-[11px]">
-                                <i class="fa-solid fa-database text-[10px]"></i> Đã luyện: 0 / 316 tổ hợp · Chống lặp BẬT
-                            </span>
-                            <button onclick="resetSeenQuestionsForLevel()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 font-semibold text-[11px] transition" title="Đặt lại danh sách câu đã làm của cấp độ này">
-                                <i class="fa-solid fa-rotate-left text-[10px]"></i> Làm mới bộ đề
-                            </button>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="togglePinyin()" id="btn-toggle-pinyin" class="px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition">
-                                <i class="fa-solid fa-language"></i> <span id="pinyin-btn-label">Pinyin: Đang bật</span>
-                            </button>
-                            <button onclick="toggleSpeechRate()" id="btn-speech-rate" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Tốc độ phát âm tiếng Trung">
-                                <i class="fa-solid fa-gauge-high text-teal-600 dark:text-teal-400"></i> Tốc độ: <span id="speech-rate-label">1.0x</span>
-                            </button>
+                <!-- Mục Nhỏ Chia Từ Đồng Nghĩa Theo Từng Bài (Bài 1 - Bài 6) -->
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                            <i class="fa-solid fa-layer-group mr-1"></i> Chọn Mục Nhỏ Theo Bài Học:
+                        </span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="syn-filter-all" onclick="setSynonymFilter('all')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Tất cả</button>
+                            <button id="syn-filter-unchecked" onclick="setSynonymFilter('unchecked')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition">Chưa tích</button>
+                            <button id="syn-filter-starred" onclick="setSynonymFilter('starred')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Chưa nhớ</button>
+                            <button id="syn-filter-hasimage" onclick="setSynonymFilter('hasimage')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition"><i class="fa-solid fa-image text-teal-500 mr-1"></i>Có ảnh</button>
                         </div>
                     </div>
-
-                    <!-- Skill Filter Row -->
-                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Lọc kỹ năng:</span>
-                        <div id="skill-filter-selector" class="flex flex-wrap gap-1.5"></div>
-                    </div>
+                    <div id="synonym-lesson-pills" class="flex flex-wrap gap-2"></div>
                 </div>
             </div>
 
-            <!-- Empty Wrong Answers Bank Notice -->
-            <div id="empty-review-box" class="hidden academic-card rounded-2xl p-10 text-center space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl border border-emerald-300 dark:border-emerald-700">
+            <!-- Danh Sách Tất Cả Nhóm Từ Đồng Nghĩa Hiển Thị Đồng Đều Hàng Dọc Cùng Lúc -->
+            <div id="synonym-groups-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Trạng Thái Trống Từ Đồng Nghĩa -->
+            <div id="synonym-empty-box" class="hidden academic-card rounded-2xl p-8 text-center space-y-2">
+                <div class="text-3xl text-slate-400"><i class="fa-solid fa-code-compare"></i></div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Không tìm thấy nhóm từ đồng nghĩa phù hợp</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Hãy đổi bộ lọc hoặc bấm nút <strong>Thêm Nhóm Mới</strong> để tự note nhóm từ đồng nghĩa của bạn.</p>
+            </div>
+        </section>
+
+        <!-- ==================== PHÂN KHU 3: LUYỆN TẬP CHUYÊN SÂU ==================== -->
                     <i class="fa-solid fa-check-double"></i>
                 </div>
                 <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Danh sách câu sai hiện đang trống</h3>
@@ -1477,32 +1421,37 @@
     </main>
 
     <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-700 px-1 py-1.5 flex justify-around items-center shadow-lg">
-        <button onclick="switchTab('vocab')" data-tab="vocab" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] relative">
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-700 px-1 py-1.5 flex items-center gap-0.5 overflow-x-auto shadow-lg">
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="mobile-nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 px-1 rounded-lg font-bold text-[10px] relative shrink-0">
             <i class="fa-solid fa-layer-group text-sm mb-0.5"></i>
-            <span>Từ Mới</span>
+            <span class="whitespace-nowrap">Từ Mới</span>
             <span id="mob-star-badge" class="hidden absolute top-0 right-0.5 bg-amber-500 text-slate-950 text-[9px] font-extrabold px-1 rounded-full">0</span>
         </button>
-        <button onclick="switchTab('practice')" data-tab="practice" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] relative">
+        <button onclick="switchTab('synonym')" data-tab="synonym" class="mobile-nav-btn flex-1 min-w-[58px] flex flex-col items-center py-1 px-1 rounded-lg font-bold text-[10px] relative shrink-0">
+            <i class="fa-solid fa-code-compare text-sm mb-0.5"></i>
+            <span class="whitespace-nowrap">Đ.Nghĩa</span>
+            <span id="mob-syn-img-badge" class="hidden absolute top-0 right-0.5 bg-teal-400 text-slate-950 text-[9px] font-extrabold px-1 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('practice')" data-tab="practice" class="mobile-nav-btn flex-1 min-w-[56px] flex flex-col items-center py-1 px-1 rounded-lg font-bold text-[10px] relative shrink-0">
             <i class="fa-solid fa-book-open-reader text-sm mb-0.5"></i>
-            <span>Luyện Tập</span>
+            <span class="whitespace-nowrap">Luyện Tập</span>
             <span id="mob-wrong-badge" class="hidden absolute top-0 right-0.5 bg-rose-600 text-white text-[9px] font-bold px-1 rounded-full">0</span>
         </button>
-        <button onclick="switchTab('exam')" data-tab="exam" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+        <button onclick="switchTab('exam')" data-tab="exam" class="mobile-nav-btn flex-1 min-w-[52px] flex flex-col items-center py-1 px-1 rounded-lg font-medium text-[10px] shrink-0">
             <i class="fa-solid fa-file-signature text-sm mb-0.5"></i>
-            <span>Thi HSK</span>
+            <span class="whitespace-nowrap">Thi HSK</span>
         </button>
-        <button onclick="switchTab('drills')" data-tab="drills" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+        <button onclick="switchTab('drills')" data-tab="drills" class="mobile-nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 px-1 rounded-lg font-medium text-[10px] shrink-0">
             <i class="fa-solid fa-bolt text-sm mb-0.5"></i>
-            <span>Phản Xạ</span>
+            <span class="whitespace-nowrap">Phản Xạ</span>
         </button>
-        <button onclick="switchTab('milestones')" data-tab="milestones" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+        <button onclick="switchTab('milestones')" data-tab="milestones" class="mobile-nav-btn flex-1 min-w-[56px] flex flex-col items-center py-1 px-1 rounded-lg font-medium text-[10px] shrink-0">
             <i class="fa-solid fa-medal text-sm mb-0.5"></i>
-            <span>Thành Tựu</span>
+            <span class="whitespace-nowrap">Thành Tựu</span>
         </button>
-        <button onclick="switchTab('analytics')" data-tab="analytics" class="mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px]">
+        <button onclick="switchTab('analytics')" data-tab="analytics" class="mobile-nav-btn flex-1 min-w-[56px] flex flex-col items-center py-1 px-1 rounded-lg font-medium text-[10px] shrink-0">
             <i class="fa-solid fa-chart-line text-sm mb-0.5"></i>
-            <span>Phân Tích</span>
+            <span class="whitespace-nowrap">Phân Tích</span>
         </button>
     </nav>
 
@@ -1533,64 +1482,16 @@
                         <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-700">Chứng Chỉ Đạt Chuẩn Năng Lực Hán Ngữ (Mô Phỏng)</div>
                     </div>
 
-                    <div class="border-y border-amber-600/30 py-4 space-y-1">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chứng nhận thí sinh (考生姓名)</div>
-                        <div id="cert-view-name" class="text-2xl sm:text-3xl font-extrabold text-blue-950 tracking-wide">HỌC VIÊN HSK</div>
-                        <div class="text-xs sm:text-sm font-semibold text-slate-700">
-                            Hoàn thành đạt chuẩn kỳ thi giả định trình độ <strong id="cert-view-level" class="text-blue-900">HSK 3 · 三级</strong>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
-                            <div class="text-[11px] font-bold text-slate-500 zh">听力 · Nghe</div>
-                            <div id="cert-view-listen" class="text-xl font-extrabold text-slate-900">0</div>
-                            <div class="text-[10px] text-slate-400">/ 100</div>
-                        </div>
-                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
-                            <div class="text-[11px] font-bold text-slate-500 zh">阅读 · Đọc</div>
-                            <div id="cert-view-read" class="text-xl font-extrabold text-slate-900">0</div>
-                            <div class="text-[10px] text-slate-400">/ 100</div>
-                        </div>
-                        <div class="bg-white/90 border border-slate-300 rounded-lg p-2.5">
-                            <div class="text-[11px] font-bold text-slate-500 zh">书写 · Viết/Từ</div>
-                            <div id="cert-view-write" class="text-xl font-extrabold text-slate-900">0</div>
-                            <div class="text-[10px] text-slate-400">/ 100</div>
-                        </div>
-                        <div class="bg-blue-950 text-white rounded-lg p-2.5">
-                            <div class="text-[11px] font-bold text-amber-300 zh">总分 · Tổng</div>
-                            <div id="cert-view-total" class="text-xl font-extrabold">0</div>
-                            <div class="text-[10px] text-blue-200">/ 300</div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-3 text-left text-xs">
-                        <div class="space-y-1 font-semibold text-slate-700">
-                            <div>Xếp loại (等级): <strong id="cert-view-grade" class="text-blue-950">Đạt chuẩn</strong></div>
-                            <div>Số báo danh: <strong id="cert-view-ticket" class="font-mono text-slate-900">HSK-0000</strong></div>
-                            <div>Ngày cấp: <strong id="cert-view-date" class="text-slate-900">--/--/----</strong></div>
-                        </div>
-                        <div class="cert-stamp flex flex-col items-center justify-center text-center shrink-0">
-                            <span class="zh text-[10px] font-bold">汉考模拟</span>
-                            <span class="zh text-xl font-extrabold leading-none my-0.5">合格</span>
-                            <span class="text-[9px] font-extrabold tracking-widest">CERTIFIED</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL FLASHCARD TỪ ĐỒNG NGHĨA (HIỆN KHI ẤN VÀO MỖI TỪ) ==================== -->
+    <!-- ==================== MODAL FLASHCARD TỪ ĐỒNG NGHĨA (HIỆN ẢNH BẠN UP LÊN KHI ẤN VÀO TỪ) ==================== -->
     <div id="synonym-flashcard-modal" onclick="if(event.target===this) closeSynonymFlashcardModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="w-full max-w-xl my-auto academic-card rounded-3xl overflow-hidden shadow-2xl border-2 border-teal-500/70">
-            <!-- Phần Ảnh Minh Họa Flashcard (Visual Card Banner) -->
-            <div id="syn-fc-banner" class="relative bg-gradient-to-br from-[#0F172A] via-[#134E4A] to-[#0F766E] text-white p-5 sm:p-6">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <span id="syn-fc-group-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-teal-100">
+            <!-- Thanh Tiêu Đề Flashcard Từ Đồng Nghĩa -->
+            <div id="syn-fc-banner" class="relative bg-gradient-to-br from-[#0F172A] via-[#134E4A] to-[#0F766E] text-white p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="syn-fc-group-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-teal-100 truncate">
                         Bài 1 · Nhóm từ đồng nghĩa
                     </span>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1.5 shrink-0">
                         <button onclick="speakActiveSynonymWord()" class="btn-academic w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center" title="Phát âm tiếng Trung">
                             <i class="fa-solid fa-volume-high text-sm"></i>
                         </button>
@@ -1603,22 +1504,58 @@
                     </div>
                 </div>
 
-                <!-- Khung Hình Thẻ Flashcard Minh Họa Chữ Hán + Biểu Tượng Trực Quan -->
-                <div class="flex items-center gap-4 sm:gap-5 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
-                    <div id="syn-fc-visual-box" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 text-slate-900 flex flex-col items-center justify-center shadow-lg shrink-0 border-2 border-amber-300">
-                        <span id="syn-fc-emoji" class="text-3xl sm:text-4xl leading-none">📦</span>
-                        <span id="syn-fc-pos-pill" class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 mt-1.5">Động từ</span>
+                <!-- Thông tin chữ Hán + Pinyin gọn gàng -->
+                <div class="flex items-center gap-3.5 bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/20">
+                    <div id="syn-fc-visual-box" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 text-slate-900 flex flex-col items-center justify-center shadow-lg shrink-0 border-2 border-amber-300">
+                        <span id="syn-fc-emoji" class="text-2xl sm:text-3xl leading-none">📦</span>
+                        <span id="syn-fc-pos-pill" class="text-[9px] font-extrabold uppercase tracking-wider text-teal-800 mt-1">Động từ</span>
                     </div>
-                    <div class="min-w-0 flex-1 space-y-1">
-                        <div id="syn-fc-zh" class="zh text-4xl sm:text-5xl font-bold text-white tracking-wide leading-tight">包括</div>
-                        <div id="syn-fc-py" class="text-sm sm:text-base font-bold text-amber-300">bāokuò</div>
-                        <div id="syn-fc-vi" class="text-sm sm:text-base font-extrabold text-teal-100">bao gồm, gồm có</div>
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                        <div id="syn-fc-zh" class="zh text-3xl sm:text-4xl font-bold text-white tracking-wide leading-tight">包括</div>
+                        <div id="syn-fc-py" class="text-xs sm:text-sm font-bold text-amber-300">bāokuò</div>
+                        <div id="syn-fc-vi" class="text-xs sm:text-sm font-extrabold text-teal-100">bao gồm, gồm có</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Nội Dung Trọng Tâm Phân Biệt Từ Đồng Nghĩa -->
-            <div class="p-5 sm:p-6 space-y-4">
+            <!-- KHU VỰC ẢNH FLASHCARD DO BẠN TẢI LÊN -->
+            <div class="p-4 sm:p-5 space-y-4">
+                <!-- Khi ĐÃ CÓ ẢNH tải lên -->
+                <div id="syn-fc-uploaded-wrap" class="hidden space-y-2.5">
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-950/90 border-2 border-teal-500/70 shadow-md group cursor-zoom-in" onclick="openSynonymLightbox()">
+                        <img id="syn-fc-uploaded-img" src="" alt="Ảnh flashcard từ đồng nghĩa" class="w-full max-h-[50vh] object-contain mx-auto" />
+                        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-bold backdrop-blur-sm border border-white/20">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Chạm để phóng to
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-teal-700 dark:text-teal-300 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Đang hiển thị ảnh bạn đã tải lên
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="triggerActiveSynonymImageUpload()" class="btn-academic px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-200 text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-camera-rotate"></i> Đổi ảnh khác
+                            </button>
+                            <button onclick="removeActiveSynonymImage()" class="btn-academic px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> Xóa ảnh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khi CHƯA CÓ ẢNH tải lên -->
+                <div id="syn-fc-no-image-box" onclick="triggerActiveSynonymImageUpload()" class="cursor-pointer rounded-2xl border-2 border-dashed border-teal-400 dark:border-teal-600 bg-teal-50/50 dark:bg-teal-950/25 hover:bg-teal-50 dark:hover:bg-teal-950/45 p-4 text-center space-y-1.5 transition">
+                    <div class="w-11 h-11 mx-auto rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-teal-900 dark:text-teal-200">
+                        Tải ảnh Flashcard từ điện thoại lên cho từ này
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300">
+                        Hỗ trợ ảnh chụp sổ tay, ảnh sơ đồ phân biệt hoặc ảnh flashcard (lưu tự động trên thiết bị)
+                    </p>
+                </div>
+
                 <!-- Điểm Khác Biệt Cốt Lõi -->
                 <div class="bg-amber-50 dark:bg-amber-950/35 border-l-4 border-amber-500 rounded-r-xl p-3.5 space-y-1">
                     <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
@@ -1666,6 +1603,18 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- ==================== MODAL PHÓNG TO ẢNH TOÀN MÀN HÌNH (LIGHTBOX) ==================== -->
+    <div id="synonym-lightbox-modal" onclick="closeSynonymLightbox()" class="hidden fixed inset-0 z-[60] bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-4xl flex items-center justify-between text-white mb-3 px-1" onclick="event.stopPropagation()">
+            <span id="syn-lightbox-caption" class="zh font-bold text-base sm:text-lg text-amber-300"></span>
+            <button onclick="closeSynonymLightbox()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <img id="syn-lightbox-img" src="" alt="Ảnh phóng to" class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()" />
+        <div class="text-xs text-slate-400 mt-3">Chạm ra ngoài để đóng chế độ phóng to</div>
     </div>
 
     <!-- ==================== MODAL TỰ THÊM NHÓM TỪ ĐỒNG NGHĨA MỚI ==================== -->
@@ -3496,8 +3445,8 @@
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
                 const active = btn.dataset.tab === tabId;
                 btn.className = active
-                    ? 'mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-bold text-[10px] text-amber-300 bg-white/10 relative'
-                    : 'mobile-nav-btn flex flex-col items-center py-1 px-1.5 rounded-lg font-medium text-[10px] text-slate-300 relative';
+                    ? 'mobile-nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 px-1 rounded-lg font-bold text-[10px] text-amber-300 bg-white/10 relative shrink-0'
+                    : 'mobile-nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 px-1 rounded-lg font-medium text-[10px] text-slate-300 relative shrink-0';
             });
 
             if (tabId !== 'drills') {
@@ -3513,8 +3462,10 @@
 
             if (tabId === 'vocab') {
                 renderVocabSection();
-                renderSynonymSection();
                 renderCustomVocabUI();
+            }
+            if (tabId === 'synonym') {
+                renderSynonymSection();
             }
             if (tabId === 'practice') {
                 if (!currentPracticeQ) generateNewPracticeQuestion();
@@ -4287,7 +4238,7 @@
         }
 
         /* =====================================================================
-           6B-2. MỤC TỪ ĐỒNG NGHĨA HSK 6 (CHIA BÀI + HIỆN HÀNG DỌC + FLASHCARD KHI ẤN)
+           6B-2. MỤC TỪ ĐỒNG NGHĨA HSK 6 (TÁCH RIÊNG + UP ẢNH LƯU INDEXEDDB)
            ===================================================================== */
         function escapeHtml(str) {
             return String(str == null ? '' : str)
@@ -4299,8 +4250,209 @@
         }
 
         let synonymSearchQuery = '';
-        let synonymFilterMode = 'all'; // 'all' | 'unchecked' | 'starred'
+        let synonymFilterMode = 'all'; // 'all' | 'unchecked' | 'starred' | 'hasimage'
         let activeSynonymRef = null; // { groupId, wordIndex }
+        let pendingUploadSynonymTarget = null; // { groupId, zh }
+        let synonymImageCache = {}; // In-memory map: { "groupId::zh": "data:image/jpeg;base64,..." }
+
+        // Hệ thống lưu ảnh dung lượng lớn bằng IndexedDB (tự fallback sang bộ nhớ tạm nếu bị hạn chế)
+        const SynonymImageDB = {
+            dbName: 'HSK_Academic_Synonym_Images_DB',
+            storeName: 'synonym_images',
+            db: null,
+            open() {
+                return new Promise((resolve, reject) => {
+                    if (this.db) return resolve(this.db);
+                    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+                    const req = indexedDB.open(this.dbName, 1);
+                    req.onupgradeneeded = (ev) => {
+                        const db = ev.target.result;
+                        if (!db.objectStoreNames.contains(this.storeName)) {
+                            db.createObjectStore(this.storeName);
+                        }
+                    };
+                    req.onsuccess = (ev) => {
+                        this.db = ev.target.result;
+                        resolve(this.db);
+                    };
+                    req.onerror = (ev) => reject(ev.target.error);
+                });
+            },
+            async loadAll() {
+                try {
+                    const db = await this.open();
+                    return await new Promise((resolve) => {
+                        const tx = db.transaction(this.storeName, 'readonly');
+                        const store = tx.objectStore(this.storeName);
+                        const cursorReq = store.openCursor();
+                        const loaded = {};
+                        cursorReq.onsuccess = (ev) => {
+                            const cursor = ev.target.result;
+                            if (cursor) {
+                                loaded[cursor.key] = cursor.value;
+                                cursor.continue();
+                            } else {
+                                synonymImageCache = { ...loaded, ...synonymImageCache };
+                                renderSynonymSection();
+                                if (activeSynonymRef) renderActiveSynonymFlashcard();
+                                resolve(synonymImageCache);
+                            }
+                        };
+                        cursorReq.onerror = () => resolve(synonymImageCache);
+                    });
+                } catch (e) {
+                    return synonymImageCache;
+                }
+            },
+            async save(key, dataUrl) {
+                synonymImageCache[key] = dataUrl;
+                try {
+                    const db = await this.open();
+                    return await new Promise((resolve, reject) => {
+                        const tx = db.transaction(this.storeName, 'readwrite');
+                        tx.objectStore(this.storeName).put(dataUrl, key);
+                        tx.oncomplete = () => resolve(true);
+                        tx.onerror = (ev) => reject(ev.target.error);
+                    });
+                } catch (e) {
+                    return false;
+                }
+            },
+            async remove(key) {
+                delete synonymImageCache[key];
+                try {
+                    const db = await this.open();
+                    return await new Promise((resolve) => {
+                        const tx = db.transaction(this.storeName, 'readwrite');
+                        tx.objectStore(this.storeName).delete(key);
+                        tx.oncomplete = () => resolve(true);
+                        tx.onerror = () => resolve(false);
+                    });
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
+
+        function getSynonymImage(groupId, zh) {
+            return synonymImageCache[getSynonymWordKey(groupId, zh)] || null;
+        }
+
+        function compressUploadedImage(file, maxDimension = 1200, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            let w = img.naturalWidth || img.width;
+                            let h = img.naturalHeight || img.height;
+                            if (w > maxDimension || h > maxDimension) {
+                                if (w >= h) {
+                                    h = Math.round((h * maxDimension) / w);
+                                    w = maxDimension;
+                                } else {
+                                    w = Math.round((w * maxDimension) / h);
+                                    h = maxDimension;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        } catch (err) {
+                            resolve(ev.target.result);
+                        }
+                    };
+                    img.onerror = () => reject(new Error('Không thể đọc định dạng ảnh này.'));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error('Lỗi đọc tệp ảnh từ thiết bị.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function triggerSynonymImageUpload(groupId, zh, eventObj) {
+            if (eventObj) eventObj.stopPropagation();
+            SoundFX.click();
+            pendingUploadSynonymTarget = { groupId, zh };
+            const input = document.getElementById('synonym-image-file-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function triggerActiveSynonymImageUpload() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (w) triggerSynonymImageUpload(group.id, w.zh);
+        }
+
+        async function handleSynonymImageSelected(e) {
+            const file = e.target && e.target.files ? e.target.files[0] : null;
+            if (!file || !pendingUploadSynonymTarget) return;
+            const { groupId, zh } = pendingUploadSynonymTarget;
+            pendingUploadSynonymTarget = null;
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                SoundFX.wrong();
+                showToast('Vui lòng chọn đúng tệp hình ảnh (JPG, PNG, WEBP...).');
+                return;
+            }
+
+            try {
+                const compressedUrl = await compressUploadedImage(file, 1200, 0.82);
+                const key = getSynonymWordKey(groupId, zh);
+                await SynonymImageDB.save(key, compressedUrl);
+                SoundFX.correct();
+                renderSynonymSection();
+                if (activeSynonymRef && activeSynonymRef.groupId === groupId) {
+                    renderActiveSynonymFlashcard();
+                }
+                showToast(`📷 Đã lưu ảnh Flashcard cho từ đồng nghĩa “${zh}”!`);
+            } catch (err) {
+                SoundFX.wrong();
+                showToast('Không thể tải ảnh này lên. Vui lòng thử ảnh khác.');
+            } finally {
+                if (e.target) e.target.value = '';
+            }
+        }
+
+        async function removeActiveSynonymImage() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (!w) return;
+            SoundFX.click();
+            await SynonymImageDB.remove(getSynonymWordKey(group.id, w.zh));
+            renderSynonymSection();
+            renderActiveSynonymFlashcard();
+            showToast(`Đã xóa ảnh tải lên của từ “${w.zh}”.`);
+        }
+
+        function openSynonymLightbox() {
+            if (!activeSynonymRef) return;
+            const group = getAllSynonymGroups().find(g => g.id === activeSynonymRef.groupId);
+            const w = group && group.words ? group.words[activeSynonymRef.wordIndex] : null;
+            if (!w) return;
+            const imgData = getSynonymImage(group.id, w.zh);
+            if (!imgData) return;
+            SoundFX.click();
+            document.getElementById('syn-lightbox-img').src = imgData;
+            document.getElementById('syn-lightbox-caption').textContent = `${w.zh} (${w.py || ''}) · ${w.vi || ''}`;
+            document.getElementById('synonym-lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeSynonymLightbox() {
+            SoundFX.click();
+            document.getElementById('synonym-lightbox-modal').classList.add('hidden');
+        }
 
         function getAllSynonymGroups() {
             const custom = Array.isArray(appState.customSynonymGroups) ? appState.customSynonymGroups : [];
@@ -4383,20 +4535,38 @@
             const badgeEl = document.getElementById('synonym-vocab-total-badge');
             if (badgeEl) badgeEl.textContent = `${allGroups.length} nhóm`;
 
-            // Tổng tiến độ tích chọn
+            // Tổng tiến độ tích chọn & số ảnh đã tải lên
             let totalWordsAll = 0;
             let checkedWordsAll = 0;
+            let photoWordsAll = 0;
             allGroups.forEach(g => {
                 (g.words || []).forEach(w => {
                     totalWordsAll += 1;
                     if (isSynonymChecked(g.id, w.zh)) checkedWordsAll += 1;
+                    if (getSynonymImage(g.id, w.zh)) photoWordsAll += 1;
                 });
             });
             const progPill = document.getElementById('synonym-progress-pill');
             if (progPill) progPill.textContent = `Đã tích: ${checkedWordsAll}/${totalWordsAll} từ`;
+            const photoPill = document.getElementById('synonym-photo-count-pill');
+            if (photoPill) photoPill.innerHTML = `<i class="fa-solid fa-image mr-1"></i>Đã up ảnh: ${photoWordsAll}`;
+
+            const navSynBadge = document.getElementById('nav-syn-img-badge');
+            const mobSynBadge = document.getElementById('mob-syn-img-badge');
+            if (navSynBadge && mobSynBadge) {
+                if (photoWordsAll > 0) {
+                    navSynBadge.textContent = photoWordsAll;
+                    navSynBadge.classList.remove('hidden');
+                    mobSynBadge.textContent = photoWordsAll;
+                    mobSynBadge.classList.remove('hidden');
+                } else {
+                    navSynBadge.classList.add('hidden');
+                    mobSynBadge.classList.add('hidden');
+                }
+            }
 
             // Render các nút lọc trạng thái
-            ['all', 'unchecked', 'starred'].forEach(f => {
+            ['all', 'unchecked', 'starred', 'hasimage'].forEach(f => {
                 const el = document.getElementById(`syn-filter-${f}`);
                 if (!el) return;
                 el.className = synonymFilterMode === f
@@ -4438,6 +4608,7 @@
                 const filteredWords = (group.words || []).map((w, origIdx) => ({ ...w, _origIdx: origIdx })).filter(w => {
                     if (synonymFilterMode === 'unchecked' && isSynonymChecked(group.id, w.zh)) return false;
                     if (synonymFilterMode === 'starred' && !isSynonymStarred(group.id, w.zh)) return false;
+                    if (synonymFilterMode === 'hasimage' && !getSynonymImage(group.id, w.zh)) return false;
                     if (qNorm) {
                         const matchSelf = (w.zh || '').includes(synonymSearchQuery.trim()) ||
                             normalizeSearchText(w.py).includes(qNorm) ||
@@ -4466,7 +4637,7 @@
             emptyBox.classList.add('hidden');
             container.classList.remove('hidden');
 
-            // Hiển thị tất cả nhóm và tất cả từ theo hàng dọc có ô tích kiểm tra giống sổ tay mẫu
+            // Hiển thị tất cả nhóm và tất cả từ theo hàng dọc có ô tích + nút up ảnh nhanh
             container.innerHTML = visibleGroups.map(group => {
                 const doneInGroup = (group.words || []).filter(w => isSynonymChecked(group.id, w.zh)).length;
                 const totalInGroup = (group.words || []).length;
@@ -4475,12 +4646,13 @@
                 const rowsHtml = group._filteredWords.map(w => {
                     const checked = isSynonymChecked(group.id, w.zh);
                     const starred = isSynonymStarred(group.id, w.zh);
+                    const uploadedImg = getSynonymImage(group.id, w.zh);
                     const safeZh = w.zh.replace(/'/g, "\\'");
 
                     return `
                         <div onclick="openSynonymFlashcard('${group.id}', ${w._origIdx})"
-                            class="group cursor-pointer flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border transition ${checked ? 'bg-teal-50/80 dark:bg-teal-950/35 border-teal-300 dark:border-teal-700' : 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:bg-white dark:hover:bg-slate-800'}">
-                            <div class="flex items-center gap-3 min-w-0">
+                            class="group cursor-pointer flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition ${checked ? 'bg-teal-50/80 dark:bg-teal-950/35 border-teal-300 dark:border-teal-700' : 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:bg-white dark:hover:bg-slate-800'}">
+                            <div class="flex items-center gap-2.5 min-w-0">
                                 <button onclick="toggleSynonymCheck('${group.id}', '${safeZh}', event)"
                                     class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-400 dark:border-slate-500 bg-white dark:bg-slate-900 hover:border-teal-500'}"
                                     title="${checked ? 'Bỏ tích đã học' : 'Tích đã thuộc từ này'}">
@@ -4488,15 +4660,18 @@
                                 </button>
                                 <span class="zh text-lg sm:text-xl font-bold tracking-wide transition ${checked ? 'text-teal-800 dark:text-teal-200' : 'text-slate-950 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-300'}">${escapeHtml(w.zh)}</span>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="triggerSynonymImageUpload('${group.id}', '${safeZh}', event)"
+                                    class="h-7 px-2 rounded-lg flex items-center justify-center gap-1 text-[11px] font-bold border transition ${uploadedImg ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:border-teal-500 hover:text-teal-600'}"
+                                    title="${uploadedImg ? 'Đã có ảnh · Nhấn để đổi ảnh' : 'Tải ảnh lên cho từ này'}">
+                                    <i class="fa-solid ${uploadedImg ? 'fa-image' : 'fa-camera'} text-[11px]"></i>
+                                    ${uploadedImg ? '<span class="hidden sm:inline">Ảnh</span>' : ''}
+                                </button>
                                 <button onclick="toggleSynonymStar('${group.id}', '${safeZh}', event)"
                                     class="w-7 h-7 rounded-lg flex items-center justify-center transition ${starred ? 'text-amber-500 bg-amber-100/80 dark:bg-amber-950/60' : 'text-slate-300 dark:text-slate-600 hover:text-amber-500'}"
                                     title="Đánh dấu sao (Chưa nhớ)">
                                     <i class="${starred ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
                                 </button>
-                                <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-teal-700 dark:text-teal-300 group-hover:bg-teal-600 group-hover:text-white group-hover:border-teal-600 transition flex items-center gap-1">
-                                    <i class="fa-solid fa-clone text-[10px]"></i> Thẻ
-                                </span>
                             </div>
                         </div>
                     `;
@@ -4542,6 +4717,7 @@
             const w = group.words[activeSynonymRef.wordIndex];
             const checked = isSynonymChecked(group.id, w.zh);
             const starred = isSynonymStarred(group.id, w.zh);
+            const uploadedImg = getSynonymImage(group.id, w.zh);
 
             document.getElementById('syn-fc-group-badge').textContent = `Bài ${group.lesson} · ${group.title}`;
             document.getElementById('syn-fc-emoji').textContent = w.emoji || group.emoji || '🔖';
@@ -4550,6 +4726,20 @@
             document.getElementById('syn-fc-py').textContent = w.py || '';
             document.getElementById('syn-fc-vi').textContent = w.vi || '';
             document.getElementById('syn-fc-nuance').textContent = w.nuance || 'Từ đồng nghĩa trọng tâm HSK 6 — Hãy chú ý ngữ cảnh và cụm từ đi kèm.';
+
+            // Hiển thị ảnh bạn đã up lên nếu có; nếu chưa có thì hiển thị khung tải ảnh lên
+            const imgWrap = document.getElementById('syn-fc-uploaded-wrap');
+            const imgEl = document.getElementById('syn-fc-uploaded-img');
+            const noImgBox = document.getElementById('syn-fc-no-image-box');
+            if (uploadedImg) {
+                imgEl.src = uploadedImg;
+                imgWrap.classList.remove('hidden');
+                noImgBox.classList.add('hidden');
+            } else {
+                imgEl.src = '';
+                imgWrap.classList.add('hidden');
+                noImgBox.classList.remove('hidden');
+            }
 
             const collocWrap = document.getElementById('syn-fc-colloc-wrap');
             const collocBox = document.getElementById('syn-fc-collocs');
@@ -4576,10 +4766,12 @@
             // Thanh nút các từ đồng nghĩa cùng nhóm để bấm đối chiếu ngay trong thẻ Flashcard
             document.getElementById('syn-fc-siblings').innerHTML = group.words.map((sib, idx) => {
                 const isCurr = idx === activeSynonymRef.wordIndex;
+                const sibHasImg = Boolean(getSynonymImage(group.id, sib.zh));
                 return `
                     <button onclick="openSynonymFlashcard('${group.id}', ${idx})"
-                        class="btn-academic zh px-3 py-1.5 rounded-xl text-sm font-bold border-2 transition ${isCurr ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:border-teal-500'}">
-                        ${escapeHtml(sib.zh)}
+                        class="btn-academic zh px-3 py-1.5 rounded-xl text-sm font-bold border-2 transition flex items-center gap-1.5 ${isCurr ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:border-teal-500'}">
+                        <span>${escapeHtml(sib.zh)}</span>
+                        ${sibHasImg ? `<i class="fa-solid fa-image text-[10px] ${isCurr ? 'text-amber-300' : 'text-teal-500'}"></i>` : ''}
                     </button>
                 `;
             }).join('');
@@ -5116,27 +5308,22 @@
 
         function setVocabSource(src) {
             SoundFX.click();
-            vocabSource = src;
+            vocabSource = src === 'custom' ? 'custom' : 'system';
             clearInterval(customMatchTimer);
             const sysBtn = document.getElementById('vocab-source-system');
-            const synBtn = document.getElementById('vocab-source-synonym');
             const cusBtn = document.getElementById('vocab-source-custom');
             const sysWrap = document.getElementById('vocab-system-wrapper');
-            const synWrap = document.getElementById('vocab-synonym-wrapper');
             const cusWrap = document.getElementById('vocab-custom-wrapper');
 
             const inactiveCls = 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
 
-            sysBtn.className = src === 'system' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm' : inactiveCls;
-            synBtn.className = src === 'synonym' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-teal-600 text-white shadow-sm' : inactiveCls;
-            cusBtn.className = src === 'custom' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm' : inactiveCls;
+            if (sysBtn) sysBtn.className = vocabSource === 'system' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm' : inactiveCls;
+            if (cusBtn) cusBtn.className = vocabSource === 'custom' ? 'btn-academic py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm' : inactiveCls;
 
-            sysWrap.classList.toggle('hidden', src !== 'system');
-            synWrap.classList.toggle('hidden', src !== 'synonym');
-            cusWrap.classList.toggle('hidden', src !== 'custom');
+            if (sysWrap) sysWrap.classList.toggle('hidden', vocabSource !== 'system');
+            if (cusWrap) cusWrap.classList.toggle('hidden', vocabSource !== 'custom');
 
-            if (src === 'system') renderVocabSection();
-            else if (src === 'synonym') renderSynonymSection();
+            if (vocabSource === 'system') renderVocabSection();
             else renderCustomVocabUI();
         }
 
@@ -7069,6 +7256,7 @@
             renderVocabSection();
             renderSynonymSection();
             renderCustomVocabUI();
+            SynonymImageDB.loadAll();
             updateUI();
             switchTab('vocab');
         });
